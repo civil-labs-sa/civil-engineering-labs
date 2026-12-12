@@ -189,6 +189,7 @@ h1{color:light-dark(#0a5a41,#e8e4d8)}
 .numin:hover{border-color:var(--gold)}.numin:focus{border-color:var(--org);outline:none;box-shadow:0 0 0 3px rgb(11 110 79/.18)}
 .numw .un{font-size:13px;color:var(--mut);direction:rtl;unicode-bidi:isolate;min-width:0}
 .lab{align-items:center}
+.kpi b{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -512,6 +513,72 @@ h1{color:light-dark(#0a5a41,#e8e4d8)}
   <div class="card" id="arep" hidden style="margin-top:20px"></div>
  </div>
 </section>
+<section class="band" id="level">
+ <div class="wrap">
+  <div class="hd">
+   <div><h1>الميزانية الطولية بجهاز الليفل</h1>
+   <p>خط ميزانية مغلق يبدأ من روبير معلوم المنسوب BM، ويمر على 3 نقاط ثم يرجع للروبير. في كل محطة يُنصب الجهاز ويُضبط، ثم تؤخذ القراءة الخلفية BS والأمامية FS على القامة، ويُحسب المنسوب بطريقة الارتفاع والانخفاض، ثم يُقارن خطأ القفل بالمسموح.</p></div>
+   <p class="note">القراءات بدقة 1 مم مع أخطاء قراءة عشوائية صغيرة كما في الواقع.</p>
+  </div>
+  <div class="brief"><div><b>الهدف</b><p>تعيين مناسيب نقاط بالميزانية وحساب خطأ القفل والتحقق من قبوله.</p></div><div><b>الأدوات والمعطيات</b><p>جهاز ليفل وحامل ثلاثي، قامة 4 m، روبير معلوم المنسوب، شريط قياس.</p></div><div><b>كيف تبدأ</b><ol><li>حدّد منسوب الروبير وطول الضلع.</li><li>اضغط «شغّل التجربة كاملة» وتابع القراءات، أو نفّذ يدويًا.</li><li>اقرأ جدول المناسيب وخطأ القفل والتصحيح في التقرير.</li></ol></div></div>
+  <div class="mod">
+   <div class="ctl">
+    <div><div class="lab"><label for="lvB">منسوب الروبير BM</label><b id="lvBv"></b></div><input type="range" id="lvB" min="0" max="500" step="0.001" value="100"></div>
+    <div><div class="lab"><label for="lvD">طول الضلع بين النقاط</label><b id="lvDv"></b></div><input type="range" id="lvD" min="20" max="100" step="5" value="60"></div>
+    <div class="stage"><div class="lab"><span>خطوات الاختبار</span><b id="lvSt"></b></div><ol class="proc" id="lproc"></ol>
+    <p class="nx">للتنفيذ اليدوي: كل ضغطة تنفّذ الخطوة المظللة.</p><div class="row"><button class="btn go" id="lgo">ابدأ</button><button class="btn ghost" id="lrs">إعادة</button></div></div>
+    <div class="verdict" id="lver"></div>
+    <div class="scroll"><table id="llog"><thead><tr><th>النقطة</th><th>BS</th><th>FS</th><th>ارتفاع</th><th>انخفاض</th><th>المنسوب</th></tr></thead><tbody></tbody></table></div>
+   </div>
+   <div class="view">
+    <div class="two" style="margin:0;gap:0;flex:1;grid-template-columns:2fr 1fr">
+     <div class="fig"><svg id="lsc" role="img" aria-label="مقطع الأرض والجهاز والقامة"></svg></div>
+     <div class="fig"><svg id="lst" role="img" aria-label="القراءة على القامة من خلال المنظار"></svg></div>
+    </div>
+    <div class="kpis">
+     <div class="kpi"><span>المحطة</span><b id="lK1">—</b> <small>/ 4</small></div>
+     <div class="kpi"><span>القراءة الخلفية BS</span><b id="lK2">—</b> <small>m</small></div>
+     <div class="kpi"><span>القراءة الأمامية FS</span><b id="lK3">—</b> <small>m</small></div>
+     <div class="kpi"><span>منسوب خط النظر HI</span><b id="lK4">—</b> <small>m</small></div>
+    </div>
+   </div>
+  </div>
+  <div class="card" id="lrep" hidden style="margin-top:20px"></div>
+ </div>
+</section>
+<section class="band" id="hydro">
+ <div class="wrap">
+  <div class="hd">
+   <div><h1>القوة الهيدروستاتيكية ومركز الضغط</h1>
+   <p>جهاز الربع دائرة (Quadrant): الأسطح المنحنية مركزها محور الارتكاز، فلا تعطي عزمًا، ويبقى عزم الماء على الوجه المستوي فقط. نضيف ثقلًا على الحامل، ثم ماءً حتى يتزن الذراع، ونقرأ عمق الماء d، ونقارن موضع مركز الضغط العملي بالنظري للغمر الجزئي والكلي.</p></div>
+   <p class="note">أبعاد جهاز معمل نموذجي: R<sub>1</sub>=100 mm، R<sub>2</sub>=200 mm، b=75 mm، L=275 mm.</p>
+  </div>
+  <div class="brief"><div><b>الهدف</b><p>تعيين القوة الهيدروستاتيكية على سطح مغمور وموضع مركز الضغط ومقارنته بالنظري.</p></div><div><b>الأدوات والمعطيات</b><p>جهاز الربع دائرة، أثقال وحامل، ماء، مقياس عمق.</p></div><div><b>كيف تبدأ</b><ol><li>حدّد زيادة الثقل وطول الذراع.</li><li>اضغط «شغّل التجربة كاملة»: 6 محاولات من الغمر الجزئي للكلي.</li><li>قارن h″ العملي بالنظري في الجدول والمنحنى.</li></ol></div></div>
+  <div class="mod">
+   <div class="ctl">
+    <div><div class="lab"><label for="hm">زيادة الثقل في كل محاولة</label><b id="hmv"></b></div><input type="range" id="hm" min="30" max="100" step="5" value="50"></div>
+    <div><div class="lab"><label for="hL">طول ذراع الحامل L</label><b id="hLv"></b></div><input type="range" id="hL" min="250" max="300" step="5" value="275"></div>
+    <div class="stage"><div class="lab"><span>خطوات الاختبار</span><b id="hSt"></b></div><ol class="proc" id="hproc"></ol>
+    <p class="nx">للتنفيذ اليدوي: كل ضغطة تنفّذ الخطوة المظللة.</p><div class="row"><button class="btn go" id="hgo">ابدأ</button><button class="btn ghost" id="hrs">إعادة</button></div></div>
+    <div class="verdict" id="hver"></div>
+    <div class="scroll"><table id="hlog"><thead><tr><th>m (g)</th><th>d (mm)</th><th>الغمر</th><th>F (N)</th><th>h″ عملي</th><th>h″ نظري</th></tr></thead><tbody></tbody></table></div>
+   </div>
+   <div class="view">
+    <div class="two" style="margin:0;gap:0;flex:1">
+     <div class="fig"><svg id="hsc" role="img" aria-label="جهاز الربع دائرة والماء"></svg></div>
+     <div class="fig"><svg id="hch" role="img" aria-label="منحنى مركز الضغط مع العمق"></svg></div>
+    </div>
+    <div class="kpis">
+     <div class="kpi"><span>الثقل m</span><b id="hK1">0</b> <small>g</small></div>
+     <div class="kpi"><span>عمق الماء d</span><b id="hK2">0</b> <small>mm</small></div>
+     <div class="kpi"><span>القوة F</span><b id="hK3">—</b> <small>N</small></div>
+     <div class="kpi"><span>h″ عملي</span><b id="hK4">—</b> <small>mm</small></div>
+    </div>
+   </div>
+  </div>
+  <div class="card" id="hrep" hidden style="margin-top:20px"></div>
+ </div>
+</section>
 </main>
 
 <script>
@@ -528,7 +595,7 @@ const CAP={
  4:t=>'بعد فك الشدة تحمل البلاطة وزنها والتشطيبات والحمل الحي. اللون يبين مقدار الهبوط، والشكل مضخّم للتوضيح.'+(t==='hordi'?' لاحظ أن الهوردي ينحني في اتجاه واحد فقط.':' لاحظ أن الهبوط أكبر في المنتصف وينعدم عند الجسور الأربعة.')
 };
 const PRE=[['سكني',2],['مكاتب',2.5],['مدارس',3],['محلات',5],['مستودعات',7.5]];
-const LV=[[3,[['الجيولوجيا','2212 همد','M4 36 16 14l8 12 6-8 10 18zM16 14l4 8',[['التعرف على المعادن',''],['التعرف على الصخور',''],['الخرائط والمقاطع الجيولوجية',''],['ميل وامتداد الطبقات','']]],['الاستاتيكا','2311 همد','M4 34h36M10 34 22 12l12 22M16 23h12M22 4v8',[['اتزان القوى (طاولة القوى)',''],['ردود أفعال الكمرة البسيطة',''],['قوى أعضاء الجمالون',''],['الاحتكاك على مستوى مائل','']]],['المساحة','2351 همد','M22 4v8M14 40l8-28 8 28M10 12h24',[['القياس بالشريط',''],['الميزانية بجهاز الليفل',''],['قياس الزوايا بالثيودوليت',''],['الترافرس بالمحطة الشاملة',''],['رسم خطوط الكنتور','']]]]],[4,[['ميكانيكا المواد','2314 همد','M14 4h16v8l-4 10 4 10v8H14v-8l4-10-4-10z',[['اختبار الشد لحديد التسليح','#tension'],['اختبار الالتواء',''],['اختبار الصلادة',''],['اختبار الصدم (شاربي)',''],['انحناء الكمرات وقياس الترخيم','']]],['ميكانيكا الموائع','2341 همد','M4 16c6-4 12 4 18 0s12-4 18 0M4 24c6-4 12 4 18 0s12-4 18 0M4 32c6-4 12 4 18 0s12-4 18 0',[['القوة الهيدروستاتيكية ومركز الضغط',''],['تجربة رينولدز',''],['جهاز برنولي وفنتوري',''],['قوة اصطدام النفث',''],['قياس اللزوجة','']]]]],[5,[['نظم المعلومات الجغرافية','3351 همد','M6 8l10 4 12-4 10 4v28l-10-4-12 4-10-4zM16 12v28M28 8v28',[['الإسناد الجغرافي للخرائط',''],['رقمنة الطبقات',''],['التحليل المكاني والاستعلام',''],['إخراج الخرائط','']]],['الهيدروليكا','3341 همد','M4 14c6 4 10 4 16 0s10-4 20 0M4 24h36M4 34h36',[['التدفق فوق الهدارات',''],['القفزة الهيدروليكية',''],['التدفق تحت البوابة',''],['فواقد الاحتكاك في الأنابيب',''],['أداء المضخات','']]],['مواد التشييد','3371 همد','M8 14h28v26H8zM8 14l6-6h28l-6 6M36 40l6-6V8',[['اختبار الضغط لمكعب الخرسانة','#cube'],['اختبار الهبوط (Slump)','#slump'],['التدرج الحبيبي للركام',''],['القوام القياسي وزمن الشك للأسمنت',''],['الوزن النوعي والامتصاص للركام','']]]]],[6,[['خرسانة مسلحة 1','3322 همد','M4 26h36v6H4zM8 32v8M36 32v8M4 26 22 12l18 14',[['انحناء الكمرة: العزم والقص والشروخ','#beams'],['الأعمدة القصيرة','']]],['ميكانيكا التربة','3331 همد','M4 18c8-4 12 4 20 0s12-4 16 0M4 26c8-4 12 4 20 0s12-4 16 0M4 34c8-4 12 4 20 0s12-4 16 0',[['حدود أتربرغ: حد السيولة وحد اللدونة','#atterberg'],['التدرج الحبيبي والهيدروميتر',''],['الدمك (بروكتور)',''],['القص المباشر',''],['الانضمام',''],['النفاذية','']]],['تصميم الطرق السريعة','3362 همد','M14 40 20 4M30 40 24 4M22 36v-4M22 26v-4M22 16v-3',[['تآكل الركام (لوس أنجلوس)',''],['الاختراق للأسفلت',''],['نقطة التليّن',''],['نسبة تحمل كاليفورنيا CBR','']]],['الهندسة البيئية','3381 همد','M22 4C12 18 10 24 10 28a12 12 0 0 0 24 0c0-4-2-10-12-24z',[['الرقم الهيدروجيني والعكارة',''],['الأكسجين المذاب',''],['الأكسجين الحيوي الممتص BOD',''],['عسر الماء','']]]]],[7,[['هندسة الأساسات 1','4331 همد','M4 20h36M10 20v8h24v-8M6 28h32v6H6zM14 34v8M30 34v8',[['اختبار الاختراق القياسي SPT',''],['اختبار تحميل اللوح',''],['هبوط الأساسات السطحية',''],['قدرة تحمل التربة','']]],['معالجة المياه والصرف الصحي','4281 همد','M6 10h32v8H6zM10 18v18h24V18M16 26h12',[['اختبار الجرة (التخثير)',''],['الترسيب',''],['الترشيح',''],['الحمأة المنشطة','']]],['خرسانة مسلحة 2','4322 همد','M4 26h36v6H4zM8 32v8M36 32v8M4 26 22 12l18 14',[['بلاطات الهوردي والمصمتة والوفل: التنفيذ والتصميم','#slabs'],['تصميم قطاع معرض لعزم وقوة محورية (M, N)','#mn'],['السلالم الخرسانية','']]]]],[9,[['مواد وتصميم الرصفات','5361 همد','M14 40 20 4M30 40 24 4M22 36v-4M22 26v-4M22 16v-3',[['اختبار مارشال',''],['الكثافة والفراغات الهوائية',''],['تصميم الخلطة الأسفلتية',''],['تحليل طبقات الرصف','']]]]]];
+const LV=[[3,[['الجيولوجيا','2212 همد','M4 36 16 14l8 12 6-8 10 18zM16 14l4 8',[['التعرف على المعادن',''],['التعرف على الصخور',''],['الخرائط والمقاطع الجيولوجية',''],['ميل وامتداد الطبقات','']]],['الاستاتيكا','2311 همد','M4 34h36M10 34 22 12l12 22M16 23h12M22 4v8',[['اتزان القوى (طاولة القوى)',''],['ردود أفعال الكمرة البسيطة',''],['قوى أعضاء الجمالون',''],['الاحتكاك على مستوى مائل','']]],['المساحة','2351 همد','M22 4v8M14 40l8-28 8 28M10 12h24',[['القياس بالشريط',''],['الميزانية بجهاز الليفل','#level'],['قياس الزوايا بالثيودوليت',''],['الترافرس بالمحطة الشاملة',''],['رسم خطوط الكنتور','']]]]],[4,[['ميكانيكا المواد','2314 همد','M14 4h16v8l-4 10 4 10v8H14v-8l4-10-4-10z',[['اختبار الشد لحديد التسليح','#tension'],['اختبار الالتواء',''],['اختبار الصلادة',''],['اختبار الصدم (شاربي)',''],['انحناء الكمرات وقياس الترخيم','']]],['ميكانيكا الموائع','2341 همد','M4 16c6-4 12 4 18 0s12-4 18 0M4 24c6-4 12 4 18 0s12-4 18 0M4 32c6-4 12 4 18 0s12-4 18 0',[['القوة الهيدروستاتيكية ومركز الضغط','#hydro'],['تجربة رينولدز',''],['جهاز برنولي وفنتوري',''],['قوة اصطدام النفث',''],['قياس اللزوجة','']]]]],[5,[['نظم المعلومات الجغرافية','3351 همد','M6 8l10 4 12-4 10 4v28l-10-4-12 4-10-4zM16 12v28M28 8v28',[['الإسناد الجغرافي للخرائط',''],['رقمنة الطبقات',''],['التحليل المكاني والاستعلام',''],['إخراج الخرائط','']]],['الهيدروليكا','3341 همد','M4 14c6 4 10 4 16 0s10-4 20 0M4 24h36M4 34h36',[['التدفق فوق الهدارات',''],['القفزة الهيدروليكية',''],['التدفق تحت البوابة',''],['فواقد الاحتكاك في الأنابيب',''],['أداء المضخات','']]],['مواد التشييد','3371 همد','M8 14h28v26H8zM8 14l6-6h28l-6 6M36 40l6-6V8',[['اختبار الضغط لمكعب الخرسانة','#cube'],['اختبار الهبوط (Slump)','#slump'],['التدرج الحبيبي للركام',''],['القوام القياسي وزمن الشك للأسمنت',''],['الوزن النوعي والامتصاص للركام','']]]]],[6,[['خرسانة مسلحة 1','3322 همد','M4 26h36v6H4zM8 32v8M36 32v8M4 26 22 12l18 14',[['انحناء الكمرة: العزم والقص والشروخ','#beams'],['الأعمدة القصيرة','']]],['ميكانيكا التربة','3331 همد','M4 18c8-4 12 4 20 0s12-4 16 0M4 26c8-4 12 4 20 0s12-4 16 0M4 34c8-4 12 4 20 0s12-4 16 0',[['حدود أتربرغ: حد السيولة وحد اللدونة','#atterberg'],['التدرج الحبيبي والهيدروميتر',''],['الدمك (بروكتور)',''],['القص المباشر',''],['الانضمام',''],['النفاذية','']]],['تصميم الطرق السريعة','3362 همد','M14 40 20 4M30 40 24 4M22 36v-4M22 26v-4M22 16v-3',[['تآكل الركام (لوس أنجلوس)',''],['الاختراق للأسفلت',''],['نقطة التليّن',''],['نسبة تحمل كاليفورنيا CBR','']]],['الهندسة البيئية','3381 همد','M22 4C12 18 10 24 10 28a12 12 0 0 0 24 0c0-4-2-10-12-24z',[['الرقم الهيدروجيني والعكارة',''],['الأكسجين المذاب',''],['الأكسجين الحيوي الممتص BOD',''],['عسر الماء','']]]]],[7,[['هندسة الأساسات 1','4331 همد','M4 20h36M10 20v8h24v-8M6 28h32v6H6zM14 34v8M30 34v8',[['اختبار الاختراق القياسي SPT',''],['اختبار تحميل اللوح',''],['هبوط الأساسات السطحية',''],['قدرة تحمل التربة','']]],['معالجة المياه والصرف الصحي','4281 همد','M6 10h32v8H6zM10 18v18h24V18M16 26h12',[['اختبار الجرة (التخثير)',''],['الترسيب',''],['الترشيح',''],['الحمأة المنشطة','']]],['خرسانة مسلحة 2','4322 همد','M4 26h36v6H4zM8 32v8M36 32v8M4 26 22 12l18 14',[['بلاطات الهوردي والمصمتة والوفل: التنفيذ والتصميم','#slabs'],['تصميم قطاع معرض لعزم وقوة محورية (M, N)','#mn'],['السلالم الخرسانية','']]]]],[9,[['مواد وتصميم الرصفات','5361 همد','M14 40 20 4M30 40 24 4M22 36v-4M22 26v-4M22 16v-3',[['اختبار مارشال',''],['الكثافة والفراغات الهوائية',''],['تصميم الخلطة الأسفلتية',''],['تحليل طبقات الرصف','']]]]]];
 
 const E=4700*Math.sqrt(30)*1000, SDL=1.5, NU=.2;
 const tI=(bf,hf,bw,h)=>{const A1=bf*hf,y1=hf/2,A2=bw*(h-hf),y2=hf+(h-hf)/2,yc=(A1*y1+A2*y2)/(A1+A2);return bf*hf**3/12+A1*(y1-yc)**2+bw*(h-hf)**3/12+A2*(y2-yc)**2};
@@ -1250,13 +1317,131 @@ const ro=new ResizeObserver(draw);ro.observe(acup);ro.observe(afl);reset();
 </script>
 <script>
 {
+const $=id=>document.getElementById(id),f3=v=>v.toFixed(3),red=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gs=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
+const lsc=$('lsc'),lst=$('lst');
+const L={st:0,ph:0,run:false,rows:[],d:null,ix:0,stv:0,staff:-1,rd:null};
+const PH=['انصب الجهاز في منتصف المسافة واضبط الفقاعة','اقرأ القامة الخلفية BS على النقطة المعلومة','انقل القامة واقرأ القامة الأمامية FS','احسب الارتفاع أو الانخفاض والمنسوب الجديد'];
+const BT=['انصب الجهاز','اقرأ BS','اقرأ FS','احسب المنسوب'];
+const NM=['BM','A','B','C','BM'];
+function newLine(){const B=+$('lvB').value,u1=.85*gs(),u2=.85*gs(),u3=.6*gs(),R=[B,B+u1,B+u1+u2,B+u1+u2+u3,B];
+ R.forEach((v,i)=>{if(i>0&&i<4)R[i]=Math.max(B-2,Math.min(B+2,v))});
+ const S=[];for(let i=0;i<4;i++){const HI=Math.max(R[i],R[i+1])+1.25+Math.random()*.4;S.push({HI,bs:+(HI-R[i]+gs()*.0012).toFixed(3),fs:+(HI-R[i+1]+gs()*.0012).toFixed(3)})}
+ return {R,S,B,D:+$('lvD').value}}
+function draw(){const W=lsc.clientWidth,H=lsc.clientHeight;if(!W||!L.d)return;const {R,S,D}=L.d,B=L.d.B;
+ const mn=Math.min(...R)-.5,mx=Math.max(...R)+4.2,X=i=>30+i*(W-60)/4,Y=v=>H-30-(v-mn)/(mx-mn)*(H-70);
+ let o=`<defs><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9a5b"/><stop offset=".15" stop-color="#7a6a4f"/><stop offset="1" stop-color="#5c4b36"/></linearGradient></defs>`;
+ let g=`M0 ${H} L0 ${Y(R[0])}`;for(let i=0;i<4;i++){const a=X(i),b=X(i+1),m=(a+b)/2;g+=` L${a} ${Y(R[i])} Q${m} ${Y((R[i]+R[i+1])/2+.25*Math.sin(i*2.1))} ${b} ${Y(R[i+1])}`}g+=` L${W} ${Y(R[4])} L${W} ${H}Z`;
+ o+=`<path d="${g}" fill="url(#lgG)"/>`;
+ R.forEach((v,i)=>{o+=`<rect x="${X(i)-3}" y="${Y(v)-8}" width="6" height="12" fill="${i%4===0?'#b8975a':'#d9480f'}"/><text x="${X(i)}" y="${Y(v)+22}" text-anchor="middle" style="font-weight:700;fill:#fff;font-size:13px;stroke:none">${NM[i]}</text>`});
+ o+=`<text x="${X(0)}" y="18" style="font-size:12px">${D} m ↔</text>`;
+ if(L.st<4&&(L.ph>0||L.run)){const s=S[L.st],ix=L.ix,gy=Y((R[L.st]+R[L.st+1])/2+.25*Math.sin(L.st*2.1))-2,hy=Y(s.HI);
+  const k=(gy-hy);o+=`<g stroke="#3b4148" stroke-width="2.4"><line x1="${ix}" y1="${hy+10}" x2="${ix-18}" y2="${gy}"/><line x1="${ix}" y1="${hy+10}" x2="${ix+18}" y2="${gy}"/><line x1="${ix}" y1="${hy+10}" x2="${ix}" y2="${gy}"/></g><rect x="${ix-16}" y="${hy-7}" width="32" height="13" rx="3" fill="#e9b949" stroke="#3b4148"/><rect x="${ix-22}" y="${hy-4}" width="44" height="7" rx="2" fill="#3b4148"/>`;
+  if(L.staff>=0){const p=L.st+L.staff,sx=X(p),sy=Y(R[p]),top=Y(R[p]+4);o+=`<line x1="${ix}" y1="${hy}" x2="${sx}" y2="${hy}" stroke="#d6336c" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+   for(let j=0;j<8;j++)o+=`<rect x="${sx-5}" y="${sy-(j+1)*(sy-top)/8}" width="10" height="${(sy-top)/8}" fill="${j%2?'#fff':'#c92a2a'}" stroke="#555" stroke-width=".5"/>`;
+   o+=`<text x="${sx+10}" y="${top+10}" style="font-size:12px;font-weight:700">${L.staff?'FS':'BS'}</text>`}}
+ lsc.innerHTML=o;
+ // staff close-up
+ const w2=lst.clientWidth,h2=lst.clientHeight;let q='';if(w2){const r=L.rd;const cx=w2/2,sc=h2/0.3;
+  q+=`<rect x="0" y="0" width="${w2}" height="${h2}" fill="#20262b"/><circle cx="${cx}" cy="${h2/2}" r="${Math.min(w2,h2)/2-6}" fill="#f5f2e8" stroke="#000" stroke-width="6"/>`;
+  if(r!=null){q+=`<clipPath id="lcp"><circle cx="${cx}" cy="${h2/2}" r="${Math.min(w2,h2)/2-9}"/></clipPath><g clip-path="url(#lcp)"><rect x="${cx-30}" y="0" width="60" height="${h2}" fill="#fff"/>`;
+   const y=v=>h2/2-(v-r)*sc;for(let c=Math.floor((r-.2)*100);c<=(r+.2)*100;c++){const v=c/100,red=Math.floor(v)%2===0;if(c%2===0)q+=`<rect x="${cx-30}" y="${y(v+.01)}" width="${c%10<5?30:22}" height="${.01*sc}" fill="${red?'#c92a2a':'#111'}"/>`;
+    if(c%10===0)q+=`<text x="${cx+14}" y="${y(v)-4}" text-anchor="middle" style="font-size:15px;font-weight:700;fill:${red?'#c92a2a':'#111'}">${(v).toFixed(1)}</text>`}
+   q+=`</g><line x1="${cx-60}" x2="${cx+60}" y1="${h2/2}" y2="${h2/2}" stroke="#000" stroke-width="1"/><line x1="${cx}" x2="${cx}" y1="${h2/2-50}" y2="${h2/2+50}" stroke="#000" stroke-width="1"/><line x1="${cx-20}" x2="${cx+20}" y1="${h2/2-24}" y2="${h2/2-24}" stroke="#000" stroke-width=".8"/><line x1="${cx-20}" x2="${cx+20}" y1="${h2/2+24}" y2="${h2/2+24}" stroke="#000" stroke-width=".8"/>`;
+   q+=`<text x="${cx}" y="${h2-14}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:15px;stroke:none">${f3(r)} m</text>`}
+  else q+=`<text x="${cx}" y="${h2/2+5}" text-anchor="middle" style="font-size:13px;fill:#555">المنظار</text>`}
+ lst.innerHTML=q;
+ const s=L.st<4?S[L.st]:null;$('lK1').textContent=Math.min(4,L.st+1);$('lK2').textContent=s&&L.ph>=2?f3(s.bs):'—';$('lK3').textContent=s&&L.ph>=3?f3(s.fs):'—';$('lK4').textContent=s&&L.ph>=2?f3(L.rows[L.st].RL+s.bs):'—';
+}
+function proc(){const done=L.st>=4;$('lvSt').textContent=done?'اكتمل':'المحطة '+(L.st+1)+' من 4';$('lproc').innerHTML=PH.map((t,i)=>`<li class="${done||i<L.ph?'dn':i===L.ph?'on':''}">${t}</li>`).join('');
+ const b=$('lgo');b.disabled=L.run;b.textContent=done?'ميزانية جديدة':(L.st===0&&L.ph===0?'ابدأ التجربة: ':'التالي: ')+BT[L.ph]+(L.ph===0?' ('+NM[L.st]+' → '+NM[L.st+1]+')':'');
+ $('lvBv').textContent=f3(+$('lvB').value)+' m';$('lvDv').textContent=$('lvD').value+' m'}
+function log(){const tb=$('llog').tBodies[0];tb.innerHTML=L.rows.map((r,i)=>`<tr><td>${NM[i]}</td><td class="n">${r.bs!=null?f3(r.bs):''}</td><td class="n">${r.fs!=null?f3(r.fs):''}</td><td class="n">${r.rise!=null?f3(r.rise):''}</td><td class="n">${r.fall!=null?f3(r.fall):''}</td><td class="n">${f3(r.RL)}</td></tr>`).join('');
+ const rep=$('lrep');if(L.st<4){rep.hidden=true;return}
+ const S=L.d.S,sB=S.reduce((a,s)=>a+s.bs,0),sF=S.reduce((a,s)=>a+s.fs,0),RLe=L.rows[4].RL,mis=(RLe-L.d.B)*1000,K=4*L.d.D/1000,al=12*Math.sqrt(K),ok=Math.abs(mis)<=al;
+ const corr=L.rows.map((r,i)=>r.RL-mis/1000*i/4);
+ rep.hidden=false;rep.innerHTML=`<h3>تقرير الميزانية</h3><p>خط مغلق، 4 محطات، الطول الكلي ${(K*1000).toFixed(0)} m</p><div class="kpis" style="border:0"><div class="kpi"><span>ΣBS − ΣFS</span><b>${f3(sB-sF)}</b> <small>m</small></div><div class="kpi"><span>خطأ القفل</span><b>${mis.toFixed(1)}</b> <small>mm</small></div><div class="kpi"><span>المسموح ⁦12√K⁩</span><b>${al.toFixed(1)}</b> <small>mm</small></div><div class="kpi"><span>النتيجة</span><b style="color:${ok?'#2f9e44':'#d6336c'}">${ok?'مقبول':'يُعاد'}</b></div></div>
+ <p>التحقق الحسابي: ⁦ΣBS − ΣFS = ΣRise − ΣFall⁩ = المنسوب الأخير − المنسوب الأول ✓</p><div class="scroll"><table><thead><tr><th>النقطة</th><th>المنسوب المحسوب</th><th>التصحيح</th><th>المنسوب المصحح</th></tr></thead><tbody>${L.rows.map((r,i)=>`<tr><td>${NM[i]}</td><td class="n">${f3(r.RL)}</td><td class="n">${(-mis*i/4).toFixed(1)} mm</td><td class="n">${f3(corr[i])}</td></tr>`).join('')}</tbody></table></div><p class="note">${ok?'خطأ القفل ضمن المسموح، فيوزع التصحيح على المحطات بالتناسب مع عددها.':'خطأ القفل أكبر من المسموح، فتعاد الميزانية.'} K بالكيلومتر.</p>`}
+function reset(){Object.assign(L,{st:0,ph:0,run:false,staff:-1,rd:null,d:newLine()});L.rows=[{RL:L.d.B}];L.ix=30;$('lver').textContent='خط ميزانية مغلق يبدأ من الروبير BM ويرجع له. ابدأ بنصب الجهاز بين BM والنقطة A.';log();proc();draw()}
+function anim(dur,fn,done){L.run=true;proc();const t0=performance.now(),D=red()?1:dur;const f=now=>{const q=Math.min(1,(now-t0)/D);fn(q);draw();if(q<1)return requestAnimationFrame(f);L.run=false;done();proc();draw()};requestAnimationFrame(f)}
+$('lgo').addEventListener('click',()=>{if(L.run)return;if(L.st>=4)return reset();const s=L.d.S[L.st],W=lsc.clientWidth,X=i=>30+i*(W-60)/4;
+ if(L.ph===0){const a=L.st===0?X(0)+20:L.ix,b=(X(L.st)+X(L.st+1))/2;L.staff=-1;L.rd=null;anim(1600,q=>{L.ix=a+(b-a)*q},()=>{L.ph=1;$('lver').textContent=`نُصب الجهاز في منتصف المسافة بين ${NM[L.st]} و ${NM[L.st+1]} لإلغاء خطأ الانحناء والانكسار، وضُبطت الفقاعة الدائرية بمسامير التسوية.`})}
+ else if(L.ph===1){L.staff=0;anim(1400,q=>{L.rd=s.bs+(1-q)*.12},()=>{L.rd=s.bs;L.ph=2;$('lver').textContent=`القامة رأسية على ${NM[L.st]}. القراءة الخلفية BS = ${f3(s.bs)} m. منسوب خط النظر HI = ${f3(L.rows[L.st].RL)} + ${f3(s.bs)} = ${f3(L.rows[L.st].RL+s.bs)} m.`})}
+ else if(L.ph===2){L.staff=1;anim(1400,q=>{L.rd=s.fs-(1-q)*.12},()=>{L.rd=s.fs;L.ph=3;$('lver').textContent=`نُقلت القامة إلى ${NM[L.st+1]}. القراءة الأمامية FS = ${f3(s.fs)} m.`})}
+ else{const dh=s.bs-s.fs,r=L.rows[L.st];r.bs=s.bs;const RL=r.RL+dh;L.rows.push({RL,fs:s.fs,rise:dh>=0?dh:null,fall:dh<0?-dh:null});
+  $('lver').textContent=`BS − FS = ${f3(dh)} m ${dh>=0?'(ارتفاع)':'(انخفاض)'}، فمنسوب ${NM[L.st+1]} = ${f3(RL)} m.`+(L.st===3?' اكتمل الخط ورجعنا للروبير: شاهد خطأ القفل في التقرير.':'');
+  L.st++;L.ph=0;L.staff=-1;L.rd=null;log();proc();draw()}
+});
+$('lrs').addEventListener('click',reset);$('lvB').addEventListener('input',()=>{if(L.st===0&&L.ph===0)reset();else proc()});$('lvD').addEventListener('input',()=>{if(L.st===0&&L.ph===0)reset();else proc()});
+new ResizeObserver(draw).observe(lsc);new ResizeObserver(draw).observe(lst);reset();
+}
+{
+const $=id=>document.getElementById(id),red=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gs=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
+const hsc=$('hsc'),hch=$('hch'),R1=.1,R2=.2,b=.075,D=.1,rho=1000,g=9.81;
+const H={i:0,ph:0,run:false,rows:[],m:0,d:0,dv:0,tilt:0,N:6};
+const Mom=d=>d<=D?rho*b*d*d/2*(R2-d/3):rho*b*D*(d-D/2)*((D*D/12+(d-D/2)**2)/(d-D/2)+R2-d);
+const hth=d=>d<=D?R2-d/3:(D*D/12+(d-D/2)**2)/(d-D/2)+R2-d;
+const solve=mL=>{let a=0,c=.2;for(let k=0;k<60;k++){const m=(a+c)/2;if(Mom(m)<mL)a=m;else c=m}return (a+c)/2};
+const PH=['أضف الثقل على الحامل (الذراع يميل)','أضف الماء ببطء حتى يرجع الذراع أفقيًا','اقرأ عمق الماء d على مقياس الوجه','احسب القوة F ومركز الضغط h″ وسجّل'];
+const BT=['أضف الثقل','أضف الماء','اقرأ d','احسب وسجّل'];
+const Lm=()=>+$('hL').value/1000,inc=()=>+$('hm').value;
+function draw(){const W=hsc.clientWidth,Hh=hsc.clientHeight;if(!W)return;const k=Math.min((Hh-50)/.26,(W-30)/.52),px=W*.42,py=Math.max(40,(Hh-.25*k)/2),X=v=>px+v*k,Y=v=>py+v*k;
+ const Lr=Lm(),t=H.tilt*Math.PI/180;
+ let o=`<rect x="${X(-.24)}" y="${Y(-.02)}" width="${.3*k}" height="${.245*k}" fill="none" stroke="#7aa6c2" stroke-width="3"/>`;
+ const wy=Y(R2-H.dv);o+=`<rect x="${X(-.237)}" y="${wy}" width="${.294*k}" height="${Y(.222)-wy}" fill="#4dabf7" opacity=".45"/>`;
+ o+=`<g transform="rotate(${-H.tilt} ${px} ${py})">`;
+ const ang=(r,a)=>[X(-r*Math.cos(a)),Y(r*Math.sin(a))];
+ const p1=ang(R2,0),p2=ang(R2,Math.PI/2),p3=ang(R1,Math.PI/2),p4=ang(R1,0);
+ o+=`<path d="M${X(0)} ${Y(R2)} A${R2*k} ${R2*k} 0 0 1 ${X(-R2)} ${Y(0)} L${X(-R1)} ${Y(0)} A${R1*k} ${R1*k} 0 0 0 ${X(0)} ${Y(R1)} Z" fill="#e3d3a8" stroke="#6b5a2e" stroke-width="2"/>`;
+ for(let j=0;j<=10;j++)o+=`<line x1="${X(0)}" x2="${X(0)+(j%5?5:10)}" y1="${Y(R2-j*.01)}" y2="${Y(R2-j*.01)}" stroke="#333"/>`;
+ o+=`<line x1="${X(-.03)}" y1="${Y(0)}" x2="${X(Lr)}" y2="${Y(0)}" stroke="#495057" stroke-width="6" stroke-linecap="round"/>`;
+ const hx=X(Lr);o+=`<line x1="${hx}" y1="${Y(0)}" x2="${hx}" y2="${Y(.05)}" stroke="#333" stroke-width="1.5"/>`;
+ const nw=Math.round(H.m/50+.49);for(let j=0;j<Math.min(nw,12);j++)o+=`<rect x="${hx-14}" y="${Y(.05)+j*7}" width="28" height="6" rx="2" fill="#868e96" stroke="#495057"/>`;
+ if(H.m)o+=`<text x="${hx+20}" y="${Y(.07)}" style="font-size:13px;font-weight:700">${H.m} g</text>`;
+ o+=`</g><circle cx="${px}" cy="${py}" r="6" fill="#212529"/><path d="M${px-10} ${py-24} L${px} ${py-6} L${px+10} ${py-24}Z" fill="#495057"/>`;
+ o+=`<line x1="${X(Lr)-30}" x2="${X(Lr)+30}" y1="${py}" y2="${py}" stroke="${Math.abs(H.tilt)<.3?'#2f9e44':'#d6336c'}" stroke-dasharray="4 3"/><text x="${X(Lr)}" y="${py-8}" text-anchor="middle" style="font-size:12px;fill:${Math.abs(H.tilt)<.3?'#2f9e44':'#d6336c'}">${Math.abs(H.tilt)<.3?'متزن':'غير متزن'}</text>`;
+ if(H.ph>=3||H.ph===2&&!H.run){o+=`<text x="${X(.02)}" y="${wy+4}" style="font-size:13px;font-weight:700;fill:#1864ab">d = ${(H.dv*1000).toFixed(1)} mm</text>`}
+ hsc.innerHTML=o;
+ const W2=hch.clientWidth,H2=hch.clientHeight;if(!W2)return;const ml=46,mb=38,mt=20,mr=12,XX=v=>ml+v/200*(W2-ml-mr),YY=v=>H2-mb-(v-120)/90*(H2-mb-mt);
+ let q='';for(let v=120;v<=210;v+=15)q+=`<line x1="${ml}" x2="${W2-mr}" y1="${YY(v)}" y2="${YY(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${YY(v)+4}" text-anchor="end" style="font-size:11px">${v}</text>`;
+ for(let v=0;v<=200;v+=50)q+=`<text x="${XX(v)}" y="${H2-mb+16}" text-anchor="middle" style="font-size:11px">${v}</text>`;
+ let pth='';for(let d=5;d<=200;d+=2.5)pth+=(pth?'L':'M')+XX(d)+' '+YY(hth(d/1000)*1000);
+ q+=`<path d="${pth}" fill="none" stroke="var(--org)" stroke-width="2.5"/><line x1="${XX(100)}" x2="${XX(100)}" y1="${mt}" y2="${H2-mb}" stroke="var(--mut)" stroke-dasharray="4 3"/><text x="${XX(50)}" y="${mt+10}" text-anchor="middle" style="font-size:11px">غمر جزئي</text><text x="${XX(150)}" y="${mt+10}" text-anchor="middle" style="font-size:11px">غمر كلي</text>`;
+ H.rows.forEach(r=>{q+=`<circle cx="${XX(r.d*1000)}" cy="${YY(r.he*1000)}" r="5" fill="var(--hot)" stroke="#fff"/>`});
+ q+=`<text x="${(ml+W2)/2}" y="${H2-6}" text-anchor="middle" style="font-size:12px">d (mm)</text><text x="6" y="12" style="font-size:12px">h″ (mm)</text>`;
+ hch.innerHTML=q;
+ $('hK1').textContent=H.m;$('hK2').textContent=(H.dv*1000).toFixed(1);const r=H.rows[H.i-1];$('hK3').textContent=r&&H.ph===0?r.F.toFixed(2):'—';$('hK4').textContent=r&&H.ph===0?(r.he*1000).toFixed(1):'—';
+}
+function proc(){const done=H.i>=H.N;$('hSt').textContent=done?'اكتمل':'المحاولة '+(H.i+1)+' من '+H.N;$('hproc').innerHTML=PH.map((t,i)=>`<li class="${done||i<H.ph?'dn':i===H.ph?'on':''}">${t}</li>`).join('');
+ const bt=$('hgo');bt.disabled=H.run;bt.textContent=done?'مجموعة جديدة':(H.i===0&&H.ph===0?'ابدأ التجربة: ':'التالي: ')+BT[H.ph]+(H.ph===0?' (+'+inc()+' g)':'');$('hmv').textContent=inc()+' g';$('hLv').textContent=$('hL').value+' mm'}
+function log(){$('hlog').tBodies[0].innerHTML=H.rows.map(r=>`<tr><td class="n">${r.m}</td><td class="n">${(r.d*1000).toFixed(1)}</td><td>${r.d<=D?'جزئي':'كلي'}</td><td class="n">${r.F.toFixed(2)}</td><td class="n">${(r.he*1000).toFixed(1)}</td><td class="n">${(r.ht*1000).toFixed(1)}</td></tr>`).join('');
+ const rep=$('hrep');if(H.i<H.N){rep.hidden=true;return}
+ const er=H.rows.map(r=>Math.abs(r.he-r.ht)/r.ht*100),av=er.reduce((a,c)=>a+c,0)/er.length;
+ rep.hidden=false;rep.innerHTML=`<h3>تقرير التجربة</h3><p>${H.N} محاولات، زيادة الثقل ⁦${inc()} g⁩، ⁦L = ${$('hL').value} mm⁩</p><div class="kpis" style="border:0"><div class="kpi"><span>محاولات غمر جزئي</span><b>${H.rows.filter(r=>r.d<=D).length}</b></div><div class="kpi"><span>محاولات غمر كلي</span><b>${H.rows.filter(r=>r.d>D).length}</b></div><div class="kpi"><span>متوسط الفرق عملي/نظري</span><b>${av.toFixed(1)}</b> <small>%</small></div><div class="kpi"><span>أكبر فرق</span><b>${Math.max(...er).toFixed(1)}</b> <small>%</small></div></div>
+ <p>المعادلات: غمر جزئي ⁦F = ρg·b·d²/2⁩ و ⁦h″ = R<sub>2</sub> − d/3⁩ ، غمر كلي ⁦F = ρg·b·D(d − D/2)⁩ و ⁦h″ = [D²/12 + (d − D/2)²]/(d − D/2) + R<sub>2</sub> − d⁩ ، والعملي من اتزان العزوم ⁦h″ = m·g·L / F⁩.</p><p class="note">الفرق ينتج من دقة قراءة d والاحتكاك عند المحور. كلما زاد الثقل زاد العمق واقترب مركز الضغط من مركز الوجه.</p>`}
+function reset(){Object.assign(H,{i:0,ph:0,run:false,rows:[],m:0,d:0,dv:0,tilt:0});$('hver').textContent='الجهاز موزون ومتزن بثقل الموازنة والخزان فاضي. ابدأ بإضافة أول ثقل على الحامل.';log();proc();draw()}
+function anim(dur,fn,done){H.run=true;proc();const t0=performance.now(),Dd=red()?1:dur;const f=now=>{const q=Math.min(1,(now-t0)/Dd);fn(q);draw();if(q<1)return requestAnimationFrame(f);H.run=false;done();proc();draw()};requestAnimationFrame(f)}
+$('hgo').addEventListener('click',()=>{if(H.run)return;if(H.i>=H.N)return reset();
+ if(H.ph===0){const m0=H.m,m1=(H.i+1)*inc();anim(1200,q=>{H.m=Math.round(m0+(m1-m0)*Math.min(1,q*2));H.tilt=6*q},()=>{H.ph=1;$('hver').textContent=`أُضيف ثقل فصار المجموع ${H.m} g، ومال الذراع لأن عزم الثقل أكبر من عزم الماء.`})}
+ else if(H.ph===1){const mL=H.m/1000*Lm();H.d=Math.min(.2,solve(mL));const d0=H.dv,d1=H.d;anim(3600,q=>{H.dv=d0+(d1-d0)*q;H.tilt=6*(1-q)},()=>{H.tilt=0;H.ph=2;$('hver').textContent='أُضيف الماء من الصنبور ببطء حتى رجع الذراع أفقيًا وتطابق مع علامة الاتزان.'})}
+ else if(H.ph===2){H.dr=Math.max(.005,H.d+gs()*.0006);H.dv=H.dr;H.ph=3;draw();proc();$('hver').textContent=`قراءة العمق على مقياس الوجه d = ${(H.dr*1000).toFixed(1)} mm (${H.dr<=D?'غمر جزئي لأن d ≤ 100 mm':'غمر كلي لأن d > 100 mm'}).`}
+ else{const d=H.dr,F=d<=D?rho*g*b*d*d/2:rho*g*b*D*(d-D/2),he=H.m/1000*g*Lm()/F,ht=hth(d);H.rows.push({m:H.m,d,F,he,ht});H.i++;H.ph=0;
+  $('hver').textContent=`F = ${F.toFixed(2)} N ، h″ العملي = m·g·L/F = ${(he*1000).toFixed(1)} mm ، والنظري = ${(ht*1000).toFixed(1)} mm.`;log();proc();draw()}
+});
+$('hrs').addEventListener('click',reset);$('hm').addEventListener('input',()=>{if(H.i===0&&H.ph===0)reset();else proc()});$('hL').addEventListener('input',()=>{if(H.i===0&&H.ph===0)reset();else proc()});
+new ResizeObserver(draw).observe(hsc);new ResizeObserver(draw).observe(hch);reset();
+}
+</script>
+<script>
+{
 const $=id=>document.getElementById(id),W=ms=>new Promise(r=>setTimeout(r,ms));
 const vis=el=>el&&!el.hidden&&el.offsetParent!==null;
 const setR=(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
 const steps={go:'go',rs:'rs'};
 const CFG={
  cube:{go:'cgo',rs:'crs',rep:'crep'},tension:{go:'tgo',rs:'trs',rep:'trep'},slump:{go:'sgo',rs:'srs',rep:'srep'},
- atterberg:{go:'ago',rs:'ars',rep:'arep',pl:'apl'},
+ atterberg:{go:'ago',rs:'ars',rep:'arep',pl:'apl'},level:{go:'lgo',rs:'lrs',rep:'lrep'},hydro:{go:'hgo',rs:'hrs',rep:'hrep'},
  slabs:{run:async ok=>{for(let i=0;i<5&&ok();i++){$('st'+i)?.click();await W(3200)}}},
  beams:{run:async ok=>{const w=+$('bw').value||40,P=+$('bP').value||120;for(let i=0;i<=20&&ok();i++){setR('bw',Math.round(w*i/20/5)*5);setR('bP',Math.round(P*i/20/10)*10);await W(650)}}},
  mn:{run:async ok=>{for(const b of document.querySelectorAll('#mnPre button')){if(!ok())break;b.click();await W(4500)}}}
@@ -1321,7 +1506,7 @@ document.querySelectorAll('input[type=range]').forEach(r=>{
 {
 const $=id=>document.getElementById(id),btn=$('aiBtn'),box=$('aiBox'),log=$('aiLog');
 let sample=null,hist=[],busy=false,ctl=null;
-const SUG={home:['وش الفرق بين المعمل الافتراضي والحقيقي؟','أي تجربة أبدأ فيها؟'],slabs:['ليش الهوردي أخف من المصمتة؟','كيف أحسب حمل العصب؟','متى أستخدم الوفل سلاب؟'],beams:['ليش الشروخ المائلة تطلع قرب الركائز؟','وش وظيفة الكانات؟'],cube:['ليش ينكسر المكعب على شكل ساعة رملية؟','وش تأثير نسبة الماء للأسمنت؟'],tension:['وش معنى الاختناق؟','وش حدود قبول حديد 360/520؟'],mn:['متى تكون اللامركزية كبيرة؟','ليش نهمل N إذا النسبة أقل من 0.04؟']};
+const SUG={level:['ليش ننصب الجهاز في منتصف المسافة؟','كيف أحسب خطأ القفل المسموح؟'],hydro:['ليش الأسطح المنحنية ما تعطي عزم؟','وش الفرق بين الغمر الجزئي والكلي؟'],home:['وش الفرق بين المعمل الافتراضي والحقيقي؟','أي تجربة أبدأ فيها؟'],slabs:['ليش الهوردي أخف من المصمتة؟','كيف أحسب حمل العصب؟','متى أستخدم الوفل سلاب؟'],beams:['ليش الشروخ المائلة تطلع قرب الركائز؟','وش وظيفة الكانات؟'],cube:['ليش ينكسر المكعب على شكل ساعة رملية؟','وش تأثير نسبة الماء للأسمنت؟'],tension:['وش معنى الاختناق؟','وش حدود قبول حديد 360/520؟'],mn:['متى تكون اللامركزية كبيرة؟','ليش نهمل N إذا النسبة أقل من 0.04؟']};
 const view=()=>{const v=[...document.querySelectorAll('#subjects,main>section')].find(s=>!s.hidden);return v||document.body};
 function context(){
  const v=view(),id=v.id,h=v.querySelector('h1,h2'),cr=v.querySelector('.crumb');
