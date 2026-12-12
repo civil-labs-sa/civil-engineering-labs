@@ -116,7 +116,7 @@ tr.cur td{background:color-mix(in srgb,var(--org) 9%,transparent)}
 .proc{margin:6px 0 10px;padding-inline-start:20px;font-size:14px;display:grid;gap:4px}
 .proc li{color:var(--mut)}
 .proc li.on{color:var(--ink);font-weight:700}
-.proc li.dn{color:var(--org);text-decoration:line-through}
+.proc li.dn{color:var(--org)}
 .xl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .xl li{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;flex-wrap:wrap}
 .xl li b{font:800 22px Cairo,sans-serif;color:var(--mut);width:1.5em}
@@ -152,6 +152,37 @@ h1{color:light-dark(#0a5a41,#e8e4d8)}
 .autobar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--bg);padding:10px 0;margin-bottom:10px;border-bottom:1px solid var(--line)}
 .autobar .btn.go{flex:none;min-width:240px}.autobar span{color:var(--mut);font-size:14px}
 @media(min-width:1001px){.mod>.view{position:sticky;top:84px;align-self:start}}
+/* ---- polish ---- */
+.dark{background:#083d2c radial-gradient(circle at 85% 0,#13704f,transparent 55%);position:relative}
+.dark::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgb(255 255 255/.05) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.05) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.dark .wrap{position:relative}
+.dark .hd h2{font-size:clamp(28px,3.6vw,42px)}
+.dark .hd h2::after{content:"";display:block;width:72px;height:4px;background:var(--gold);border-radius:2px;margin-top:12px}
+.lvh{display:inline-flex;align-items:center;gap:8px;background:rgb(184 151 90/.18);border:1px solid rgb(184 151 90/.5);color:#f3e6c8;padding:6px 16px;border-radius:999px;font-size:17px;margin-top:34px}
+.sub{transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 2px 0 rgb(0 0 0/.15)}
+.sub:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgb(0 0 0/.28);border-color:var(--gold)}
+.sub svg{color:var(--gold)}
+.sub .ex li em{background:rgb(255 255 255/.08);padding:1px 8px;border-radius:999px}
+.sub .ex li a+em{background:var(--org);color:#fff;opacity:1}
+.sub.live{background:linear-gradient(180deg,#fbf5e7,#f1e5c8)}
+.sub.live svg{color:var(--org)}
+.mod>.view{border:1px solid var(--line);box-shadow:0 10px 30px rgb(11 110 79/.08)}
+.stage{background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgb(0 0 0/.05)}
+.proc{list-style:none;padding:0;counter-reset:p;gap:6px}
+.proc li{counter-increment:p;display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;transition:background .3s}
+.proc li::before{content:counter(p);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1.5px solid var(--line);background:var(--bg)}
+.proc li.on{background:rgb(11 110 79/.1);color:var(--ink)}
+.proc li.on::before{background:var(--org);border-color:var(--org);color:#fff;box-shadow:0 0 0 4px rgb(184 151 90/.35)}
+.proc li.dn::before{content:"✓";background:var(--gold);border-color:var(--gold);color:#fff}
+.kpi b{color:var(--org);font-family:Cairo,sans-serif}
+.kpi span{font-size:13px}
+.verdict{border-inline-start:4px solid var(--org);background:rgb(11 110 79/.06)}
+.verdict.warn{border-inline-start-color:#c0392b}
+.autobar{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 6px 18px rgb(0 0 0/.06)}
+.autobar span{font-size:15px}.autobar span b{color:var(--org)}
+.card[id$=rep]{border:2px solid var(--gold);box-shadow:0 10px 28px rgb(184 151 90/.18)}
+.card[id$=rep] h3{color:var(--org);font-size:22px}
+.crumb a{color:var(--org)}
 </style>
 </head>
 <body>
@@ -725,7 +756,7 @@ $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.LL=+b.dataset.v;$('ll').value=S.LL;update()}});
 for(const id of ['lx','ly','ll'])$(id).addEventListener('input',e=>{S[{lx:'Lx',ly:'Ly',ll:'LL'}[id]]=+e.target.value;update()});
 $('xray').addEventListener('change',e=>{S.xray=e.target.checked;if(S.xray&&S.stage<3)S.stage=3;update()});
-$('play').addEventListener('click',()=>{if(timer)return stop();S.stage=0;update();$('play').textContent='إيقاف';timer=setInterval(()=>{if(S.stage>=4)return stop();S.stage++;update()},1500)});
+$('play').addEventListener('click',()=>{if(timer)return stop();S.stage=0;update();$('play').textContent='إيقاف';timer=setInterval(()=>{if(S.stage>=4)return stop();S.stage++;update()},2600)});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'&&S.stage<4){S.stage++;update()}if(e.key==='ArrowRight'&&S.stage>0){S.stage--;update()}});
 
 try{const sv=JSON.parse(localStorage.getItem('slabs')||'null');if(sv){Object.assign(S,sv);$('lx').value=S.Lx;$('ly').value=S.Ly;$('ll').value=S.LL}}catch(e){}
@@ -892,7 +923,7 @@ $('cgo').addEventListener('click',()=>{
  else if(s===2){C.step=3;$('cver').textContent=`الكتلة ${sp.m.toFixed(3)} kg، الكثافة ${f0(sp.rho)} kg/m³. ضع المكعب في منتصف الألواح والوجه المصبوب للجانب.`}
  else if(s===3){C.step=4;$('cver').textContent='المكعب في مكانه. اضبط معدل التحميل 0.6 MPa/s وابدأ.'}
  else if(s===4){C.t=0;C.crack=0;C.run=true;setBtn();$('cver').textContent='الحمل يزداد بمعدل ثابت...';
-  const red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),dur=red?1:4200;
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),dur=red?1:7000;
   const step=now=>{C.t=Math.min(1,(now-t0)/dur);if(C.t>e0/eu+.15)C.crack=1;drawC();$('cT').textContent=f0(sig(C.t*eu,sp.f)/.6);if(C.t<1)return requestAnimationFrame(step);C.run=false;C.crack=1;C.step=5;drawC();setBtn();$('cver').textContent=`انكسر المكعب عند ${f0(sp.f*sp.a*sp.b/1000)} kN بعد ${f0(sp.f/.6)} ثانية تقريبًا. الانهيار على شكل ساعة رملية: انهيار مُرضٍ.`};
   requestAnimationFrame(step);return}
  else if(s===5){C.set.push({...sp,P:sp.f*sp.a*sp.b/1000});renderLog();C.step=0;C.t=0;C.crack=0;C.sp=newSpec();$('cver').textContent=C.set.length<3?`سُجّلت العينة ${C.set.length}. أخرج المكعب التالي من الحوض.`:'اكتملت المجموعة. شاهد التقرير بالأسفل.'}
@@ -983,7 +1014,7 @@ $('tgo').addEventListener('click',()=>{if(T.run)return;if(T.set.length>=3&&T.ste
  else if(s===1){T.step=2;$('tver').textContent=`عُلّم طول القياس L₀ = ${5*d} مم. ثبّت العينة في الفكّين وتأكد أنها رأسية.`}
  else if(s===2){T.step=3;$('tver').textContent='العينة مثبتة ومقياس الاستطالة مركّب. ابدأ التحميل.'}
  else if(s===3){T.t=0;T.run=true;tbtn();$('tver').textContent='التحميل جارٍ بمعدل ثابت...';
-  const red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),dur=red?1:5000;
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),dur=red?1:8000;
   const step=now=>{T.t=Math.min(1,(now-t0)/dur);draw();if(T.t<1)return requestAnimationFrame(step);T.run=false;T.step=4;upd();tbtn();
    $('tver').textContent=`حمل الخضوع ${Math.round(sp.fy*A/1000)} kN وأقصى حمل ${Math.round(sp.fu*A/1000)} kN. انكسرت العينة بعد اختناق واضح. اجمع القطعتين وقِس طول القياس.`};
   requestAnimationFrame(step);return}
@@ -1128,11 +1159,11 @@ function log(){$('slog').tBodies[0].innerHTML=SL.set.map((r,i)=>`<tr><td>${i+1}<
 function reset(){Object.assign(SL,{step:0,run:false,layer:0,rods:0,lift:0,set:[],sp:newSp()});$('sver').textContent='محاولتان من نفس الخلطة. ابدأ بترطيب القمع واللوح.';log();proc();draw()}
 function newTrial(){Object.assign(SL,{step:0,layer:0,rods:0,lift:0,sp:newSp()})}
 const red=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function rod(done){SL.run=true;SL.rods=0;proc();const t0=performance.now(),dur=red()?1:2200;const f=now=>{const q=Math.min(1,(now-t0)/dur);SL.rods=Math.min(25,Math.floor(q*25)+ (q>=1?0:0));SL.rodY=Math.abs(Math.sin(q*25*Math.PI))*80;draw();if(q<1)return requestAnimationFrame(f);SL.rods=25;SL.run=false;done();proc();draw()};requestAnimationFrame(f)}
+function rod(done){SL.run=true;SL.rods=0;proc();const t0=performance.now(),dur=red()?1:3800;const f=now=>{const q=Math.min(1,(now-t0)/dur);SL.rods=Math.min(25,Math.floor(q*25)+ (q>=1?0:0));SL.rodY=Math.abs(Math.sin(q*25*Math.PI))*80;draw();if(q<1)return requestAnimationFrame(f);SL.rods=25;SL.run=false;done();proc();draw()};requestAnimationFrame(f)}
 $('sgo').addEventListener('click',()=>{if(SL.run)return;if(SL.set.length>=2&&SL.step===0)return reset();const s=SL.step;
  if(s===0){SL.step=1;$('sver').textContent='القمع مثبت بالقدمين على اللوح المبلل. املأ الطبقة الأولى.'}
  else if(s>=1&&s<=3){SL.layer=s;rod(()=>{SL.step=s+1;$('sver').textContent=s<3?`دُكّت الطبقة ${s} بـ 25 دكة موزعة على كامل المقطع.`:'اكتمل الملء وسُوّي السطح بقضيب الدك. ارفع القمع الآن.'});return}
- else if(s===4){SL.run=true;proc();const t0=performance.now(),dur=red()?1:1600;const f=now=>{SL.lift=Math.min(1,(now-t0)/dur);draw();if(SL.lift<1)return requestAnimationFrame(f);SL.run=false;SL.step=5;$('sver').textContent=`رُفع القمع. شكل الهبوط: ${SL.sp.shape}. ضع القمع مقلوبًا بجانب الخرسانة وقِس الهبوط.`;proc();draw()};requestAnimationFrame(f);return}
+ else if(s===4){SL.run=true;proc();const t0=performance.now(),dur=red()?1:2800;const f=now=>{SL.lift=Math.min(1,(now-t0)/dur);draw();if(SL.lift<1)return requestAnimationFrame(f);SL.run=false;SL.step=5;$('sver').textContent=`رُفع القمع. شكل الهبوط: ${SL.sp.shape}. ضع القمع مقلوبًا بجانب الخرسانة وقِس الهبوط.`;proc();draw()};requestAnimationFrame(f);return}
  else if(s===5){SL.step=6;$('sver').textContent=`الهبوط المقاس ${R(SL.sp.s)} mm، الفئة ${cls(SL.sp.s)}.`}
  else if(s===6){SL.set.push(SL.sp);log();newTrial();$('sver').textContent=SL.set.length<2?'سُجّلت المحاولة الأولى. نظّف القمع وكرر بعينة ثانية.':'اكتملت المحاولتان. شاهد التقرير بالأسفل.'}
  proc();draw()});
@@ -1198,7 +1229,7 @@ $('ago').addEventListener('click',()=>{if(A.run)return;const s=A.step;
  if(s===0){A.step=1;A.n=0;A.N=0;A.wm=0;A.cur=A.w+gs()*.4;$('aver').textContent=`خُلطت التربة بالماء حتى صارت عجينة متجانسة (w ≈ ${A.w}%).`}
  else if(s===1){A.step=2;$('aver').textContent='العجينة في الكأس بسطح مستوٍ. اشقّ الأخدود بأداة التشقيق.'}
  else if(s===2){A.step=3;A.N=Nof(A.cur);$('aver').textContent='الأخدود جاهز. أدر المقبض بمعدل دقتين في الثانية.'}
- else if(s===3){A.run=true;proc();const N=Math.max(1,Math.min(80,A.N)),t0=performance.now(),dur=red()?1:Math.min(5000,N*110);
+ else if(s===3){A.run=true;proc();const N=Math.max(1,Math.min(80,A.N)),t0=performance.now(),dur=red()?1:1.7*Math.min(5000,N*110);
   const f=now=>{const q=Math.min(1,(now-t0)/dur);A.n=Math.floor(q*N);draw();if(q<1)return requestAnimationFrame(f);A.n=N;A.run=false;A.step=4;
    $('aver').textContent=A.N>50?`احتاج ${A.N} دقة: التربة جافة جدًا. سجّلها، وفي المحاولة القادمة زِد الماء.`:A.N<10?`التأم بعد ${A.N} دقات فقط: التربة رطبة جدًا. سجّلها وقلّل الماء.`:`التأم الأخدود بعد ${A.N} دقة. خذ عينة للفرن.`;proc();draw()};requestAnimationFrame(f);return}
  else if(s===4){A.wm=A.cur+gs()*.3;A.trials.push({N:A.N,w:A.wm});log();A.step=0;A.n=0;const t=A.trials.length,lo=A.trials.some(r=>r.N<25),hi=A.trials.some(r=>r.N>25);
@@ -1220,33 +1251,34 @@ const steps={go:'go',rs:'rs'};
 const CFG={
  cube:{go:'cgo',rs:'crs',rep:'crep'},tension:{go:'tgo',rs:'trs',rep:'trep'},slump:{go:'sgo',rs:'srs',rep:'srep'},
  atterberg:{go:'ago',rs:'ars',rep:'arep',pl:'apl'},
- slabs:{run:async ok=>{for(let i=0;i<5&&ok();i++){$('st'+i)?.click();await W(1800)}}},
- beams:{run:async ok=>{const w=+$('bw').value||40,P=+$('bP').value||120;for(let i=0;i<=20&&ok();i++){setR('bw',Math.round(w*i/20/5)*5);setR('bP',Math.round(P*i/20/10)*10);await W(300)}}},
- mn:{run:async ok=>{for(const b of document.querySelectorAll('#mnPre button')){if(!ok())break;b.click();await W(2600)}}}
+ slabs:{run:async ok=>{for(let i=0;i<5&&ok();i++){$('st'+i)?.click();await W(3200)}}},
+ beams:{run:async ok=>{const w=+$('bw').value||40,P=+$('bP').value||120;for(let i=0;i<=20&&ok();i++){setR('bw',Math.round(w*i/20/5)*5);setR('bP',Math.round(P*i/20/10)*10);await W(650)}}},
+ mn:{run:async ok=>{for(const b of document.querySelectorAll('#mnPre button')){if(!ok())break;b.click();await W(4500)}}}
 };
+let cap=()=>{};
 async function stepRun(c,ok){
  $(c.rs).click();await W(300);
  for(let k=0;k<400&&ok();k++){
   if(vis($(c.rep)))return;
   const g=$(c.go);
-  if(c.pl&&vis($(c.pl))){$(c.pl).click();await W(600);continue}
+  if(c.pl&&vis($(c.pl))){$(c.pl).click();await W(1500);continue}
   if(!g.disabled){
    if(c.pl&&window.__AT.step===0){const A=window.__AT,t=A.trials.length,f=[-.3,.05,.32][t%3];setR('aw',Math.max(15,Math.min(80,Math.round(A.soil.LL+A.soil.If*f))))}
-   g.click();await W(900)
+   g.click();cap();await W(2400)
   }else await W(250)
  }
 }
 for(const [id,c] of Object.entries(CFG)){
  const sec=$(id),mod=sec&&sec.querySelector('.mod');if(!mod)continue;
- const bar=document.createElement('div');bar.className='autobar';
+ const bar=document.createElement('div');bar.className='autobar';const pr=sec.querySelector('.proc');
  bar.innerHTML='<button class="btn go auto" type="button">▶ شغّل التجربة كاملة</button><span>ضغطة واحدة وتُنفَّذ كل الخطوات أمامك</span>';
- mod.before(bar);const b=bar.querySelector('button');let tok=0;
+ mod.before(bar);const b=bar.querySelector('button'),sp=bar.querySelector('span');let tok=0;
  b.addEventListener('click',async()=>{
   if(b.dataset.on){tok++;delete b.dataset.on;b.textContent='▶ شغّل التجربة كاملة';return}
   const my=++tok,ok=()=>tok===my&&location.hash.slice(1)===id||(tok===my&&!location.hash&&sec.offsetParent);
-  b.dataset.on=1;b.textContent='■ إيقاف';
+  b.dataset.on=1;b.textContent='■ إيقاف';cap=()=>{const li=pr&&pr.querySelector('li.on');sp.innerHTML=li?'<b>الخطوة الآن:</b> '+li.textContent:'جارٍ التنفيذ...'};cap();
   bar.scrollIntoView({behavior:'smooth',block:'start'});await W(400);
-  try{c.run?await c.run(ok):await stepRun(c,ok)}finally{if(tok===my){delete b.dataset.on;b.textContent='↻ أعد التجربة كاملة';const r=c.rep&&$(c.rep);if(vis(r))setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'nearest'}),300)}}
+  try{c.run?await c.run(ok):await stepRun(c,ok)}finally{if(tok===my){delete b.dataset.on;b.textContent='↻ أعد التجربة كاملة';sp.textContent='اكتملت التجربة ✓ شاهد النتائج والتقرير';const r=c.rep&&$(c.rep);if(vis(r))setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'nearest'}),300)}}
  });
 }
 }
