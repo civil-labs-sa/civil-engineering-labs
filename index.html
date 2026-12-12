@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المعامل الافتراضية للهندسة المدنية</title>
+<meta name="claude:search" content="نموذج لمنصة معامل افتراضية تفاعلية فيها مساعد ذكي للأسئلة للجانب العملي من مواد الهندسة المدنية باللغة العربية، مرتبة حسب المستوى الدراسي مع قائمة تجارب كل مادة. يختار الطالب نوع البلاطة الخرسانية (وفل، هوردي، مصمتة في اتجاهين) ويشاهد مراحل التنفيذ ثلاثية الأبعاد من الشدة إلى الصب والتحميل، ويغيّر البحور والأحمال ليرى الهبوط ومسار الأحمال. ويضم كمرة يحمّلها الطالب ليرى مخطط القص والعزم والشروخ، واختبار كسر مكعب خرسانة مع منحنى الإجهاد والانفعال. تصميم بلون برتقالي إنشائي وخلفية بيضاء، يشبه مختبرًا افتراضيًا أو محاكيًا إنشائيًا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, precise like a site drawing
+   IDEA a construction site you walk through stage by stage, plus the engineer's calc sheet
+   PICTURE isometric slab bay that builds itself: props, blocks, rebar, pour, then sags under load
+   COLOUR white ground, near-black ink, hi-vis orange band and sag heat, plywood, concrete greys, yellow pans
+   TYPE Cairo 800 for titles + IBM Plex Sans Arabic for text
+   LAYOUT laptop: controls column on the start side, big 3D bay beside it; then plan, section, table. phone: title, picture, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141516);--ink:light-dark(#17181a,#ecebe7);--mut:light-dark(#5d5f63,#a9aaa6);--line:light-dark(#dedcd6,#34363a);--panel:light-dark(#f4f1ea,#17211c);--org:#0b6e4f;--orgk:#ffffff;--gold:#b8975a;--hot:#c4881c;--ct:light-dark(#bdbab3,#8d8a84);--cr:light-dark(#94918b,#6a6863);--cl:light-dark(#a8a59f,#7a7873);--wt:#d4a066;--wr:#a8733d;--wl:#bb8448;--bt:light-dark(#d9d5cc,#b8b3a8);--br:light-dark(#aaa59b,#8a857b);--bl:light-dark(#c1bcb1,#a09b90);--pt:#f2b705;--pr:#b98a00;--pl:#d8a300;--rb:light-dark(#6b2f12,#e08a5a);--chip:light-dark(#f8f6f1,#1c2722)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:.3em 0}
+.band{padding-block:clamp(22px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{background:linear-gradient(90deg,#075a40,#0b6e4f 60%,#0f7d5a);color:#fff;border-bottom:4px solid var(--gold);padding-block:14px}
+.top .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font:800 20px Cairo,sans-serif;display:flex;gap:10px;align-items:center}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;padding:8px 12px;border-radius:999px;font-size:15px}
+.nav a.on{background:#fff;color:#0b6e4f;font-weight:600}
+.nav a:hover:not(.on){background:rgb(255 255 255/.14)}
+.hd{display:flex;justify-content:space-between;gap:16px 32px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.hd p{color:var(--mut);max-width:62ch}
+.note{font-size:13px;color:var(--mut)}
+.mod{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px}
+.ctl{display:flex;flex-direction:column;gap:16px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.seg button{border:0;background:none;border-radius:9px;min-height:44px;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--org);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.lab{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.lab b{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--org);background:none}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pre button{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+.pre button.on{border-color:var(--org);color:var(--org);font-weight:600}
+.stage{background:var(--panel);border-radius:14px;padding:14px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:8px 0}
+.steps button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:44px;font-size:13px;line-height:1.25;padding:4px 2px}
+.steps button.on{background:var(--org);border-color:var(--org);color:var(--orgk);font-weight:600}
+.steps button.done{border-color:var(--org)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--org);background:var(--org);color:#fff;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--org)}
+.cap{font-size:15px;min-height:4.8em}
+.view{background:var(--panel);border-radius:16px;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.fig{position:relative;min-height:440px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.vtag{position:absolute;top:12px;inset-inline-start:14px;font-size:14px;background:var(--bg);border-radius:8px;padding:4px 10px;font-weight:600}
+.vleg{position:absolute;bottom:12px;inset-inline-end:14px;font-size:13px;display:flex;gap:6px;align-items:center;background:var(--bg);border-radius:8px;padding:4px 10px}
+.vleg i{display:inline-block;width:70px;height:8px;border-radius:4px;background:linear-gradient(to left,var(--hot),var(--ct))}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg)}
+.kpi{padding:12px 16px;border-inline-start:1px solid var(--line)}
+.kpi:first-child{border:0}
+.kpi span{display:block;font-size:13px;color:var(--mut)}
+.kpi b{font:800 clamp(22px,2.4vw,30px)/1.1 Cairo,sans-serif;white-space:nowrap}
+.kpi small{font-size:13px;color:var(--mut);white-space:nowrap}
+.meter{height:8px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:#2f9e44;border-radius:4px}
+.meter i.bad{background:#d6336c}
+.verdict{font-size:14px;border-radius:10px;padding:10px 12px;background:var(--chip);border:1px solid var(--line)}
+.verdict.warn{border-color:var(--org)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .fig{min-height:250px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+svg{direction:ltr}
+svg text{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.card svg text{stroke:var(--bg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.cur td{background:color-mix(in srgb,var(--org) 9%,transparent)}
+.dark{background:#083d2c radial-gradient(circle at 85% 0,#0f5a41,transparent 60%);color:#f1efe8}
+.dark .hd p{color:#c9dcd2}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sub{border:1px solid #1f6a50;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;background:#0d4a35}
+.sub svg{width:44px;height:44px}
+.sub p{font-size:15px;color:#d3e3da}
+.sub .st{font-size:13px;color:#b5cfc2;margin-top:auto}
+.sub.live{background:#f3ead6;color:#10261c;border-color:var(--gold);border-width:2px}
+.sub.live p,.sub.live .st{color:#10261c}
+.sub a{color:inherit;font-weight:700}
+.lvh{margin:26px 0 12px;font-size:20px}
+.lvh:first-child{margin-top:0}
+.code{font:500 13px "IBM Plex Sans Arabic",sans-serif;opacity:.7;white-space:nowrap}
+.grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin-bottom:16px;color:var(--mut)}
+.crumb a{color:var(--ink);font-weight:600}
+.crumb i{font-style:normal}
+.sub .ttl{text-decoration:none}
+.sub a.st{text-decoration:none;font-weight:600}
+.calc td{vertical-align:middle}
+.calc td:first-child{color:var(--mut);width:2.5em}
+.proc{margin:6px 0 10px;padding-inline-start:20px;font-size:14px;display:grid;gap:4px}
+.proc li{color:var(--mut)}
+.proc li.on{color:var(--ink);font-weight:700}
+.proc li.dn{color:var(--org);text-decoration:line-through}
+.xl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.xl li{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;flex-wrap:wrap}
+.xl li b{font:800 22px Cairo,sans-serif;color:var(--mut);width:1.5em}
+.xl li span{flex:1;font-size:17px;font-weight:600;min-width:12em}
+.xl li.rd{border-color:var(--org);background:color-mix(in srgb,var(--org) 7%,transparent)}
+.xl li.rd b{color:var(--org)}
+.xl li em{font-style:normal;color:var(--mut);font-size:14px}
+.xl .btn{display:inline-flex;align-items:center;text-decoration:none}
+.ex{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.ex li{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:6px 0;border-bottom:1px solid rgb(255 255 255/.12)}
+.sub.live .ex li{border-color:rgb(0 0 0/.15)}
+.ex em{font-style:normal;font-size:13px;white-space:nowrap;opacity:.75}
+.ex a+em{opacity:1;font-weight:600}
+@media(max-width:1000px){.mod{grid-template-columns:minmax(0,1fr)}.view{order:-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(3){border:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}.fig{min-height:330px}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut)}.steps button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.brief{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:0;border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:14px;background:var(--panel);margin-bottom:20px;overflow:hidden}
+.brief>div{padding:12px 16px}.brief>div+div{border-inline-start:1px solid var(--line)}
+.brief b{display:block;font:700 15px Cairo,sans-serif;color:var(--org);margin-bottom:2px}
+.brief p{margin:0;font-size:14.5px}.brief ol{margin:0;padding-inline-start:20px;font-size:14.5px}
+@media(max-width:820px){.brief{grid-template-columns:1fr}.brief>div+div{border-inline-start:0;border-top:1px solid var(--line)}}
+.nx{margin:8px 0 6px;font-size:13.5px;font-weight:600;color:var(--org)}
+.btn.go{flex:1;min-height:52px;font-size:17px;box-shadow:0 4px 0 #064a35;border-color:#064a35;animation:gp 2s ease-in-out infinite}
+.btn.go:active{transform:translateY(2px);box-shadow:0 2px 0 #064a35}.btn.go:disabled{opacity:.55;animation:none}
+@keyframes gp{0%,100%{outline:0 solid rgb(184 151 90/.0)}50%{outline:4px solid rgb(184 151 90/.45)}}
+@media(prefers-reduced-motion:reduce){.btn.go{animation:none}}
+.proc li.on{font-weight:700}
+.mod>.view,.mod>.ctl>.stage,.fig{border-radius:14px}
+.band:nth-of-type(even){background:linear-gradient(180deg,rgb(11 110 79/.035),transparent 240px)}
+h1{color:light-dark(#0a5a41,#e8e4d8)}
+.hd h1::after{content:"";display:block;width:64px;height:4px;background:var(--gold);border-radius:2px;margin-top:10px}
+.autobar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--bg);padding:10px 0;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.autobar .btn.go{flex:none;min-width:240px}.autobar span{color:var(--mut);font-size:14px}
+@media(min-width:1001px){.mod>.view{position:sticky;top:84px;align-self:start}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <a class="brand" href="#home" style="color:inherit;text-decoration:none"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="12" width="24" height="5" fill="currentColor"/><rect x="5" y="17" width="3" height="10" fill="currentColor"/><rect x="22" y="17" width="3" height="10" fill="currentColor"/><path d="M3 12 15 4 27 12" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>المعامل الافتراضية للهندسة المدنية</a>
+  <nav class="nav" aria-label="المستويات">
+   <a href="#lv3" class="on">المستوى 3</a><a href="#lv4">المستوى 4</a><a href="#lv5">المستوى 5</a><a href="#lv6">المستوى 6</a><a href="#lv7">المستوى 7</a><a href="#lv9">المستوى 9</a>
+  </nav>
+ </div>
+</header>
+<section class="band dark" id="subjects">
+ <div class="wrap">
+  <div class="hd"><div><h2>المعامل الافتراضية حسب المستوى الدراسي</h2><p>المنصة تغطي الجانب العملي من كل مادة: تجارب المعمل نفسها بأجهزتها وخطواتها وقراءاتها، يجريها الطالب افتراضيًا في أي وقت ومن أي مكان.</p></div></div>
+  <div id="levels"></div>
+  <p class="note" style="color:#b5cfc2;margin-top:18px">اختر المقرر لفتح معمله، أو التجربة مباشرة. مأخوذة من الخطة الدراسية لقسم الهندسة المدنية: مقررات القسم التي لها جانب عملي فقط.</p>
+ </div>
+</section>
+
+<main>
+<section class="band" id="slabs">
+ <div class="wrap">
+  <div class="hd">
+   <div><h1>تجربة تنفيذ البلاطات الخرسانية</h1>
+   <p>اختر نوع البلاطة، وامشِ معها مرحلة بمرحلة من الشدة حتى الصب، ثم حمّلها وشاهد كيف تهبط وإلى أين يذهب الحمل.</p></div>
+   <p class="note">نموذج تخيلي للتعليم. الأرقام تقديرية مبسّطة وليست تصميمًا إنشائيًا.</p>
+  </div>
+
+  <div class="brief"><div><b>الهدف</b><p>فهم مراحل تنفيذ البلاطات (وفل، هوردي، مصمتة) وسلوكها تحت الحمل.</p></div><div><b>الأدوات والمعطيات</b><p>شدة خشبية، بلوك أو قوالب، حديد تسليح، خرسانة.</p></div><div><b>كيف تبدأ</b><ol><li>اختر نوع البلاطة.</li><li>اضغط «شغّل التجربة كاملة» لتمر المراحل من الشدة حتى التحميل.</li><li>في مرحلة التحميل غيّر الحمل وشاهد الهبوط وتوزيع الحمل.</li></ol></div></div>
+  <div class="mod">
+   <div class="ctl">
+    <div class="seg" role="group" aria-label="نوع البلاطة">
+     <button id="t-waffle" data-t="waffle">وفل سلاب</button>
+     <button id="t-hordi" data-t="hordi">هوردي</button>
+     <button id="t-solid" data-t="solid">مصمتة باتجاهين</button>
+    </div>
+
+    <div class="stage">
+     <div class="lab"><span>مرحلة التنفيذ</span><b id="stN"></b></div>
+     <div class="steps" id="steps"></div>
+     <p class="cap" id="cap"></p>
+     <div class="row">
+      <button class="btn" id="play">شغّل المراحل</button>
+      <label class="chk"><input type="checkbox" id="xray"> أشعة: أظهر ما داخل الخرسانة</label>
+     </div>
+    </div>
+
+    <div>
+     <div class="lab"><label for="lx">البحر في اتجاه X</label><b id="lxv"></b></div>
+     <input type="range" id="lx" min="3" max="14" step="0.5" value="8">
+     <div class="lab"><label for="ly">البحر في اتجاه Y</label><b id="lyv"></b></div>
+     <input type="range" id="ly" min="3" max="14" step="0.5" value="8">
+     <div class="lab"><label for="ll">الحمل الحي</label><b id="llv"></b></div>
+     <input type="range" id="ll" min="1.5" max="10" step="0.5" value="2">
+     <div class="pre" id="pre"></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+   </div>
+
+   <div class="view">
+    <div class="fig" id="f3"><svg id="s3" role="img" aria-label="منظر ثلاثي الأبعاد للبلاطة"></svg></div>
+    <div class="vtag" id="vtag"></div>
+    <div class="vleg" id="vleg" hidden><span>بدون هبوط</span><i></i><span>أقصى هبوط</span></div>
+    <div class="kpis">
+     <div class="kpi"><span>السمك الكلي</span><b id="kh"></b> <small>سم</small></div>
+     <div class="kpi"><span>الوزن الذاتي</span><b id="ksw"></b> <small>kN/m²</small></div>
+     <div class="kpi"><span>خرسانة لكل م²</span><b id="kc"></b> <small>م³</small></div>
+     <div class="kpi"><span>الهبوط / المسموح</span><b id="kd"></b> <small id="kdl"></small><div class="meter"><i id="km"></i></div></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="two">
+   <div class="card">
+    <h3 id="planT">مسار الحمل إلى الجسور</h3>
+    <p class="note" id="planN"></p>
+    <div class="fig"><svg id="sp" role="img" aria-label="مسقط أفقي لتوزيع الأحمال"></svg></div>
+   </div>
+   <div class="card">
+    <h3>مقطع عرضي بالمقياس الحقيقي</h3>
+    <p class="note" id="secN"></p>
+    <div class="fig"><svg id="ss" role="img" aria-label="مقطع عرضي في البلاطة"></svg></div>
+    <div class="leg"><span><i style="background:var(--ct)"></i>خرسانة</span><span id="lgB"><i style="background:var(--bt)"></i>بلوك هوردي</span><span><i style="background:var(--rb)"></i>حديد تسليح</span></div>
+   </div>
+  </div>
+
+  <div class="card" id="hbcalc" style="margin-top:20px"></div>
+  <div style="margin-top:28px">
+   <h2 id="cmpT">مقارنة الأنواع الثلاثة لنفس البحور والأحمال</h2>
+   <p class="note" style="margin-bottom:10px">الأرقام تتحدث مع المنزلقات أعلاه. الصف المظلل هو النوع المعروض.</p>
+   <div class="scroll"><table class="stack" id="cmp"></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="beams">
+ <div class="wrap">
+  <div class="hd">
+   <div><h1>تجربة انحناء الكمرة الخرسانية</h1>
+   <p>كمرة بسيطة الارتكاز عرضها 30 سم. غيّر الأحمال والعمق والحديد، وشاهد مخطط القص والعزم يتغير لحظيًا، والشروخ تظهر حيث تتجاوز الإجهادات مقاومة الخرسانة.</p></div>
+   <p class="note">الأحمال مُصعَّدة (Ultimate). f<sub>cu</sub> = 25 N/mm²، f<sub>y</sub> = 360 N/mm²، حديد قطر 16 مم، حسب الكود المصري كما في مذكرة المقرر.</p>
+  </div>
+  <div class="brief"><div><b>الهدف</b><p>ملاحظة شروخ الانحناء والقص في كمرة مسلحة ومقارنة العزم والقص بمقاومة القطاع.</p></div><div><b>الأدوات والمعطيات</b><p>كمرة بسيطة عرض 30 سم، f<sub>cu</sub> 25، f<sub>y</sub> 360، أحمال موزعة ومركزة.</p></div><div><b>كيف تبدأ</b><ol><li>حدّد البحر وعمق الكمرة وعدد الأسياخ.</li><li>اضغط «شغّل التجربة كاملة» ليزيد الحمل تدريجيًا.</li><li>راقب الشروخ ومخططي القص والعزم والحكم أسفل المؤشرات.</li></ol></div></div>
+  <div class="mod">
+   <div class="ctl">
+    <div>
+     <div class="lab"><label for="bL">البحر</label><b id="bLv"></b></div>
+     <input type="range" id="bL" min="3" max="10" step="0.5" value="6">
+     <div class="lab"><label for="bw">حمل موزع</label><b id="bwv"></b></div>
+     <input type="range" id="bw" min="0" max="80" step="5" value="25">
+     <div class="lab"><label for="bP">حمل مركز</label><b id="bPv"></b></div>
+     <input type="range" id="bP" min="0" max="200" step="10" value="60">
+     <div class="lab"><label for="ba">موضع الحمل المركز من الركيزة اليمنى</label><b id="bav"></b></div>
+     <input type="range" id="ba" min="0.1" max="0.9" step="0.05" value="0.5">
+     <div class="lab"><label for="bh">عمق الكمرة</label><b id="bhv"></b></div>
+     <input type="range" id="bh" min="0.4" max="0.9" step="0.05" value="0.6">
+     <div class="lab"><label for="bn">عدد أسياخ الحديد السفلي</label><b id="bnv"></b></div>
+     <input type="range" id="bn" min="2" max="8" step="1" value="6">
+    </div>
+    <label class="chk"><input type="checkbox" id="bst" checked> إظهار الكانات</label>
+    <div class="verdict" id="bver"></div>
+   </div>
+   <div class="view">
+    <div class="fig" id="fb"><svg id="sb" role="img" aria-label="كمرة مع مخطط القص والعزم"></svg></div>
+    <div class="kpis">
+     <div class="kpi"><span>أقصى عزم</span><b id="bM"></b> <small>kN·m</small></div>
+     <div class="kpi"><span>مقاومة العزم M<sub>u</sub></span><b id="bMn"></b> <small>kN·m</small><div class="meter"><i id="bMm"></i></div></div>
+     <div class="kpi"><span>أقصى قص</span><b id="bV"></b> <small>kN</small></div>
+     <div class="kpi"><span>قص تتحمله الخرسانة Q<sub>cu</sub></span><b id="bVc"></b> <small>kN</small><div class="meter"><i id="bVm"></i></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="cube">
+ <div class="wrap">
+  <div class="hd">
+   <div><h1>تجربة اختبار الضغط لمكعب الخرسانة</h1>
+   <p>اختبار مجموعة من 3 مكعبات (150 مم) من نفس الخلطة، بنفس خطوات المعمل: الإخراج من حوض المعالجة، ثم القياس، ثم الوزن، ثم التحميل حتى الكسر، ثم التسجيل. نتائج العينات تتفاوت كما في الواقع، ويُستخرج تقرير بالمتوسط والانحراف المعياري.</p></div>
+   <p class="note">المقاومة تقديرية من قانون أبرامز، للتعليم فقط.</p>
+  </div>
+  <div class="brief"><div><b>الهدف</b><p>تعيين مقاومة الضغط f<sub>cu</sub> لمكعبات خرسانية 150 مم.</p></div><div><b>الأدوات والمعطيات</b><p>3 مكعبات 150 مم، مسطرة قياس، ميزان، مكبس ضغط.</p></div><div><b>كيف تبدأ</b><ol><li>اختر نسبة الماء/الأسمنت وعمر المكعب.</li><li>اضغط «شغّل التجربة كاملة» وتابعها، أو نفّذها يدويًا خطوة بخطوة.</li><li>كرر للعينات الثلاث ثم اقرأ التقرير.</li></ol></div></div>
+  <div class="mod">
+   <div class="ctl">
+    <div>
+     <div class="lab"><label for="cw">نسبة الماء / الأسمنت</label><b id="cwv"></b></div>
+     <input type="range" id="cw" min="0.35" max="0.7" step="0.05" value="0.5">
+    </div>
+    <div>
+     <div class="lab"><span>عمر المكعب</span></div>
+     <div class="seg" role="group" aria-label="عمر المكعب" id="cage">
+      <button data-a="7">7 أيام</button><button data-a="14">14 يومًا</button><button data-a="28">28 يومًا</button>
+     </div>
+    </div>
+    <div><div class="lab"><label for="ctg">المقاومة المطلوبة</label><b id="ctgv">25 N/mm²</b></div><input type="range" id="ctg" min="15" max="40" step="5" value="25"></div>
+    <div class="stage"><div class="lab"><span>خطوات الاختبار</span></div><ol class="proc" id="cproc"></ol>
+    <p class="nx">للتنفيذ اليدوي: كل ضغطة تنفّذ الخطوة المظللة.</p><div class="row"><button class="btn go" id="cgo">ابدأ</button><button class="btn ghost" id="crs">إعادة المجموعة</button></div></div>
+    <div class="verdict" id="cver"></div>
+    <div class="scroll"><table id="clog"><thead><tr><th>العينة</th><th>الأبعاد mm</th><th>الكثافة</th><th>حمل الكسر</th><th>f<sub>cu</sub></th></tr></thead><tbody></tbody></table></div>
+   </div>
+   <div class="view">
+    <div class="two" style="margin:0;gap:0;flex:1">
+     <div class="fig"><svg id="cp" role="img" aria-label="مكبس اختبار المكعب"></svg></div>
+     <div class="fig"><svg id="cc" role="img" aria-label="منحنى الإجهاد والانفعال"></svg></div>
+    </div>
+    <div class="kpis">
+     <div class="kpi"><span>الحمل الحالي</span><b id="cL">0</b> <small>kN</small></div>
+     <div class="kpi"><span>الإجهاد</span><b id="cS">0.0</b> <small>N/mm²</small></div>
+     <div class="kpi"><span>الانفعال</span><b id="cE">0.0</b> <small>‰</small></div>
+     <div class="kpi"><span>زمن التحميل</span><b id="cT">0</b> <small>s</small></div><b id="cF" hidden></b>
+    </div>
+   </div>
+  </div>
+  <div class="card" id="crep" hidden style="margin-top:20px"></div>
+ </div>
+</section>
+
+<section class="band" id="tension">
+ <div class="wrap">
+  <div class="hd">
+   <div><h1>تجربة الشد لحديد التسليح</h1>
+   <p>اختبار 3 عينات من نفس اللفّة بخطوات المعمل: قياس القطر وكتلة المتر، ثم تعليم طول القياس، ثم التثبيت في الماكينة، ثم الشد حتى الكسر، ثم قياس الاستطالة. النتائج تتفاوت بين العينات كما في الواقع، ويُستخرج تقرير قبول.</p></div>
+   <p class="note">رتب الحديد بصيغة f<sub>y</sub>/f<sub>u</sub> (N/mm²) كما في الكود المصري. القيم نموذجية للتعليم.</p>
+  </div>
+  <div class="brief"><div><b>الهدف</b><p>تعيين إجهاد الخضوع f<sub>y</sub> والمقاومة القصوى f<sub>u</sub> والاستطالة لحديد التسليح.</p></div><div><b>الأدوات والمعطيات</b><p>ماكينة الشد العامة، قدمة، ميزان، مسطرة وعلامات طول القياس.</p></div><div><b>كيف تبدأ</b><ol><li>اختر رتبة الحديد والقطر.</li><li>اضغط «شغّل التجربة كاملة» وتابعها، أو نفّذها يدويًا خطوة بخطوة.</li><li>كرر للعينات الثلاث ثم اقرأ تقرير القبول.</li></ol></div></div>
+  <div class="mod">
+   <div class="ctl">
+    <div>
+     <div class="lab"><span>رتبة الحديد (f<sub>y</sub>/f<sub>u</sub>)</span></div>
+     <div class="seg" role="group" aria-label="رتبة الحديد" id="tg"><button data-g="240">240/350</button><button data-g="360">360/520</button><button data-g="420">420/620</button></div>
+    </div>
+    <div>
+     <div class="lab"><label for="td">قطر السيخ</label><b id="tdv"></b></div>
+     <input type="range" id="td" min="0" max="5" step="1" value="2">
+    </div>
+    <div class="stage"><div class="lab"><span>خطوات الاختبار</span></div><ol class="proc" id="tproc"></ol>
+    <p class="nx">للتنفيذ اليدوي: كل ضغطة تنفّذ الخطوة المظللة.</p><div class="row"><button class="btn go" id="tgo">ابدأ</button><button class="btn ghost" id="trs">إعادة المجموعة</button></div></div>
+    <div class="verdict" id="tver"></div>
+    <div class="scroll"><table id="tlog"><thead><tr><th>العينة</th><th>القطر</th><th>fy</th><th>fu</th><th>الاستطالة</th></tr></thead><tbody></tbody></table></div>
+   </div>
+   <div class="view">
+    <div class="two" style="margin:0;gap:0;flex:1">
+     <div class="fig"><svg id="tm" role="img" aria-label="ماكينة الشد والعينة"></svg></div>
+     <div class="fig"><svg id="tc" role="img" aria-label="منحنى الإجهاد والانفعال للحديد"></svg></div>
+    </div>
+    <div class="kpis">
+     <div class="kpi"><span>الحمل</span><b id="tL">0</b> <small>kN</small></div>
+     <div class="kpi"><span>الإجهاد</span><b id="tS">0</b> <small>N/mm²</small></div>
+     <div class="kpi"><span>الانفعال</span><b id="tE">0.0</b> <small>%</small></div>
+     <div class="kpi"><span>المرحلة</span><b id="tP" style="font-size:20px">قبل التحميل</b></div>
+    </div>
+   </div>
+  </div>
+  <div class="card" id="trep" hidden style="margin-top:20px"></div>
+ </div>
+</section>
+<section class="band" id="mn">
+ <div class="wrap">
+  <div class="hd">
+   <div><h1>تصميم قطاع معرض لعزم وقوة محورية (M, N)</h1>
+   <p>قطاع مستطيل (R-sec) عليه عزم مصعّد وقوة ضغط أو شد. غيّر القيم وشاهد كيف يُصنَّف القطاع، وكيف تتغير اللامركزية والحديد المطلوب خطوة بخطوة.</p></div>
+   <p class="note">حسب طريقة مذكرة المقرر (C<sub>1</sub>–J، f<sub>cu</sub> و f<sub>y</sub> بالـ N/mm²).</p>
+  </div>
+  <div class="brief"><div><b>الهدف</b><p>تصميم قطاع مستطيل معرض لعزم وقوة محورية بطريقة المذكرة.</p></div><div><b>الأدوات والمعطيات</b><p>M<sub>u</sub>، N<sub>u</sub>، b، t، f<sub>cu</sub>، f<sub>y</sub> = 360.</p></div><div><b>كيف تبدأ</b><ol><li>اختر نوع القوة أو أحد الأمثلة الجاهزة.</li><li>أو اضغط «شغّل التجربة كاملة» لعرض الأمثلة واحدًا بعد الآخر.</li><li>تابع التصنيف وجدول خطوات الحل والحديد المطلوب.</li></ol></div></div>
+  <div class="mod">
+   <div class="ctl">
+    <div class="seg" role="group" aria-label="نوع القوة" id="mnT"><button data-n="c">N ضغط</button><button data-n="t">N شد</button><button data-n="m">M فقط</button></div>
+    <div>
+     <div class="lab"><label for="mM">العزم المصعّد M<sub>u.l</sub></label><b id="mMv"></b></div>
+     <input type="range" id="mM" min="50" max="1200" step="10" value="700">
+     <div class="lab"><label for="mN">القوة المحورية N<sub>u.l</sub></label><b id="mNv"></b></div>
+     <input type="range" id="mN" min="0" max="3000" step="50" value="600">
+     <div class="lab"><label for="mb">عرض القطاع b</label><b id="mbv"></b></div>
+     <input type="range" id="mb" min="250" max="600" step="50" value="350">
+     <div class="lab"><label for="mf">f<sub>cu</sub></label><b id="mfv"></b></div>
+     <input type="range" id="mf" min="20" max="40" step="5" value="25">
+    </div>
+    <div class="pre" id="mnPre"><button data-p="700,100,c">مثال 1: N صغيرة</button><button data-p="700,600,c">مثال 2: لامركزية كبيرة</button><button data-p="700,300,t">مثال 3: شد</button><button data-p="400,2300,c">لامركزية صغيرة</button></div>
+    <div class="verdict" id="mnV"></div>
+   </div>
+   <div class="view">
+    <div class="two" style="margin:0;gap:0;flex:1">
+     <div class="fig"><svg id="mnS" role="img" aria-label="القطاع والحديد واللامركزية"></svg></div>
+     <div class="fig"><svg id="mnE" role="img" aria-label="تصنيف اللامركزية e/t"></svg></div>
+    </div>
+    <div class="kpis">
+     <div class="kpi"><span>العمق الكلي t</span><b id="mt"></b> <small>mm</small></div>
+     <div class="kpi"><span>N / f<sub>cu</sub> b t</span><b id="mr"></b></div>
+     <div class="kpi"><span>e / t</span><b id="me"></b></div>
+     <div class="kpi"><span>الحديد A<sub>s</sub></span><b id="mAs"></b> <small>mm²</small></div>
+    </div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>خطوات الحل</h3><div class="scroll"><table class="calc" id="mnC"></table></div></div>
+ </div>
+</section>
+<section class="band" id="slump">
+ <div class="wrap">
+  <div class="hd">
+   <div><h1>اختبار الهبوط (Slump) للخرسانة الطازجة</h1>
+   <p>قياس قابلية التشغيل بقمع أبرامز: ملء القمع على 3 طبقات مع 25 دكة لكل طبقة، ثم رفعه وقياس هبوط الخرسانة. محاولتان من نفس الخلطة، ثم تقرير بفئة القوام.</p></div>
+   <p class="note">القيم تقديرية للتعليم.</p>
+  </div>
+  <div class="brief"><div><b>الهدف</b><p>قياس قابلية تشغيل الخرسانة الطازجة (القوام).</p></div><div><b>الأدوات والمعطيات</b><p>قمع أبرامز 300 مم، قضيب دمك 16 مم، لوح قاعدة، مسطرة.</p></div><div><b>كيف تبدأ</b><ol><li>اختر نسبة الماء/الأسمنت والإضافات.</li><li>اضغط «شغّل التجربة كاملة» وتابعها، أو نفّذها يدويًا خطوة بخطوة.</li><li>نفّذ محاولتين ثم اقرأ التقرير.</li></ol></div></div>
+  <div class="mod">
+   <div class="ctl">
+    <div><div class="lab"><label for="sw">نسبة الماء / الأسمنت</label><b id="swv"></b></div><input type="range" id="sw" min="0.35" max="0.7" step="0.05" value="0.5"></div>
+    <div><div class="lab"><span>الإضافات</span></div><div class="seg" role="group" aria-label="الإضافات" id="sad" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-a="0">بدون</button><button data-a="1">ملدّن (Superplasticizer)</button></div></div>
+    <div class="stage"><div class="lab"><span>خطوات الاختبار</span></div><ol class="proc" id="sproc"></ol>
+    <p class="nx">للتنفيذ اليدوي: كل ضغطة تنفّذ الخطوة المظللة.</p><div class="row"><button class="btn go" id="sgo">ابدأ</button><button class="btn ghost" id="srs">إعادة</button></div></div>
+    <div class="verdict" id="sver"></div>
+    <div class="scroll"><table id="slog"><thead><tr><th>المحاولة</th><th>الهبوط</th><th>شكل الهبوط</th><th>الفئة</th></tr></thead><tbody></tbody></table></div>
+   </div>
+   <div class="view">
+    <div class="two" style="margin:0;gap:0;flex:1">
+     <div class="fig"><svg id="ssc" role="img" aria-label="قمع الهبوط والخرسانة"></svg></div>
+     <div class="fig"><svg id="scl" role="img" aria-label="فئات القوام"></svg></div>
+    </div>
+    <div class="kpis">
+     <div class="kpi"><span>الطبقة</span><b id="sL">0</b> <small>/ 3</small></div>
+     <div class="kpi"><span>عدد الدكات</span><b id="sR">0</b> <small>/ 25</small></div>
+     <div class="kpi"><span>الهبوط</span><b id="sS">—</b> <small>mm</small></div>
+     <div class="kpi"><span>الفئة</span><b id="sK">—</b></div>
+    </div>
+   </div>
+  </div>
+  <div class="card" id="srep" hidden style="margin-top:20px"></div>
+ </div>
+</section>
+<section class="band" id="atterberg">
+ <div class="wrap">
+  <div class="hd">
+   <div><h1>حدود أتربرغ: حد السيولة وحد اللدونة</h1>
+   <p>حد السيولة بجهاز كازاجراندي: عدة محاولات بمحتوى مائي مختلف، وفي كل محاولة يُعدّ عدد الدقات حتى يلتئم الأخدود 13 مم، ثم يُرسم منحنى السيولة ويُقرأ المحتوى المائي عند 25 دقة. بعدها حد اللدونة بلف الخيوط إلى 3 مم، ثم تصنيف التربة على مخطط اللدونة.</p></div>
+   <p class="note">قيم تقديرية للتعليم.</p>
+  </div>
+  <div class="brief"><div><b>الهدف</b><p>تعيين حد السيولة LL وحد اللدونة PL وتصنيف التربة.</p></div><div><b>الأدوات والمعطيات</b><p>جهاز كازاجراندي، أداة الأخدود، لوح زجاجي، ميزان وفرن.</p></div><div><b>كيف تبدأ</b><ol><li>اختر عينة التربة وكمية الماء.</li><li>اضغط «شغّل التجربة كاملة»: تُنفَّذ 3 محاولات بماء مختلف تلقائيًا.</li><li>اضغط «حد اللدونة» ثم اقرأ التصنيف.</li></ol></div></div>
+  <div class="mod">
+   <div class="ctl">
+    <div><div class="lab"><span>عينة التربة</span></div><div class="seg" role="group" aria-label="عينة التربة" id="aso"><button data-s="0">عينة A</button><button data-s="1">عينة B</button><button data-s="2">عينة C</button></div></div>
+    <div><div class="lab"><label for="aw">الماء المضاف (المحتوى المائي التقريبي)</label><b id="awv"></b></div><input type="range" id="aw" min="15" max="80" step="1" value="40"></div>
+    <div class="stage"><div class="lab"><span>خطوات الاختبار</span></div><ol class="proc" id="aproc"></ol>
+    <p class="nx">للتنفيذ اليدوي: كل ضغطة تنفّذ الخطوة المظللة.</p><div class="row"><button class="btn go" id="ago">ابدأ</button><button class="btn ghost" id="apl" hidden>حد اللدونة</button><button class="btn ghost" id="ars">إعادة</button></div></div>
+    <div class="verdict" id="aver"></div>
+    <div class="scroll"><table id="alog"><thead><tr><th>المحاولة</th><th>عدد الدقات N</th><th>المحتوى المائي w</th></tr></thead><tbody></tbody></table></div>
+   </div>
+   <div class="view">
+    <div class="two" style="margin:0;gap:0;flex:1">
+     <div class="fig"><svg id="acup" role="img" aria-label="جهاز كازاجراندي"></svg></div>
+     <div class="fig"><svg id="aflow" role="img" aria-label="منحنى السيولة"></svg></div>
+    </div>
+    <div class="kpis">
+     <div class="kpi"><span>عدد الدقات</span><b id="aN">0</b></div>
+     <div class="kpi"><span>w</span><b id="aW">—</b> <small>%</small></div>
+     <div class="kpi"><span>حد السيولة LL</span><b id="aLL">—</b> <small>%</small></div>
+     <div class="kpi"><span>حد اللدونة PL</span><b id="aPL">—</b> <small>%</small></div>
+    </div>
+   </div>
+  </div>
+  <div class="card" id="arep" hidden style="margin-top:20px"></div>
+ </div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={type:'hordi',stage:2,Lx:8,Ly:8,LL:2,xray:false};
+const NAMES={waffle:'وفل سلاب',hordi:'هوردي',solid:'مصمتة باتجاهين'};
+const STG=['الشدة','البلوك / القوالب','التسليح','الصب','التحميل'];
+const CAP={
+ 0:()=>'تُركَّب الدعامات المعدنية كل 1.2 م تقريبًا، ثم ألواح البلايوود على منسوب أسفل البلاطة، داخل الجسور المحيطية.',
+ 1:t=>({solid:'البلاطة المصمتة لا تحتاج بلوكًا: الخرسانة تملأ السمك كاملًا، لذلك تنتقل مباشرة إلى التسليح.',hordi:'يُرص بلوك الهوردي (40×20 سم) في صفوف متوازية، وتبقى بينها فراغات 12 سم هي الأعصاب التي تحمل البلاطة في اتجاه واحد: البحر القصير.',waffle:'تُرص قوالب الوفل البلاستيكية في شبكة منتظمة كل 90 سم، فتتكوّن أعصاب متعامدة في الاتجاهين بعد الصب، ثم تُفك القوالب وتُستخدم مرة أخرى.'})[t],
+ 2:t=>({solid:'شبكة سفلية في الاتجاهين لمقاومة العزم الموجب، وحديد علوي قصير فوق الجسور لمقاومة العزم السالب.',hordi:'سيخان في كل عصب في اتجاه البحر القصير فقط، وشبكة خفيفة في الطبقة العلوية ضد الانكماش والحرارة.',waffle:'حديد رئيسي داخل كل عصب في الاتجاهين، وشبكة خفيفة في الطبقة العلوية.'})[t],
+ 3:()=>'تُصب الخرسانة وتُهزّ ميكانيكيًا ثم تُعالج بالماء 7 أيام على الأقل. فعّل خيار الأشعة لترى ما داخلها.',
+ 4:t=>'بعد فك الشدة تحمل البلاطة وزنها والتشطيبات والحمل الحي. اللون يبين مقدار الهبوط، والشكل مضخّم للتوضيح.'+(t==='hordi'?' لاحظ أن الهوردي ينحني في اتجاه واحد فقط.':' لاحظ أن الهبوط أكبر في المنتصف وينعدم عند الجسور الأربعة.')
+};
+const PRE=[['سكني',2],['مكاتب',2.5],['مدارس',3],['محلات',5],['مستودعات',7.5]];
+const LV=[[3,[['الجيولوجيا','2212 همد','M4 36 16 14l8 12 6-8 10 18zM16 14l4 8',[['التعرف على المعادن',''],['التعرف على الصخور',''],['الخرائط والمقاطع الجيولوجية',''],['ميل وامتداد الطبقات','']]],['الاستاتيكا','2311 همد','M4 34h36M10 34 22 12l12 22M16 23h12M22 4v8',[['اتزان القوى (طاولة القوى)',''],['ردود أفعال الكمرة البسيطة',''],['قوى أعضاء الجمالون',''],['الاحتكاك على مستوى مائل','']]],['المساحة','2351 همد','M22 4v8M14 40l8-28 8 28M10 12h24',[['القياس بالشريط',''],['الميزانية بجهاز الليفل',''],['قياس الزوايا بالثيودوليت',''],['الترافرس بالمحطة الشاملة',''],['رسم خطوط الكنتور','']]]]],[4,[['ميكانيكا المواد','2314 همد','M14 4h16v8l-4 10 4 10v8H14v-8l4-10-4-10z',[['اختبار الشد لحديد التسليح','#tension'],['اختبار الالتواء',''],['اختبار الصلادة',''],['اختبار الصدم (شاربي)',''],['انحناء الكمرات وقياس الترخيم','']]],['ميكانيكا الموائع','2341 همد','M4 16c6-4 12 4 18 0s12-4 18 0M4 24c6-4 12 4 18 0s12-4 18 0M4 32c6-4 12 4 18 0s12-4 18 0',[['القوة الهيدروستاتيكية ومركز الضغط',''],['تجربة رينولدز',''],['جهاز برنولي وفنتوري',''],['قوة اصطدام النفث',''],['قياس اللزوجة','']]]]],[5,[['نظم المعلومات الجغرافية','3351 همد','M6 8l10 4 12-4 10 4v28l-10-4-12 4-10-4zM16 12v28M28 8v28',[['الإسناد الجغرافي للخرائط',''],['رقمنة الطبقات',''],['التحليل المكاني والاستعلام',''],['إخراج الخرائط','']]],['الهيدروليكا','3341 همد','M4 14c6 4 10 4 16 0s10-4 20 0M4 24h36M4 34h36',[['التدفق فوق الهدارات',''],['القفزة الهيدروليكية',''],['التدفق تحت البوابة',''],['فواقد الاحتكاك في الأنابيب',''],['أداء المضخات','']]],['مواد التشييد','3371 همد','M8 14h28v26H8zM8 14l6-6h28l-6 6M36 40l6-6V8',[['اختبار الضغط لمكعب الخرسانة','#cube'],['اختبار الهبوط (Slump)','#slump'],['التدرج الحبيبي للركام',''],['القوام القياسي وزمن الشك للأسمنت',''],['الوزن النوعي والامتصاص للركام','']]]]],[6,[['خرسانة مسلحة 1','3322 همد','M4 26h36v6H4zM8 32v8M36 32v8M4 26 22 12l18 14',[['انحناء الكمرة: العزم والقص والشروخ','#beams'],['الأعمدة القصيرة','']]],['ميكانيكا التربة','3331 همد','M4 18c8-4 12 4 20 0s12-4 16 0M4 26c8-4 12 4 20 0s12-4 16 0M4 34c8-4 12 4 20 0s12-4 16 0',[['حدود أتربرغ: حد السيولة وحد اللدونة','#atterberg'],['التدرج الحبيبي والهيدروميتر',''],['الدمك (بروكتور)',''],['القص المباشر',''],['الانضمام',''],['النفاذية','']]],['تصميم الطرق السريعة','3362 همد','M14 40 20 4M30 40 24 4M22 36v-4M22 26v-4M22 16v-3',[['تآكل الركام (لوس أنجلوس)',''],['الاختراق للأسفلت',''],['نقطة التليّن',''],['نسبة تحمل كاليفورنيا CBR','']]],['الهندسة البيئية','3381 همد','M22 4C12 18 10 24 10 28a12 12 0 0 0 24 0c0-4-2-10-12-24z',[['الرقم الهيدروجيني والعكارة',''],['الأكسجين المذاب',''],['الأكسجين الحيوي الممتص BOD',''],['عسر الماء','']]]]],[7,[['هندسة الأساسات 1','4331 همد','M4 20h36M10 20v8h24v-8M6 28h32v6H6zM14 34v8M30 34v8',[['اختبار الاختراق القياسي SPT',''],['اختبار تحميل اللوح',''],['هبوط الأساسات السطحية',''],['قدرة تحمل التربة','']]],['معالجة المياه والصرف الصحي','4281 همد','M6 10h32v8H6zM10 18v18h24V18M16 26h12',[['اختبار الجرة (التخثير)',''],['الترسيب',''],['الترشيح',''],['الحمأة المنشطة','']]],['خرسانة مسلحة 2','4322 همد','M4 26h36v6H4zM8 32v8M36 32v8M4 26 22 12l18 14',[['بلاطات الهوردي والمصمتة والوفل: التنفيذ والتصميم','#slabs'],['تصميم قطاع معرض لعزم وقوة محورية (M, N)','#mn'],['السلالم الخرسانية','']]]]],[9,[['مواد وتصميم الرصفات','5361 همد','M14 40 20 4M30 40 24 4M22 36v-4M22 26v-4M22 16v-3',[['اختبار مارشال',''],['الكثافة والفراغات الهوائية',''],['تصميم الخلطة الأسفلتية',''],['تحليل طبقات الرصف','']]]]]];
+
+const E=4700*Math.sqrt(30)*1000, SDL=1.5, NU=.2;
+const tI=(bf,hf,bw,h)=>{const A1=bf*hf,y1=hf/2,A2=bw*(h-hf),y2=hf+(h-hf)/2,yc=(A1*y1+A2*y2)/(A1+A2);return bf*hf**3/12+A1*(y1-yc)**2+bw*(h-hf)**3/12+A2*(y2-yc)**2};
+const AB=[1,1.2,1.4,1.6,1.8,2,3,4,5,1e6],AV=[.00406,.00564,.00705,.0083,.00931,.01013,.01223,.01282,.01297,.01302];
+const alpha=b=>{for(let i=1;i<AB.length;i++)if(b<=AB[i])return AV[i-1]+(AV[i]-AV[i-1])*(b-AB[i-1])/(AB[i]-AB[i-1]);return .01302};
+const ECON={solid:[3,7,'4 – 7 م'],hordi:[4,8,'4 – 8 م (البحر القصير)'],waffle:[8,15,'8 – 15 م']};
+function calc(t,Lx,Ly,LL){
+ const Ls=Math.min(Lx,Ly),Ll=Math.max(Lx,Ly);let h,hb=0,I,conc,sw;
+ if(t==='solid'){h=Math.ceil(Math.max(.12,2*(Lx+Ly)/180)*100)/100;I=h**3/12;conc=h;sw=25*h}
+ else if(t==='hordi'){const need=Ls/18.5;hb=[.15,.2,.25,.3,.35].find(b=>b+.07>=need)||.35;h=hb+.07;I=tI(.52,.07,.12,h)/.52;conc=.07+.12*hb/.52;sw=25*conc+8*.4*hb/.52}
+ else{const need=Ll/25;hb=[.2,.25,.3,.35,.4,.5].find(b=>b+.08>=need)||.5;h=hb+.08;I=tI(.9,.08,.15,h)/.9;conc=(.81*.08+(2*.9*.15-.0225)*hb)/.81;sw=25*conc}
+ const q=sw+SDL+LL,Ie=.5*I;
+ const d=t==='hordi'?5*q*Ls**4/(384*E*Ie):alpha(Ll/Ls)*q*Ls**4*(1-NU*NU)/(E*Ie);
+ const ref=t==='waffle'?Ll:Ls,[a,b]=ECON[t];
+ return {h,hb,sw,conc,q,d,lim:Ls/240,econ:ref>=a&&ref<=b,ref,Ls,Ll};
+}
+const f1=n=>n.toFixed(1),f2=n=>n.toFixed(2);
+
+/* ---------- 3D isometric ---------- */
+const s3=$('s3'),ZS=1.5,HC=2.6,C=Math.cos(Math.PI/6);
+let T={k:1,ox:0,oy:0};
+const uv=(x,y,z)=>[(x-y)*C,(x+y)*.5-z*ZS];
+const P=(x,y,z)=>{const [u,v]=uv(x,y,z);return (T.ox+u*T.k).toFixed(1)+','+(T.oy+v*T.k).toFixed(1)};
+const poly=(pts,cls,st='')=>`<polygon points="${pts.map(p=>P(...p)).join(' ')}" class="${cls}"${st?` style="${st}"`:''}/>`;
+const line=(a,b,cls)=>`<line class="${cls}" x1="${P(...a).split(',')[0]}" y1="${P(...a).split(',')[1]}" x2="${P(...b).split(',')[0]}" y2="${P(...b).split(',')[1]}"/>`;
+function box(x0,y0,z0,x1,y1,z1,c,top=true,ins=0){
+ let o='';const X0=x0+ins,Y0=y0+ins,X1=x1-ins,Y1=y1-ins;
+ o+=poly([[x1,y0,z0],[x1,y1,z0],[X1,Y1,z1],[X1,Y0,z1]],c+'r');
+ o+=poly([[x0,y1,z0],[x1,y1,z0],[X1,Y1,z1],[X0,Y1,z1]],c+'l');
+ if(top)o+=poly([[X0,Y0,z1],[X1,Y0,z1],[X1,Y1,z1],[X0,Y1,z1]],c+'t');
+ return o;
+}
+function draw3(){
+ const W=s3.clientWidth,H=s3.clientHeight;if(!W||!H)return;
+ const {Lx,Ly,type:t,stage:st}=S,R=calc(t,Lx,Ly,S.LL),h=R.h,bd=Math.max(.6,h+.25),bw=.3;
+ let mn=[1e9,1e9],mx=[-1e9,-1e9];
+ for(const x of [0,Lx])for(const y of [0,Ly])for(const z of [1.1,-HC]){const [u,v]=uv(x,y,z);mn=[Math.min(mn[0],u),Math.min(mn[1],v)];mx=[Math.max(mx[0],u),Math.max(mx[1],v)]}
+ const pad=W<520?20:40,k=Math.min((W-2*pad)/(mx[0]-mn[0]),(H-2*pad-30)/(mx[1]-mn[1]));
+ T={k,ox:W/2-(mn[0]+mx[0])/2*k,oy:H/2-(mn[1]+mx[1])/2*k+6};
+ const ribX=Lx<=Ly; // hordi ribs span the short direction
+ const amp=st===4?Math.min(.9,Math.max(.25,R.d/R.lim*.45)):0;
+ const sag=(x,y)=>{const sx=Math.sin(Math.PI*x/Lx),sy=Math.sin(Math.PI*y/Ly);return t==='hordi'?(ribX?sx:sy):sx*sy};
+ let o='<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 5 10 10 0z" fill="var(--hot)"/></marker></defs>';
+ const col=(x,y)=>box(x-.2,y-.2,-HC,x+.2,y+.2,-bd,'c');
+ const beams={b:box(0,0,-bd,Lx,bw,-h,'c',false)+box(0,0,-bd,bw,Ly,-h,'c',false),f:box(0,Ly-bw,-bd,Lx,Ly,-h,'c',false)+box(Lx-bw,0,-bd,Lx,Ly,-h,'c',false)};
+ o+=col(.2,.2)+beams.b;
+ if(st<4){
+  let pr='';for(let x=1;x<Lx-.5;x+=1.2)for(let y=1;y<Ly-.5;y+=1.2)pr+=line([x,y,-HC],[x,y,-h-.03],'pp');
+  o+=pr;
+ }
+ o+=col(Lx-.2,.2)+col(.2,Ly-.2)+beams.f+col(Lx-.2,Ly-.2);
+ if(st<4)o+=box(bw,bw,-h-.04,Lx-bw,Ly-bw,-h,'w');
+ // blocks / pans
+ if(st>=1&&st<4||S.xray&&st===3){
+  let bl=[];
+  if(t==='hordi'){
+   const A=ribX?Ly:Lx,B=ribX?Lx:Ly;
+   for(let c=.55;c+.4<=A-.55;c+=.52){const b0=.7,b1=B-.7;
+    const bx=ribX?[b0,c,-h,b1,c+.4,-.07]:[c,b0,-h,c+.4,b1,-.07];bl.push({key:bx[0]+bx[1],s:box(...bx,'b')+(()=>{let j='';for(let p=b0+.4;p<b1-.1;p+=.4)j+=ribX?line([p,c,-.07],[p,c+.4,-.07],'jt'):line([c,p,-.07],[c+.4,p,-.07],'jt');return j})()})}
+  }else if(t==='waffle'){
+   for(let x=.6;x+.75<=Lx-.6;x+=.9)for(let y=.6;y+.75<=Ly-.6;y+=.9)bl.push({key:x+y,s:box(x,y,-h,x+.75,y+.75,-.08,'p',true,.08)});
+  }
+  bl.sort((a,b)=>a.key-b.key);o+=bl.map(b=>b.s).join('');
+ }
+ // rebar
+ if(st>=2&&st<4||S.xray&&st===3){
+  let r='';const zb=-h+.04,zt=-.035;
+  if(t==='solid'){
+   for(let y=.4;y<Ly-.3;y+=.25)r+=line([.15,y,zb],[Lx-.15,y,zb],'rb');
+   for(let x=.4;x<Lx-.3;x+=.25)r+=line([x,.15,zb],[x,Ly-.15,zb],'rb');
+   const a=Lx/4,b=Ly/4;
+   for(let y=.4;y<Ly-.3;y+=.25){r+=line([.1,y,zt],[a,y,zt],'rt');r+=line([Lx-a,y,zt],[Lx-.1,y,zt],'rt')}
+   for(let x=.4;x<Lx-.3;x+=.25){r+=line([x,.1,zt],[x,b,zt],'rt');r+=line([x,Ly-b,zt],[x,Ly-.1,zt],'rt')}
+  }else{
+   for(let y=.5;y<Ly-.3;y+=.5)r+=line([.15,y,zt],[Lx-.15,y,zt],'rm');
+   for(let x=.5;x<Lx-.3;x+=.5)r+=line([x,.15,zt],[x,Ly-.15,zt],'rm');
+   if(t==='hordi'){const A=ribX?Ly:Lx;for(let c=.49;c<=A-.4;c+=.52){r+=ribX?line([.1,c,zb],[Lx-.1,c,zb],'rb'):line([c,.1,zb],[c,Ly-.1,zb],'rb')}}
+   else{for(let y=.525;y<=Ly-.4;y+=.9)r+=line([.1,y,zb],[Lx-.1,y,zb],'rb');for(let x=.525;x<=Lx-.4;x+=.9)r+=line([x,.1,zb],[x,Ly-.1,zb],'rb')}
+  }
+  o+=r;
+ }
+ // concrete
+ if(st>=3){
+  const N=18,dz=(x,y)=>-amp*sag(x,y);let c='';
+  const fill=(x,y)=>st===4?`fill:color-mix(in srgb,var(--hot) ${Math.round(sag(x,y)*90)}%,var(--ct));stroke:color-mix(in srgb,var(--hot) ${Math.round(sag(x,y)*90)}%,var(--ct))`:'';
+  const fy=[],fx=[];for(let i=0;i<=N;i++){const x=Lx*i/N;fy.push([x,Ly,dz(x,Ly)]);const y=Ly*i/N;fx.push([Lx,y,dz(Lx,y)])}
+  c+=poly([...fy,...fy.slice().reverse().map(p=>[p[0],p[1],p[2]-h])],'ccl');
+  c+=poly([...fx,...fx.slice().reverse().map(p=>[p[0],p[1],p[2]-h])],'ccr');
+  if(st===4){for(let s=0;s<=2*N-2;s++)for(let i=0;i<N;i++){const j=s-i;if(j<0||j>=N)continue;const x0=Lx*i/N,x1=Lx*(i+1)/N,y0=Ly*j/N,y1=Ly*(j+1)/N;c+=poly([[x0,y0,dz(x0,y0)],[x1,y0,dz(x1,y0)],[x1,y1,dz(x1,y1)],[x0,y1,dz(x0,y1)]],'cq',fill((x0+x1)/2,(y0+y1)/2))}}
+  else c+=poly([[0,0,0],[Lx,0,0],[Lx,Ly,0],[0,Ly,0]],'cct');
+  o+=`<g class="${S.xray&&st===3?'xr':''}">${c}</g>`;
+  if(st===4){let a='';const n=Lx>9||Ly>9?5:4;for(let i=1;i<=n;i++)for(let j=1;j<=n;j++){const x=Lx*i/(n+1),y=Ly*j/(n+1);a+=line([x,y,1.05],[x,y,dz(x,y)+.12],'ar')}o+=a}
+ }
+ // dimensions
+ const [ax,ay]=P(Lx/2,Ly,-bd-.35).split(','),[bx,by]=P(Lx,Ly/2,-bd-.35).split(',');
+ o+=`<text x="${ax-10}" y="${+ay+22}" text-anchor="end">X = ${f1(Lx)} م</text><text x="${+bx+10}" y="${+by+22}">Y = ${f1(Ly)} م</text>`;
+ s3.innerHTML=o;
+ $('vtag').textContent=NAMES[t]+': '+STG[st];
+ $('vleg').hidden=st!==4;
+}
+
+/* ---------- plan / load path ---------- */
+const sp=$('sp');
+function drawPlan(){
+ const W=sp.clientWidth,H=sp.clientHeight;if(!W)return;
+ const {Lx,Ly,type:t}=S,R=calc(t,Lx,Ly,S.LL),pad=34,k=Math.min((W-2*pad)/Lx,(H-2*pad)/Ly),ox=(W-Lx*k)/2,oy=(H-Ly*k)/2;
+ const X=x=>(ox+x*k).toFixed(1),Y=y=>(oy+(Ly-y)*k).toFixed(1),pg=(p,f,op)=>`<polygon points="${p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" style="fill:${f};fill-opacity:${op}"/>`;
+ const cs=['var(--org)','var(--gold)','var(--org)','var(--gold)'];let o='',zones=[];
+ if(t==='hordi'){const ribX=Lx<=Ly;
+  zones=ribX?[[[0,0],[Lx/2,0],[Lx/2,Ly],[0,Ly]],null,[[Lx/2,0],[Lx,0],[Lx,Ly],[Lx/2,Ly]],null]:[null,[[0,0],[Lx,0],[Lx,Ly/2],[0,Ly/2]],null,[[0,Ly/2],[Lx,Ly/2],[Lx,Ly],[0,Ly]]];
+  for(let c=.5;c<(ribX?Ly:Lx);c+=.52){o+=ribX?`<line x1="${X(0)}" y1="${Y(c)}" x2="${X(Lx)}" y2="${Y(c)}" class="rib"/>`:`<line x1="${X(c)}" y1="${Y(0)}" x2="${X(c)}" y2="${Y(Ly)}" class="rib"/>`}
+ }else{
+  if(Lx>=Ly){const a=Ly/2,P1=[a,a],P2=[Lx-a,a];zones=[[[0,0],[0,Ly],P1],[[0,0],[Lx,0],P2,P1],[[Lx,0],[Lx,Ly],P2],[[0,Ly],[Lx,Ly],P2,P1]]}
+  else{const a=Lx/2,P1=[a,a],P2=[a,Ly-a];zones=[[[0,0],[0,Ly],P2,P1],[[0,0],[Lx,0],P1],[[Lx,0],[Lx,Ly],P2,P1],[[0,Ly],[Lx,Ly],P2]]}
+ }
+ // beams: 0 left(x=0) 1 bottom(y=0) 2 right(x=Lx) 3 top(y=Ly)
+ const area=p=>{if(!p)return 0;let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1]}return Math.abs(s)/2};
+ const len=[Ly,Lx,Ly,Lx];
+ o=zones.map((z,i)=>z?pg(z,cs[i],i%2?.28:.22):'').join('')+o;
+ o+=`<rect x="${X(0)}" y="${Y(Ly)}" width="${(Lx*k).toFixed(1)}" height="${(Ly*k).toFixed(1)}" class="pb"/>`;
+ const mid=[[0,Ly/2],[Lx/2,0],[Lx,Ly/2],[Lx/2,Ly]];
+ zones.forEach((z,i)=>{const w=area(z)*R.q/len[i];const [mx,my]=mid[i];const lx=+X(mx)+(i===0?-6:i===2?6:0),ly=+Y(my)+(i===1?22:i===3?-10:0);
+  o+=`<text x="${lx}" y="${ly}" text-anchor="${i===0?'end':i===2?'start':'middle'}" ${i%2===0?`transform="rotate(-90 ${lx} ${ly})" `:''}>${z?f1(w)+' kN/m':'≈ 0'}</text>`;
+  if(z){const cx=z.reduce((s,p)=>s+p[0],0)/z.length,cy=z.reduce((s,p)=>s+p[1],0)/z.length,tx=i===0?0:i===2?Lx:cx,ty=i===1?0:i===3?Ly:cy;const ex=cx+(tx-cx)*.6,ey=cy+(ty-cy)*.6;o+=`<line x1="${X(cx)}" y1="${Y(cy)}" x2="${X(ex)}" y2="${Y(ey)}" class="pa"/>`}});
+ sp.innerHTML='<defs><marker id="pah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--ink)"/></marker></defs>'+o;
+ $('planN').textContent=t==='hordi'?'الأعصاب تنقل الحمل في اتجاه واحد، فيذهب كله تقريبًا إلى الجسرين العموديين عليها. الرقم بجانب كل جسر هو الحمل الخطي الذي يصله.':'الحمل يتوزع على الجسور الأربعة بخطوط 45° (مثلثات وأشباه منحرف). الرقم بجانب كل جسر هو متوسط الحمل الخطي الذي يصله.';
+}
+
+/* ---------- cross-section ---------- */
+const ss=$('ss');
+function drawSec(){
+ const W=ss.clientWidth,H=ss.clientHeight;if(!W)return;
+ const {type:t}=S,R=calc(t,S.Lx,S.Ly,S.LL),h=R.h,Wm=t==='solid'?1.2:t==='hordi'?1.56:2.7;
+ const k=Math.min((W-40)/Wm,(H-70)/h),ox=(W-Wm*k)/2,oy=(H-h*k)/2-6,X=x=>(ox+x*k).toFixed(1),Y=y=>(oy+y*k).toFixed(1),r=Math.max(2.5,.008*k);
+ const rect=(x,y,w,hh,st)=>`<rect x="${X(x)}" y="${Y(y)}" width="${(w*k).toFixed(1)}" height="${(hh*k).toFixed(1)}" style="${st}"/>`,dot=(x,y)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" style="fill:var(--rb)"/>`;
+ let o='';
+ if(t==='solid'){o+=rect(0,0,Wm,h,'fill:var(--ct)');for(let x=.1;x<Wm;x+=.2)o+=dot(x,h-.035);o+=`<line x1="${X(0)}" y1="${Y(h-.025)}" x2="${X(Wm)}" y2="${Y(h-.025)}" style="stroke:var(--rb);stroke-width:2"/>`}
+ else if(t==='hordi'){const hf=.07;o+=rect(0,0,Wm,hf,'fill:var(--ct)');
+  for(let i=0;i<3;i++){const x0=i*.52;o+=rect(x0,hf,.06,h-hf,'fill:var(--ct)')+rect(x0+.46,hf,.06,h-hf,'fill:var(--ct)');
+   o+=rect(x0+.06,hf,.4,h-hf,'fill:var(--bt)');for(let c=0;c<3;c++)o+=rect(x0+.08+c*.125,hf+.025,.11,h-hf-.05,'fill:var(--bg)');
+   o+=dot(x0+.03,h-.035);o+=dot(x0+.49,h-.035)}
+  o+=`<line x1="${X(0)}" y1="${Y(.035)}" x2="${X(Wm)}" y2="${Y(.035)}" style="stroke:var(--rb);stroke-width:1.5;stroke-dasharray:6 4"/>`;
+  o+=`<text x="${X(.06+.2)}" y="${Y(hf+(h-hf)/2)+4}" text-anchor="middle">بلوك</text><text x="${X(.52)}" y="${+Y(h)+18}" text-anchor="middle">عصب 12 سم</text>`}
+ else{const hf=.08;o+=rect(0,0,Wm,hf,'fill:var(--ct)');
+  for(let i=0;i<=3;i++){const c=i*.9,tw=.11,bw2=.075;o+=`<polygon points="${X(c-tw)},${Y(hf)} ${X(c+tw)},${Y(hf)} ${X(c+bw2)},${Y(h)} ${X(c-bw2)},${Y(h)}" style="fill:var(--ct)"/>`;o+=dot(c,h-.04)}
+  o+=`<line x1="${X(0)}" y1="${Y(.035)}" x2="${X(Wm)}" y2="${Y(.035)}" style="stroke:var(--rb);stroke-width:1.5;stroke-dasharray:6 4"/>`;
+  o+=`<text x="${X(.45)}" y="${Y(hf+(h-hf)/2)+4}" text-anchor="middle">فراغ القالب</text><text x="${X(.9)}" y="${+Y(h)+18}" text-anchor="middle">عصب</text>`}
+ const dx=+X(Wm)+8;o+=`<line x1="${dx}" y1="${Y(0)}" x2="${dx}" y2="${Y(h)}" style="stroke:var(--mut)"/><text x="${dx-6}" y="${(+Y(0)+ +Y(h))/2+4}" text-anchor="end" style="font-weight:600">${Math.round(h*100)} سم</text>`;
+ if(t!=='solid')o+=`<text x="${X(Wm/2)}" y="${+Y(0)-8}" text-anchor="middle">طبقة علوية ${t==='hordi'?7:8} سم</text>`;
+ ss.innerHTML=o;
+ $('secN').textContent=t==='solid'?'شريحة عرضها 1.2 م. السمك كله خرسانة، والحديد السفلي كل 20 سم.':t==='hordi'?'شريحة عرضها 1.56 م (3 وحدات كل 52 سم). البلوك يملأ الفراغ ويخفف الوزن، والعصب يحمل.':'شريحة عرضها 2.7 م (3 وحدات كل 90 سم). القالب يُفك بعد الصب ويبقى الفراغ ظاهرًا من الأسفل.';
+ $('lgB').hidden=t!=='hordi';
+}
+
+/* ---------- comparison ---------- */
+/* ---------- H.B. slab design steps (course notes method) ---------- */
+const C1k=C1=>{const v=1/(0.357*C1*C1);const k=(1-Math.sqrt(Math.max(0,1-1.6*v)))/0.8;return k};
+const Jof=C1=>Math.min(0.826,(1-0.4*C1k(C1))/1.15);
+const BARS=[10,12,13,16,19,22,25];const ab=d=>Math.PI*d*d/4;
+function pick2(As){for(const a of BARS){if(2*ab(a)>=As)return `2Φ${a}`;const i=BARS.indexOf(a);if(i<BARS.length-1&&ab(a)+ab(BARS[i+1])>=As)return `1Φ${a} + 1Φ${BARS[i+1]}`}return 'زد عمق البلاطة'}
+function drawHB(){
+ const el=$('hbcalc');if(!el)return;
+ if(S.type!=='hordi'){el.innerHTML=`<h3>خطوات التصميم</h3><p class="note">خطوات التصميم مطبّقة على بلاطة الهوردي حسب مذكرة المقرر. اختر "هوردي" بالأعلى لعرضها.</p>`;return}
+ const fcu=25,fy=360,LLt=S.LL,FC=1.5,L=Math.min(S.Lx,S.Ly),ts=50,b=100,e=400,Sp=(e+b)/1000;
+ const treq=L*1000/16,t=Math.max(250,Math.min(350,Math.ceil(treq/50)*50)),h=t-ts;
+ const ws=1.4*(ts/1000*25+2*(b/1000)*(h/1000)*25+0.1*(h/10-5)+FC)+1.6*LLt,wr=ws*Sp,M=wr*L*L/8,d=t-25;
+ const C1=d/Math.sqrt(M*1e6/(fcu*e+fcu*b)),ok=C1>=2.78,J=Jof(C1),As=M*1e6/(J*fy*d);
+ const nB=Math.floor((Math.max(S.Lx,S.Ly)-0.6+0.1)/Sp);
+ const rows=[
+  ['1','المعطيات','f<sub>cu</sub> = 25 N/mm², f<sub>y</sub> = 360 N/mm², F.C = 1.5 kN/m², L.L = '+f1(LLt)+' kN/m²',''],
+  ['2','نوع البلاطة',`L<sub>s</sub> = ${f1(L)} m، البحر القصير`,'One way H.B. slab'],
+  ['3','السمك الكلي',`t = L/16 = ${Math.round(treq)} mm`,`t = ${t} mm، t<sub>s</sub> = ${ts} mm، h = ${h} mm`],
+  ['4','الحمل المصعّد',`w<sub>s</sub> = 1.4(t<sub>s</sub>γ<sub>c</sub> + 2bhγ<sub>c</sub> + block + F.C) + 1.6 L.L`,`${f2(ws)} kN/m²`],
+  ['5','حمل العصب',`S = e + b = 0.4 + 0.1 = 0.5 m ⟵ w<sub>rib</sub> = S·w<sub>s</sub>`,`${f2(wr)} kN/m'`],
+  ['6','العزم',`M = w<sub>rib</sub>L²/8`,`${f2(M)} kN·m/rib`],
+  ['7','العمق الفعال',`d = t − 25`,`${d} mm`],
+  ['8','C<sub>1</sub> و J',`d = C<sub>1</sub>√(M / f<sub>cu</sub>B)، B = 500 mm`,ok?`C<sub>1</sub> = ${f2(C1)} ⟵ J = ${J.toFixed(3)}`:`C<sub>1</sub> = ${f2(C1)} < 2.78: زد السمك`],
+  ['9','حديد العصب',`A<sub>s</sub> = M / (J f<sub>y</sub> d)`,ok?`${Math.round(As)} mm²/rib ⟵ <b>${pick2(As)}/rib</b>`:'—'],
+  ['10','عدد البلوكات',`L = 2(0.3) + n(0.4) + (n−1)(0.1)`,`n ≈ ${nB} block`]
+ ];
+ el.innerHTML=`<h3>خطوات تصميم بلاطة الهوردي (اتجاه واحد، بسيطة الارتكاز)</h3><p class="note">بنفس طريقة مذكرة المقرر (طريقة C<sub>1</sub>–J). القيم تتحدث مع البحور والحمل بالأعلى.</p><div class="scroll"><table class="calc"><thead><tr><th>#</th><th>الخطوة</th><th>المعادلة</th><th>النتيجة</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="n">${r[0]}</td><td>${r[1]}</td><td dir="ltr" style="text-align:left">${r[2]}</td><td dir="ltr" style="text-align:left;font-weight:600">${r[3]}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function drawCmp(){
+ const rows=['waffle','hordi','solid'].map(t=>{const R=calc(t,S.Lx,S.Ly,S.LL);return [t,R]});
+ const EXTRA={waffle:['قوالب بلاستيكية قابلة لإعادة الاستخدام','بحور كبيرة، قاعات، مواقف، سقف معماري ظاهر'],hordi:['شدة مستوية + بلوك يبقى داخل البلاطة','الفلل والمباني السكنية، عزل حراري وصوتي جيد'],solid:['شدة مستوية فقط، أسهل تنفيذ','بحور قصيرة إلى متوسطة، أحمال مركزة، فتحات']};
+ $('cmp').innerHTML='<thead><tr><th>النوع</th><th>البحر الاقتصادي</th><th>السمك</th><th>الوزن الذاتي</th><th>خرسانة/م²</th><th>الهبوط</th><th>الشدة</th><th>الاستخدام الشائع</th></tr></thead><tbody>'+rows.map(([t,R])=>`<tr class="${t===S.type?'cur':''}"><td><b>${NAMES[t]}</b></td><td>${ECON[t][2]}${R.econ?'':' <span style="color:var(--org)">(خارج النطاق)</span>'}</td><td class="n">${Math.round(R.h*100)} سم</td><td class="n">${f1(R.sw)} kN/m²</td><td class="n">${f2(R.conc)} م³</td><td class="n">${f1(R.d*1000)} مم ${R.d<=R.lim?'✓':'✗'}</td><td>${EXTRA[t][0]}</td><td>${EXTRA[t][1]}</td></tr>`).join('')+'</tbody>';
+}
+
+/* ---------- panel ---------- */
+function update(){
+ const R=calc(S.type,S.Lx,S.Ly,S.LL);
+ for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.t===S.type);
+ $('steps').innerHTML=STG.map((n,i)=>`<button id="st${i}" data-s="${i}" class="${i===S.stage?'on':i<S.stage?'done':''}" aria-pressed="${i===S.stage}">${n}</button>`).join('');
+ $('stN').textContent=(S.stage+1)+' من 5';
+ $('cap').textContent=CAP[S.stage](S.type);
+ $('lxv').textContent=f1(S.Lx)+' م';$('lyv').textContent=f1(S.Ly)+' م';$('llv').textContent=f1(S.LL)+' kN/m²';
+ $('pre').innerHTML=PRE.map(([n,v])=>`<button data-v="${v}" class="${v===S.LL?'on':''}">${n} ${v}</button>`).join('');
+ $('kh').textContent=Math.round(R.h*100);$('ksw').textContent=f1(R.sw);$('kc').textContent=f2(R.conc);
+ $('kd').textContent=f1(R.d*1000);$('kdl').textContent='/ '+f1(R.lim*1000)+' مم';
+ const m=$('km');m.style.width=Math.min(100,R.d/R.lim*100)+'%';m.className=R.d>R.lim?'bad':'';
+ const ok=R.d<=R.lim,v=$('verdict');v.className='verdict'+(ok&&R.econ?'':' warn');
+ v.textContent=(R.econ?`البحر ${f1(R.ref)} م ضمن النطاق الاقتصادي للـ${NAMES[S.type]} (${ECON[S.type][2]}). `:`البحر ${f1(R.ref)} م خارج النطاق الاقتصادي للـ${NAMES[S.type]} (${ECON[S.type][2]}). `)+(ok?'الهبوط ضمن الحد المسموح L/240.':'الهبوط يتجاوز L/240: جرّب نوعًا آخر أو قلّل البحر.');
+ $('cmpT').textContent=`مقارنة الأنواع الثلاثة لبحور ${f1(S.Lx)} × ${f1(S.Ly)} م وحمل حي ${f1(S.LL)} kN/m²`;
+ draw3();drawPlan();drawSec();drawCmp();drawHB();
+ try{localStorage.setItem('slabs',JSON.stringify({type:S.type,Lx:S.Lx,Ly:S.Ly,LL:S.LL}))}catch(e){}
+}
+
+$('levels').innerHTML=LV.map(([lv,cs])=>`<h3 id="lv${lv}" class="lvh">المستوى ${lv}</h3><div class="grid">${cs.map(([n,code,d,ex])=>{const on=ex.filter(e=>e[1]).length;return `<div class="sub${on?' live':''}"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><h3><a class="ttl" href="#c${code.split(' ')[0]}">${n}</a> <span class="code">${code}</span></h3><ul class="ex">${ex.map(([t,h])=>`<li>${h?`<a href="${h}">${t}</a><em>جاهزة</em>`:`<span>${t}</span><em>قريبًا</em>`}</li>`).join('')}</ul><a class="st" href="#c${code.split(' ')[0]}">معمل المقرر: ${on} من ${ex.length} تجارب جاهزة ←</a></div>`}).join('')}</div>`).join('');
+/* ---------- router: one course / one experiment per page ---------- */
+const XC={};LV.forEach(([lv,cs])=>cs.forEach(c=>c[3].forEach(e=>{if(e[1])XC[e[1].slice(1)]={lv,c,t:e[0]}})));
+const views=[...document.querySelectorAll('#subjects,main>section')];
+const cv=document.createElement('section');cv.className='band';cv.id='course';document.querySelector('main').prepend(cv);views.push(cv);
+const crumb=(parts)=>`<nav class="crumb" aria-label="المسار">${parts.map(([t,h])=>h?`<a href="${h}">${t}</a>`:`<span>${t}</span>`).join('<i>›</i>')}</nav>`;
+function route(){
+ const h=location.hash.slice(1);let show='subjects',lvOn=null;
+ if(XC[h]){const {lv,c,t}=XC[h],sec=$(h);show=h;lvOn=lv;let cr=sec.querySelector('.crumb');if(!cr){sec.querySelector('.wrap').insertAdjacentHTML('afterbegin','<div class="cr"></div>');cr=sec.querySelector('.cr')}else cr=cr.parentNode;cr.innerHTML=crumb([['الرئيسية','#home'],['المستوى '+lv,'#lv'+lv],[c[0],'#c'+c[1].split(' ')[0]],[t]])}
+ else{const m=h.match(/^c(\d{4})$/);let C=null,L=null;if(m)LV.forEach(([lv,cs])=>cs.forEach(c=>{if(c[1].startsWith(m[1])){C=c;L=lv}}));
+  if(C){show='course';lvOn=L;const on=C[3].filter(e=>e[1]).length;
+   cv.innerHTML=`<div class="wrap">${crumb([['الرئيسية','#home'],['المستوى '+L,'#lv'+L],[C[0]]])}<div class="hd"><div><h1>معمل ${C[0]}</h1><p>المقرر ${C[1]}، المستوى ${L}. ${C[3].length} تجارب، الجاهز منها ${on}. كل تجربة صفحة مستقلة بخطواتها وأجهزتها وقراءاتها.</p></div></div><ol class="xl">${C[3].map(([t,hr],i)=>`<li class="${hr?'rd':''}"><b>${i+1}</b><span>${t}</span>${hr?`<a class="btn" href="${hr}">ابدأ التجربة</a>`:'<em>قريبًا</em>'}</li>`).join('')}</ol></div>`}
+  else if(/^lv\d$/.test(h))lvOn=+h.slice(2);}
+ views.forEach(v=>v.hidden=v.id!==show);
+ document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#lv'+(lvOn||3)));
+ if(show==='subjects'&&/^lv\d$/.test(h))$(h)?.scrollIntoView();else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+let timer=null;
+const stop=()=>{clearInterval(timer);timer=null;$('play').textContent='شغّل المراحل'};
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.type=b.dataset.t;update()}});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();S.stage=+b.dataset.s;update()}});
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.LL=+b.dataset.v;$('ll').value=S.LL;update()}});
+for(const id of ['lx','ly','ll'])$(id).addEventListener('input',e=>{S[{lx:'Lx',ly:'Ly',ll:'LL'}[id]]=+e.target.value;update()});
+$('xray').addEventListener('change',e=>{S.xray=e.target.checked;if(S.xray&&S.stage<3)S.stage=3;update()});
+$('play').addEventListener('click',()=>{if(timer)return stop();S.stage=0;update();$('play').textContent='إيقاف';timer=setInterval(()=>{if(S.stage>=4)return stop();S.stage++;update()},1500)});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'&&S.stage<4){S.stage++;update()}if(e.key==='ArrowRight'&&S.stage>0){S.stage--;update()}});
+
+try{const sv=JSON.parse(localStorage.getItem('slabs')||'null');if(sv){Object.assign(S,sv);$('lx').value=S.Lx;$('ly').value=S.Ly;$('ll').value=S.LL}}catch(e){}
+const ro=new ResizeObserver(()=>{draw3();drawPlan();drawSec()});
+ro.observe($('f3'));ro.observe(sp);ro.observe(ss);
+update();
+}
+</script>
+<style>
+.ct,.cct{fill:var(--ct)}.cr,.ccr{fill:var(--cr)}.cl,.ccl{fill:var(--cl)}
+.cq{stroke-width:.6}
+.wt{fill:var(--wt)}.wr{fill:var(--wr)}.wl{fill:var(--wl)}
+.bt{fill:var(--bt)}.br{fill:var(--br)}.bl{fill:var(--bl)}
+.pt{fill:var(--pt)}.pr{fill:var(--pr)}.pl{fill:var(--pl)}
+.jt{stroke:var(--br);stroke-width:.7}
+.pp{stroke:light-dark(#6d7277,#9aa0a6);stroke-width:1.4}
+.rb{stroke:var(--rb);stroke-width:1.6}
+.rt{stroke:var(--rb);stroke-width:1.2;stroke-dasharray:3 2}
+.rm{stroke:var(--rb);stroke-width:.7;opacity:.6}
+.xr{opacity:.35}
+.ar{stroke:var(--hot);stroke-width:2;marker-end:url(#ah)}
+.pb{fill:none;stroke:var(--ink);stroke-width:6}
+.rib{stroke:var(--mut);stroke-width:1;opacity:.5}
+.pa{stroke:var(--ink);stroke-width:1.6;marker-end:url(#pah)}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id),f1=n=>n.toFixed(1),f0=n=>Math.round(n);
+/* ---------- beam ---------- */
+const B={};const sb=$('sb');
+function bcalc(){
+ const L=+$('bL').value,w=+$('bw').value,P=+$('bP').value,a=+$('ba').value*L,h=+$('bh').value,n=+$('bn').value,b=.3,d=h-.06,fc=25,fy=360;
+ const RA=w*L/2+P*(L-a)/L,RB=w*L+P-RA;
+ const V=x=>RA-w*x-(x>a?P:0),M=x=>RA*x-w*x*x/2-(x>a?P*(x-a):0);
+ const As=n*201,ab=As*(fy/1.15)/(.4467*fc*b*1000),Mn=As*(fy/1.15)*(d*1000-ab/2)/1e6;
+ const Vc=.24*Math.sqrt(fc/1.5)*b*1000*d*1000/1000,Mcr=.6*Math.sqrt(fc)*(b*h**3/12)/(h/2)*1000;
+ let Mx=0,Vx=0;for(let i=0;i<=200;i++){const x=L*i/200;Mx=Math.max(Mx,M(x));Vx=Math.max(Vx,Math.abs(V(x)),Math.abs(V(Math.max(0,x-1e-6))))}
+ return {L,w,P,a,h,n,d,RA,RB,V,M,Mn,Vc,Mcr,Mx,Vx};
+}
+function drawB(){
+ const W=sb.clientWidth,H=sb.clientHeight;if(!W)return;const R=bcalc(),{L,h}=R;
+ const px=W<520?24:48,X=x=>W-px-x/L*(W-2*px); // RTL: x from right support
+ const bt=40,bh=Math.min(110,Math.max(46,h*130)),by=bt+46,g1=by+bh+60,gh=(H-g1-30)/2-14,g2=g1+gh+28;
+ let o='<defs><marker id="bah" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 5 10 10 0z" fill="var(--hot)"/></marker></defs>';
+ // loads
+ if(R.w>0){for(let i=0;i<=12;i++){const x=X(L*i/12);o+=`<line x1="${x}" y1="${by-40}" x2="${x}" y2="${by-14}" class="ar" style="stroke-width:1.4;marker-end:url(#bah)"/>`}o+=`<line x1="${X(0)}" y1="${by-40}" x2="${X(L)}" y2="${by-40}" style="stroke:var(--hot);stroke-width:1.4"/><text x="${X(L*.25)}" y="${by-46}" text-anchor="middle">${R.w} kN/m</text>`}
+ if(R.P>0){const x=X(R.a);o+=`<line x1="${x}" y1="${bt-24}" x2="${x}" y2="${by-14}" style="stroke:var(--ink);stroke-width:3;marker-end:url(#pah2)"/><text x="${x-8}" y="${bt-10}" text-anchor="end" style="font-weight:600">${R.P} kN</text>`;o=o.replace('</defs>','<marker id="pah2" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 5 10 10 0z" fill="var(--ink)"/></marker></defs>')}
+ // beam body
+ const dd=12;o=o.replace('</defs>','<pattern id="bAg" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#bdb8ae"/><circle cx="4" cy="5" r="2" fill="#a29c90"/><circle cx="15" cy="9" r="1.3" fill="#8f897e"/><circle cx="9" cy="16" r="2.4" fill="#ada79b"/><circle cx="19" cy="19" r="1.1" fill="#958f84"/></pattern></defs>');
+ o+=`<polygon points="${X(L)},${by} ${X(L)+dd},${by-dd} ${X(0)+dd},${by-dd} ${X(0)},${by}" fill="#d6d2c9"/><polygon points="${X(0)},${by} ${X(0)+dd},${by-dd} ${X(0)+dd},${by+bh-dd} ${X(0)},${by+bh}" fill="#8f8a80"/><rect x="${X(L)}" y="${by}" width="${X(0)-X(L)}" height="${bh}" fill="url(#bAg)" stroke="#8a857b"/>`;
+ if($('bst').checked){const s=Math.max(.1,R.d/2);for(let x=.05;x<L;x+=s)o+=`<line x1="${X(x)}" y1="${by+5}" x2="${X(x)}" y2="${by+bh-5}" style="stroke:var(--rb);stroke-width:1;opacity:.55"/>`}
+ o+=`<line x1="${X(.03)}" y1="${by+bh-8}" x2="${X(L-.03)}" y2="${by+bh-8}" style="stroke:var(--rb);stroke-width:${1.5+R.n*.5}"/><line x1="${X(.03)}" y1="${by+7}" x2="${X(L-.03)}" y2="${by+7}" style="stroke:var(--rb);stroke-width:1.5"/>`;
+ // cracks
+ let cr='';const sp=.25;
+ for(let x=sp;x<L-.1;x+=sp){const m=R.M(x),v=Math.abs(R.V(x));
+  if(m>R.Mcr){const f=Math.min(.8,.25+.55*(m-R.Mcr)/Math.max(1,R.Mn-R.Mcr));const jx=((x*137)%7-3)*.6;cr+=`<path d="M${X(x)} ${by+bh} l${jx} ${-bh*f*.5} l${-jx*1.4} ${-bh*f*.5}" class="crk"/>`}
+  if(v>.6*R.Vc&&m<R.Mn*1.2){const dir=R.V(x)>0?1:-1,len=bh*Math.min(.85,.4+.5*v/R.Vc),dx=len*(W-2*px)/L/bh*.0+len*.9;cr+=`<path d="M${X(x)} ${by+bh-4} l${-dir*dx*.5} ${-len*.5} l${-dir*dx*.45+2} ${-len*.45}" class="crk sh"/>`;x+=sp*.6}
+ }
+ o+=cr;
+ // supports
+ for(const x of [0,L]){const sx=X(x),yb=by+bh;o+=`<polygon points="${sx},${yb} ${sx-11},${yb+16} ${sx+11},${yb+16}" fill="#46505a"/>`+(x?`<circle cx="${sx-6}" cy="${yb+20}" r="3.5" fill="#46505a"/><circle cx="${sx+6}" cy="${yb+20}" r="3.5" fill="#46505a"/>`:'')+`<line x1="${sx-16}" x2="${sx+16}" y1="${yb+(x?24:17)}" y2="${yb+(x?24:17)}" stroke="#46505a" stroke-width="2"/>`+[0,1,2,3].map(i=>`<line x1="${sx-14+i*8}" x2="${sx-19+i*8}" y1="${yb+(x?24:17)}" y2="${yb+(x?30:23)}" stroke="#46505a"/>`).join('')}
+ o+=`<text x="${X(0)}" y="${by+bh+44}" text-anchor="middle">${f1(R.RA)} kN</text><text x="${X(L)}" y="${by+bh+44}" text-anchor="middle">${f1(R.RB)} kN</text>`;
+ // diagrams
+ const N=160,Vs=Math.max(R.Vx,R.Vc,1),Ms=Math.max(R.Mx,1);
+ const diag=(f,top,hh,scale,cls,lbl,cen)=>{let p=[];for(let i=0;i<=N;i++){const x=L*i/N;p.push(`${X(x).toFixed(1)},${(cen-f(x)/scale*hh).toFixed(1)}`);if(i<N&&R.a>x&&R.a<=L*(i+1)/N){p.push(`${X(R.a).toFixed(1)},${(cen-f(R.a-1e-6)/scale*hh).toFixed(1)}`,`${X(R.a).toFixed(1)},${(cen-f(R.a+1e-6)/scale*hh).toFixed(1)}`)}}
+  return `<polygon points="${X(0)},${cen} ${p.join(' ')} ${X(L)},${cen}" class="${cls}"/><line x1="${X(0)}" y1="${cen}" x2="${X(L)}" y2="${cen}" style="stroke:var(--mut)"/><text x="6" y="${top-6}" text-anchor="start" style="font-weight:600">${lbl}</text>`};
+ const vc=g1+gh/2;o+=diag(R.V,g1,gh/2,Vs,'dV','مخطط القص V',vc);
+ o+=`<line x1="${X(0)}" y1="${vc-R.Vc/Vs*gh/2}" x2="${X(L)}" y2="${vc-R.Vc/Vs*gh/2}" class="lim"/><line x1="${X(0)}" y1="${vc+R.Vc/Vs*gh/2}" x2="${X(L)}" y2="${vc+R.Vc/Vs*gh/2}" class="lim"/><text x="${X(L*.3)}" y="${vc-R.Vc/Vs*gh/2-5}" text-anchor="middle" style="font-size:12px;fill:#d6336c">Qcu</text>`;
+ o+=diag(x=>-R.M(x),g2,gh,Ms,'dM','مخطط العزم M (مرسوم جهة الشد)',g2);
+ let xm=0;for(let i=0;i<=200;i++){const x=L*i/200;if(R.M(x)>=R.M(xm))xm=x}
+ o+=`<text x="${X(xm)}" y="${g2+gh+18}" text-anchor="middle" style="font-weight:600">${f1(R.Mx)} kN·m</text>`;
+ sb.innerHTML=o;
+}
+function updB(){
+ const R=bcalc();
+ $('bLv').textContent=f1(R.L)+' م';$('bwv').textContent=R.w+' kN/m';$('bPv').textContent=R.P+' kN';$('bav').textContent=f1(R.a)+' م';$('bhv').textContent=f0(R.h*100)+' سم';$('bnv').textContent=R.n+' Φ16';
+ $('bM').textContent=f1(R.Mx);$('bMn').textContent=f1(R.Mn);$('bV').textContent=f1(R.Vx);$('bVc').textContent=f1(R.Vc);
+ const m1=$('bMm'),m2=$('bVm');m1.style.width=Math.min(100,R.Mx/R.Mn*100)+'%';m1.className=R.Mx>R.Mn?'bad':'';m2.style.width=Math.min(100,R.Vx/R.Vc*100)+'%';m2.className=R.Vx>R.Vc?'bad':'';
+ const t=[];t.push(R.Mx>R.Mn?`العزم ${f1(R.Mx)} يتجاوز مقاومة الكمرة ${f1(R.Mn)}: زِد الحديد أو العمق.`:R.Mx>R.Mcr?'تظهر شروخ انحناء رأسية في منطقة الشد بالأسفل، وهذا طبيعي: الحديد هو الذي يحمل الشد بعد التشرخ.':'العزم أقل من عزم التشرخ، فالكمرة لم تتشرخ بعد.');
+ t.push(R.Vx>R.Vc?'القص قرب الركائز أكبر مما تتحمله الخرسانة وحدها، فتظهر شروخ مائلة 45° وتلزم الكانات.':R.Vx>.6*R.Vc?'تبدأ شروخ قص مائلة قرب الركائز، والكانات تمنع اتساعها.':'القص ضمن قدرة الخرسانة.');
+ const v=$('bver');v.textContent=t.join(' ');v.className='verdict'+(R.Mx>R.Mn||R.Vx>R.Vc?' warn':'');
+ drawB();
+}
+for(const id of ['bL','bw','bP','ba','bh','bn','bst'])$(id).addEventListener('input',updB);
+
+/* ---------- cube ---------- */
+const cp=$('cp'),cc=$('cc'),AGE={7:.67,14:.88,28:1};
+const C={wc:.5,age:28,t:0,run:false,n:0,crack:0,step:0,set:[],sp:null};
+const fcu=()=>C.sp?C.sp.f:96.5/7**C.wc*AGE[C.age],e0=.002,eu=.0035;
+const sig=(e,f)=>e<=e0?f*(2*e/e0-(e/e0)**2):f*(1-.15*(e-e0)/(eu-e0));
+function drawC(){
+ const W=cp.clientWidth,H=cp.clientHeight;if(!W)return;const f=fcu(),e=C.t*eu,s=sig(e,f);
+ const cx=W/2,bw=Math.min(W*.8,260),base=H-34,colH=H-70,cs=Math.min(bw*.42,(H-150)*.55),cyb=base-30,sq=e*cs*5,top=cyb-cs+sq,d3=cs*.22;
+ let o=`<defs><linearGradient id="cSt" x1="0" x2="1"><stop offset="0" stop-color="#5d646b"/><stop offset=".45" stop-color="#e3e7ea"/><stop offset="1" stop-color="#7b838a"/></linearGradient><linearGradient id="cPt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b55"/><stop offset="1" stop-color="#173d30"/></linearGradient><linearGradient id="cPl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd4d8"/><stop offset="1" stop-color="#7d858c"/></linearGradient><pattern id="cAg" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#bdb8ae"/><circle cx="4" cy="5" r="2.2" fill="#a29c90"/><circle cx="15" cy="9" r="1.4" fill="#8f897e"/><circle cx="9" cy="16" r="2.6" fill="#ada79b"/><circle cx="19" cy="19" r="1.2" fill="#958f84"/><circle cx="2" cy="14" r=".9" fill="#7f7a70"/></pattern></defs>`;
+ // frame
+ o+=`<rect x="${cx-bw/2}" y="${base}" width="${bw}" height="30" rx="4" fill="url(#cPt)"/><rect x="${cx-bw/2+10}" y="${base+30}" width="${bw-20}" height="4" fill="#0f241c"/>`;
+ for(const sx of [-1,1])o+=`<rect x="${cx+sx*bw*.4-7}" y="${base-colH+30}" width="14" height="${colH-30}" fill="url(#cSt)"/>`;
+ o+=`<rect x="${cx-bw/2+6}" y="${base-colH}" width="${bw-12}" height="34" rx="4" fill="url(#cPt)"/><rect x="${cx-bw/2+6}" y="${base-colH}" width="${bw-12}" height="5" rx="2" fill="#4f8c74"/>`;
+ // screw + upper platen (fixed)
+ o+=`<rect x="${cx-9}" y="${base-colH+34}" width="18" height="${top-26-(base-colH+34)}" fill="url(#cSt)"/><rect x="${cx-cs*.75}" y="${top-24}" width="${cs*1.5}" height="24" rx="3" fill="url(#cPl)"/>`;
+ // ram + lower platen
+ o+=`<rect x="${cx-cs*.5}" y="${cyb+14}" width="${cs}" height="${base-cyb-14}" fill="url(#cSt)"/><rect x="${cx-cs*.75}" y="${cyb}" width="${cs*1.5}" height="16" rx="3" fill="url(#cPl)"/>`;
+ // cube (3D)
+ const L0=cx-cs/2-d3*.35,R0=L0+cs,bul=C.crack?cs*.06:0,m=(top+cyb)/2;
+ o+=`<polygon points="${R0},${top} ${R0+d3*.7},${top-d3*.0} ${R0+d3*.7},${cyb} ${R0},${cyb}" fill="#8f8a80"/>`;
+ o+=`<path d="M${L0} ${top} L${R0} ${top} Q${R0+bul} ${m} ${R0} ${cyb} L${L0} ${cyb} Q${L0-bul} ${m} ${L0} ${top}Z" fill="url(#cAg)" stroke="#8a857b"/>`;
+ if(C.crack){const hh=cyb-top;o+=`<path d="M${L0} ${top+hh*.06} L${L0+cs*.33} ${m} L${L0} ${cyb-hh*.06} M${R0} ${top+hh*.06} L${R0-cs*.33} ${m} L${R0} ${cyb-hh*.06} M${L0+cs*.33} ${m} L${R0-cs*.33} ${m} M${L0+cs*.2} ${top+hh*.15} l6 14 -4 12" class="crk" style="stroke-width:2.2"/><polygon points="${L0},${top+hh*.12} ${L0+cs*.28},${m} ${L0},${cyb-hh*.12}" fill="#77726a"/><polygon points="${R0},${top+hh*.12} ${R0-cs*.28},${m} ${R0},${cyb-hh*.12}" fill="#77726a"/>`}
+ // display
+ const dx=cx+bw/2-4,dw=Math.min(96,W-dx-8);if(dw>60)o+=`<rect x="${dx-dw}" y="${base+4}" width="0" height="0"/>`;
+ o+=`<g><rect x="${cx-bw/2+14}" y="${base+6}" width="78" height="20" rx="3" fill="#0d1a14"/><text x="${cx-bw/2+88}" y="${base+21}" text-anchor="end" style="fill:#7dffb2;stroke:none;font:600 13px monospace">${(s*(C.sp?C.sp.a*C.sp.b/1000:22.5)).toFixed(1)} kN</text></g>`;
+ cp.innerHTML=C.step<4&&!C.run&&C.step!==3?bench(W,H):o;
+ // curve (LTR)
+ const W2=cc.clientWidth,H2=cc.clientHeight,ml=40,mr=16,mt=28,mb=40,fm=Math.ceil(96.5/7**.35/10)*10;
+ const XX=v=>ml+(v/(eu*1000))*(W2-ml-mr),YY=v=>H2-mb-v/fm*(H2-mt-mb);
+ let g='';for(let v=0;v<=fm;v+=10)g+=`<line x1="${XX(0)}" x2="${XX(3.5)}" y1="${YY(v)}" y2="${YY(v)}" style="stroke:var(--line)"/><text x="${XX(0)-6}" y="${YY(v)+4}" text-anchor="end" style="font-size:12px">${v}</text>`;
+ for(let v=0;v<=3.5;v+=.5)g+=`<text x="${XX(v)}" y="${H2-mb+18}" text-anchor="middle" style="font-size:12px">${v}</text>`;
+ g+=`<text x="${XX(1.75)}" y="${H2-6}" text-anchor="middle">Strain ‰</text><text x="${ml-6}" y="16" text-anchor="start">Stress (MPa)</text>`;
+ let p=[];for(let i=0;i<=60;i++){const ee=e*i/60;p.push(`${XX(ee*1000).toFixed(1)},${YY(sig(ee,f)).toFixed(1)}`)}
+ if(C.t>0)g+=`<polyline points="${p.join(' ')}" style="fill:none;stroke:var(--hot);stroke-width:3"/><circle cx="${XX(e*1000)}" cy="${YY(s)}" r="5" style="fill:var(--hot)"/>`;
+ if(C.t>=e0/eu)g+=`<line x1="${XX(2)}" x2="${XX(2)}" y1="${YY(f)}" y2="${YY(0)}" style="stroke:var(--mut);stroke-dasharray:4 3"/><text x="${XX(2)+6}" y="${YY(f)-8}" text-anchor="start" style="font-weight:600">fcu = ${f1(f)} MPa</text>`;
+ cc.innerHTML=g;
+ $('cL').textContent=f0(s*(C.sp?C.sp.a*C.sp.b/1000:22.5));$('cS').textContent=f1(s);$('cE').textContent=(e*1000).toFixed(2);$('cF').textContent=f1(f);
+}
+function updC(){
+ $('cwv').textContent=C.wc.toFixed(2);for(const b of $('cage').children)b.setAttribute('aria-pressed',+b.dataset.a===C.age);drawC();
+}
+const gs=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const base=()=>96.5/7**C.wc*AGE[C.age];
+const newSpec=()=>{const a=150+gs()*.5,b=150+gs()*.5,h=150+gs()*.4,rho=2385+gs()*25;return {a,b,h,m:rho*a*b*h/1e9,rho,f:base()*(1+.06*gs())}};
+const CST=['إخراج المكعب من حوض المعالجة وتجفيف سطحه','قياس أبعاد المكعب بالقدمة','وزن المكعب بالميزان','وضع المكعب في منتصف المكبس (الوجه المصبوب للجانب)','تحميل بمعدل 0.6 MPa/s حتى الكسر','تسجيل حمل الكسر وشكل الانهيار'];
+const CBT=['أخرج المكعب','قِس الأبعاد','زِن المكعب','ضع المكعب في المكبس','ابدأ التحميل','سجّل النتيجة'];
+function bench(W,H){
+ const sp=C.sp,cs=Math.min(W*.38,H*.42),cx=W/2,by=H*.72,x0=cx-cs/2,y0=by-cs,d3=cs*.22;
+ let o=`<defs><pattern id="bAgc" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#bdb8ae"/><circle cx="4" cy="5" r="2.2" fill="#a29c90"/><circle cx="15" cy="9" r="1.4" fill="#8f897e"/><circle cx="9" cy="16" r="2.6" fill="#ada79b"/><circle cx="19" cy="19" r="1.2" fill="#958f84"/></pattern><linearGradient id="bWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b98a"/><stop offset="1" stop-color="#b08a58"/></linearGradient></defs>`;
+ o+=`<rect x="10" y="${by}" width="${W-20}" height="16" fill="url(#bWood)"/><rect x="24" y="${by+16}" width="10" height="${H-by-16}" fill="#8a6a40"/><rect x="${W-34}" y="${by+16}" width="10" height="${H-by-16}" fill="#8a6a40"/>`;
+ let lift=0;
+ if(C.step===2){lift=26;o+=`<rect x="${cx-cs*.75}" y="${by-26}" width="${cs*1.5}" height="26" rx="4" fill="#3b4148"/><rect x="${cx-cs*.7}" y="${by-30}" width="${cs*1.4}" height="6" rx="2" fill="#c9ced3"/><rect x="${cx+cs*.1}" y="${by-21}" width="${cs*.58}" height="16" rx="2" fill="#0d1a14"/><text x="${cx+cs*.66}" y="${by-9}" text-anchor="end" style="fill:#7dffb2;stroke:none;font:600 12px monospace">${sp.m.toFixed(3)} kg</text>`}
+ const Y0=y0-lift-4,Y1=by-lift-(C.step===2?4:0);
+ o+=`<polygon points="${x0},${Y0} ${x0+d3},${Y0-d3*.6} ${x0+cs+d3},${Y0-d3*.6} ${x0+cs},${Y0}" fill="#d3cec4"/><polygon points="${x0+cs},${Y0} ${x0+cs+d3},${Y0-d3*.6} ${x0+cs+d3},${Y1-d3*.6} ${x0+cs},${Y1}" fill="#8f8a80"/><rect x="${x0}" y="${Y0}" width="${cs}" height="${Y1-Y0}" fill="url(#bAgc)" stroke="#8a857b"/>`;
+ if(C.step===0){for(let i=0;i<14;i++){const px=x0+((i*53)%97)/97*cs,py=Y0+((i*31)%89)/89*(Y1-Y0);o+=`<ellipse cx="${px}" cy="${py}" rx="2.2" ry="3" fill="#5aa7d6" opacity=".75"/>`}o+=`<rect x="${x0}" y="${Y0}" width="${cs}" height="${Y1-Y0}" fill="#2f6f9a" opacity=".18"/><text x="${cx}" y="${Y0-d3-12}" text-anchor="middle">سطح مبلل من حوض المعالجة</text>`}
+ if(C.step===1){o+=`<line x1="${x0}" x2="${x0+cs}" y1="${Y1+28}" y2="${Y1+28}" stroke="var(--ink)" stroke-width="1.2"/><line x1="${x0}" x2="${x0}" y1="${Y1+20}" y2="${Y1+36}" stroke="var(--ink)"/><line x1="${x0+cs}" x2="${x0+cs}" y1="${Y1+20}" y2="${Y1+36}" stroke="var(--ink)"/><text x="${cx}" y="${Y1+22}" text-anchor="middle" style="font-weight:600">${sp.a.toFixed(1)} mm</text><line x1="${x0-22}" x2="${x0-22}" y1="${Y0}" y2="${Y1}" stroke="var(--ink)" stroke-width="1.2"/><text x="${x0-28}" y="${(Y0+Y1)/2+4}" text-anchor="end" style="font-weight:600">${sp.h.toFixed(1)}</text><text x="${x0+cs+d3+8}" y="${Y0-d3*.3}" text-anchor="start" style="font-weight:600">${sp.b.toFixed(1)}</text>`;
+  o+=`<rect x="${x0-6}" y="${Y0-d3-40}" width="${cs+12}" height="12" rx="2" fill="#aab1b8"/>`+Array.from({length:16},(_,i)=>`<line x1="${x0+i*cs/15}" x2="${x0+i*cs/15}" y1="${Y0-d3-40}" y2="${Y0-d3-34}" stroke="#2d3135"/>`).join('')+`<rect x="${x0-10}" y="${Y0-d3-40}" width="8" height="34" fill="#8d959c"/><rect x="${x0+cs+2}" y="${Y0-d3-40}" width="8" height="34" fill="#8d959c"/>`}
+ return o;
+}
+function renderLog(){
+ const tb=$('clog').tBodies[0];tb.innerHTML=C.set.map((r,i)=>`<tr><td>${i+1}</td><td class="n">${r.a.toFixed(1)}×${r.b.toFixed(1)}</td><td class="n">${r.rho.toFixed(0)}</td><td class="n">${f0(r.P)} kN</td><td class="n">${f1(r.f)} MPa</td></tr>`).join('');
+ const rep=$('crep');if(C.set.length<3){rep.hidden=true;return}
+ const fs=C.set.map(r=>r.f),mean=fs.reduce((a,b)=>a+b)/3,sd=Math.sqrt(fs.reduce((a,b)=>a+(b-mean)**2,0)/2),tg=+$('ctg').value,ok=mean>=tg&&Math.min(...fs)>=.85*tg;
+ rep.hidden=false;rep.innerHTML=`<h3>تقرير الاختبار</h3><p>w/c = ${C.wc.toFixed(2)} ، العمر ${C.age} يوم ، 3 مكعبات 150 مم</p><div class="kpis" style="border:0"><div class="kpi"><span>المتوسط</span><b>${f1(mean)}</b> <small>N/mm²</small></div><div class="kpi"><span>الانحراف المعياري</span><b>${f1(sd)}</b> <small>N/mm²</small></div><div class="kpi"><span>معامل الاختلاف</span><b>${f1(sd/mean*100)}</b> <small>%</small></div><div class="kpi"><span>النتيجة</span><b style="color:${ok?'#2f9e44':'#d6336c'}">${ok?'مقبولة':'غير مقبولة'}</b></div></div><p class="note">معيار القبول المستخدم هنا (مثال): المتوسط ≥ ${tg} MPa ولا تقل أي عينة عن 85% منه.</p>`;
+}
+function setBtn(){const b=$('cgo');b.textContent=C.set.length>=3&&C.step===0?'مجموعة جديدة':(C.set.length?`العينة ${C.set.length+1}: `:'')+(C.step===0&&!C.set.length?'ابدأ التجربة: ':'التالي: ')+CBT[C.step];b.disabled=C.run;
+ $('cproc').innerHTML=CST.map((t,i)=>`<li class="${i<C.step?'dn':i===C.step?'on':''}">${t}</li>`).join('')}
+function reset(){C.t=0;C.crack=0;C.run=false;C.step=0;C.set=[];C.sp=newSpec();$('cver').textContent='المجموعة 3 مكعبات من نفس الخلطة. ابدأ بإخراج المكعب الأول من حوض المعالجة.';renderLog();setBtn();updC()}
+$('cw').addEventListener('input',e=>{C.wc=+e.target.value;reset()});
+$('cage').addEventListener('click',e=>{const b=e.target.closest('button');if(b){C.age=+b.dataset.a;reset()}});
+$('ctg').addEventListener('input',()=>{$('ctgv').textContent=$('ctg').value+' N/mm²';renderLog()});
+$('crs').addEventListener('click',reset);
+$('cgo').addEventListener('click',()=>{
+ if(C.run)return;
+ if(C.set.length>=3&&C.step===0)return reset();
+ const s=C.step,sp=C.sp;
+ if(s===0){C.step=1;$('cver').textContent='جُفّف السطح بقطعة قماش. الآن قِس الأبعاد الثلاثة بالقدمة لحساب مساحة التحميل.'}
+ else if(s===1){C.step=2;$('cver').textContent=`الأبعاد ${sp.a.toFixed(1)} × ${sp.b.toFixed(1)} × ${sp.h.toFixed(1)} مم، مساحة التحميل ${f0(sp.a*sp.b)} مم².`}
+ else if(s===2){C.step=3;$('cver').textContent=`الكتلة ${sp.m.toFixed(3)} kg، الكثافة ${f0(sp.rho)} kg/m³. ضع المكعب في منتصف الألواح والوجه المصبوب للجانب.`}
+ else if(s===3){C.step=4;$('cver').textContent='المكعب في مكانه. اضبط معدل التحميل 0.6 MPa/s وابدأ.'}
+ else if(s===4){C.t=0;C.crack=0;C.run=true;setBtn();$('cver').textContent='الحمل يزداد بمعدل ثابت...';
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),dur=red?1:4200;
+  const step=now=>{C.t=Math.min(1,(now-t0)/dur);if(C.t>e0/eu+.15)C.crack=1;drawC();$('cT').textContent=f0(sig(C.t*eu,sp.f)/.6);if(C.t<1)return requestAnimationFrame(step);C.run=false;C.crack=1;C.step=5;drawC();setBtn();$('cver').textContent=`انكسر المكعب عند ${f0(sp.f*sp.a*sp.b/1000)} kN بعد ${f0(sp.f/.6)} ثانية تقريبًا. الانهيار على شكل ساعة رملية: انهيار مُرضٍ.`};
+  requestAnimationFrame(step);return}
+ else if(s===5){C.set.push({...sp,P:sp.f*sp.a*sp.b/1000});renderLog();C.step=0;C.t=0;C.crack=0;C.sp=newSpec();$('cver').textContent=C.set.length<3?`سُجّلت العينة ${C.set.length}. أخرج المكعب التالي من الحوض.`:'اكتملت المجموعة. شاهد التقرير بالأسفل.'}
+ setBtn();updC();
+});
+const ro2=new ResizeObserver(()=>{drawB();drawC()});ro2.observe($('fb'));ro2.observe(cp);ro2.observe(cc);
+updB();reset();
+}
+</script>
+<style>
+.crk{fill:none;stroke:light-dark(#1d1d1f,#f5f4f0);stroke-width:1.6;stroke-linejoin:round}
+.crk.sh{stroke:var(--hot)}
+.dV{fill:color-mix(in srgb,var(--org) 25%,transparent);stroke:var(--org);stroke-width:1.5}
+.dM{fill:color-mix(in srgb,var(--hot) 28%,transparent);stroke:var(--hot);stroke-width:1.5}
+.lim{stroke:#d6336c;stroke-dasharray:5 4;stroke-width:1.2}
+#fb{min-height:520px}
+#cube .fig{min-height:340px}
+.btn:disabled{opacity:.5;cursor:default}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id),tm=$('tm'),tc=$('tc'),DS=[10,12,16,20,25,32];
+const GR={240:{fu:350,el:.20},360:{fu:520,el:.14},420:{fu:620,el:.12}};
+const T={g:360,di:2,t:0,run:false,n:0,step:0,set:[],sp:null};
+const prm=()=>{const g=GR[T.g],sp=T.sp,fy=sp?sp.fy:T.g,fu=sp?sp.fu:g.fu,ef=sp?sp.el:g.el,ey=fy/200000,esh=ey+.012,eu=ef*.75;return {fy,fu,ey,esh,eu,ef}};
+const sig=(e,p)=>e<=p.ey?200000*e:e<=p.esh?p.fy:e<=p.eu?p.fy+(p.fu-p.fy)*(1-((p.eu-e)/(p.eu-p.esh))**2):p.fu-(p.fu*.18)*((e-p.esh)>0?((e-p.eu)/(p.ef-p.eu))**2:0);
+const strainAt=t=>{const p=prm();if(T.step>=4&&!T.run)t=1;return t<.15?p.ey*t/.15:t<.3?p.ey+(p.esh-p.ey)*(t-.15)/.15:p.esh+(p.ef-p.esh)*(t-.3)/.7};
+const phase=e=>{const p=prm();return T.t>=1?'انكسرت':e<=p.ey?'مرنة':e<=p.esh?'خضوع':e<=p.eu?'تصلد انفعالي':'اختناق'};
+function draw(){
+ const W=tm.clientWidth,H=tm.clientHeight;if(!W)return;const p=prm(),e=strainAt(T.t),s=sig(e,p),d=DS[T.di],A=Math.PI*d*d/4;
+ const cx=W/2,bw=Math.min(W*.8,250),base=H-30,topY=26,gl0=(H-200)*.5,ext=e*gl0*1.8,mid=(topY+base)/2+10,y0=mid-gl0/2-ext/2,y1=mid+gl0/2+ext/2,rw=Math.max(8,Math.min(24,d*.85)),neck=e>p.eu?(e-p.eu)/(p.ef-p.eu):0,broke=T.t>=1,gap=broke?16:0,hw=rw/2,nw=hw*(1-.45*neck),m=mid;
+ let o=`<defs><linearGradient id="tSt" x1="0" x2="1"><stop offset="0" stop-color="#5d646b"/><stop offset=".45" stop-color="#e3e7ea"/><stop offset="1" stop-color="#7b838a"/></linearGradient><linearGradient id="tPt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b55"/><stop offset="1" stop-color="#173d30"/></linearGradient><linearGradient id="tBar" x1="0" x2="1"><stop offset="0" stop-color="#3d3a37"/><stop offset=".4" stop-color="#8d8782"/><stop offset=".6" stop-color="#6e6560"/><stop offset="1" stop-color="#2f2b29"/></linearGradient><linearGradient id="tGr" x1="0" x2="1"><stop offset="0" stop-color="#454b51"/><stop offset=".5" stop-color="#9aa2a9"/><stop offset="1" stop-color="#454b51"/></linearGradient><pattern id="tRib" width="10" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><rect width="10" height="7" fill="url(#tBar)"/><rect y="0" width="10" height="2" fill="#2a2725" opacity=".55"/></pattern></defs>`;
+ o+=`<rect x="${cx-bw/2}" y="${base}" width="${bw}" height="26" rx="4" fill="url(#tPt)"/>`;
+ for(const sx of [-1,1])o+=`<rect x="${cx+sx*bw*.42-7}" y="${topY}" width="14" height="${base-topY}" fill="url(#tSt)"/>`;
+ o+=`<rect x="${cx-bw/2+6}" y="${topY-18}" width="${bw-12}" height="30" rx="4" fill="url(#tPt)"/><rect x="${cx-bw/2+6}" y="${topY-18}" width="${bw-12}" height="5" rx="2" fill="#4f8c74"/>`;
+ // moving crosshead (upper grip) and fixed lower grip
+ const gH=46,gW=Math.max(34,rw+26),uy=y0-gH+12,ly=y1-12;
+ o+=`<rect x="${cx-bw*.42}" y="${uy-26}" width="${bw*.84}" height="22" rx="3" fill="url(#tPt)"/><rect x="${cx-8}" y="${topY+12}" width="16" height="${Math.max(0,uy-26-topY-12)}" fill="url(#tSt)"/>`;
+ o+=`<rect x="${cx-bw*.42}" y="${ly+gH+4}" width="${bw*.84}" height="${Math.max(10,base-ly-gH-4)}" fill="url(#tPt)" opacity=".9"/>`;
+ const grip=(y,up)=>`<path d="M${cx-gW/2} ${y} h${gW} l-6 ${gH} h${-(gW-12)}z" fill="url(#tGr)" transform="${up?`rotate(180 ${cx} ${y+gH/2})`:''}"/>`+Array.from({length:6},(_,i)=>`<line x1="${cx-hw-3}" x2="${cx+hw+3}" y1="${y+6+i*6}" y2="${y+6+i*6}" stroke="#2d3135" stroke-width="1"/>`).join('');
+ const bar=(a,b)=>`<rect x="${cx-hw}" y="${a}" width="${rw}" height="${b-a}" fill="url(#tRib)"/><line x1="${cx}" x2="${cx}" y1="${a}" y2="${b}" stroke="#2a2725" stroke-width="1" opacity=".5"/>`;
+ if(!broke){o+=bar(uy+4,m-26)+bar(m+26,ly+gH-4);o+=`<path d="M${cx-hw} ${m-26} Q${cx-nw} ${m} ${cx-hw} ${m+26} L${cx+hw} ${m+26} Q${cx+nw} ${m} ${cx+hw} ${m-26}Z" fill="url(#tRib)"/>`}
+ else{o+=`<g transform="translate(0,${-gap})">${bar(uy+4,m-22)}<path d="M${cx-hw} ${m-22} Q${cx-nw} ${m-4} ${cx-nw*.8} ${m} L${cx+nw*.8} ${m-3} Q${cx+nw} ${m-4} ${cx+hw} ${m-22}Z" fill="url(#tRib)"/></g><g transform="translate(0,${gap})">${bar(m+22,ly+gH-4)}<path d="M${cx-hw} ${m+22} Q${cx-nw} ${m+4} ${cx-nw*.8} ${m} L${cx+nw*.8} ${m+3} Q${cx+nw} ${m+4} ${cx+hw} ${m+22}Z" fill="url(#tRib)"/></g>`}
+ o+=grip(uy,true)+grip(ly,false);
+ o+=`<text x="${cx+hw+10}" y="${m+4}" text-anchor="start">Φ${d}</text><rect x="${cx-bw/2+14}" y="${base+4}" width="80" height="18" rx="3" fill="#0d1a14"/><text x="${cx-bw/2+90}" y="${base+17}" text-anchor="end" style="fill:#7dffb2;stroke:none;font:600 12px monospace">${(s*A/1000).toFixed(1)} kN</text>`;
+ tm.innerHTML=(T.step<2||T.step===4)&&!T.run?tbench(W,H):o;
+ const W2=tc.clientWidth,H2=tc.clientHeight,ml=44,mr=16,mt=28,mb=40,fm=Math.ceil((p.fu+60)/100)*100,em=Math.ceil(p.ef*100/5)*5;
+ const X=v=>ml+(v/em)*(W2-ml-mr),Y=v=>H2-mb-v/fm*(H2-mt-mb);
+ let g='';for(let v=0;v<=fm;v+=100)g+=`<line x1="${X(0)}" x2="${X(em)}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${X(0)-6}" y="${Y(v)+4}" text-anchor="end" style="font-size:12px">${v}</text>`;
+ for(let v=0;v<=em;v+=5)g+=`<text x="${X(v)}" y="${H2-mb+18}" text-anchor="middle" style="font-size:12px">${v}</text>`;
+ g+=`<text x="${X(em/2)}" y="${H2-6}" text-anchor="middle">Strain %</text><text x="${ml-6}" y="16" text-anchor="start">Stress (MPa)</text>`;
+ if(T.t>0){let pts=[];for(let i=0;i<=120;i++){const ee=strainAt(T.t*i/120);pts.push(`${X(ee*100).toFixed(1)},${Y(sig(ee,p)).toFixed(1)}`)}g+=`<polyline points="${pts.join(' ')}" style="fill:none;stroke:var(--hot);stroke-width:3"/><circle cx="${X(e*100)}" cy="${Y(s)}" r="5" style="fill:var(--hot)"/>`}
+ if(e>p.ey)g+=`<text x="${X(p.esh*100)+8}" y="${Y(p.fy)+18}" text-anchor="start">fy = ${Math.round(p.fy)}</text>`;
+ if(e>p.eu)g+=`<text x="${X(p.eu*100)}" y="${Y(p.fu)-10}" text-anchor="middle" style="font-weight:600">fu = ${Math.round(p.fu)}</text>`;
+ tc.innerHTML=g;
+ $('tL').textContent=Math.round(s*A/1000);$('tS').textContent=Math.round(s);$('tE').textContent=(e*100).toFixed(e<.01?2:1);$('tP').textContent=T.t===0?'قبل التحميل':phase(e);
+}
+function upd(){for(const b of $('tg').children)b.setAttribute('aria-pressed',+b.dataset.g===T.g);$('tdv').textContent=DS[T.di]+' mm';draw()}
+const gs=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const newSp=()=>{const g=GR[T.g],d=DS[T.di];return {fy:T.g*(1.08+.04*gs()),fu:g.fu*(1.06+.03*gs()),el:g.el*(1+.08*gs()),dm:d*(1+.004*gs()),mpm:.00617*d*d*(1+.015*gs())}};
+const TST=['قياس القطر وكتلة المتر الطولي','تعليم طول القياس L₀ = 5d','تثبيت العينة في الفكّين','التحميل بمعدل ثابت حتى الكسر','جمع القطعتين وقياس الطول بعد الكسر','تسجيل النتائج'];
+const TBT=['قِس القطر والكتلة','علّم طول القياس','ثبّت العينة','ابدأ الشد','قِس الطول بعد الكسر','سجّل النتيجة'];
+function tbench(W,H){
+ const sp=T.sp,d=DS[T.di],L0=5*d,by=H*.62,len=W*.8,x0=(W-len)/2,rw=Math.max(8,Math.min(22,d*.8)),y=by-rw-2,broke=T.step===4,Lf=L0*(1+sp.el);
+ let o=`<defs><linearGradient id="tBarb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3a37"/><stop offset=".4" stop-color="#8d8782"/><stop offset=".6" stop-color="#6e6560"/><stop offset="1" stop-color="#2f2b29"/></linearGradient><linearGradient id="tWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b98a"/><stop offset="1" stop-color="#b08a58"/></linearGradient></defs><rect x="10" y="${by}" width="${W-20}" height="16" fill="url(#tWood)"/><rect x="24" y="${by+16}" width="10" height="${H-by-16}" fill="#8a6a40"/><rect x="${W-34}" y="${by+16}" width="10" height="${H-by-16}" fill="#8a6a40"/>`;
+ const seg=(a,b)=>`<rect x="${a}" y="${y}" width="${b-a}" height="${rw}" rx="2" fill="url(#tBarb)"/>`+Array.from({length:Math.floor((b-a)/7)},(_,i)=>`<line x1="${a+4+i*7}" x2="${a+7+i*7}" y1="${y}" y2="${y+rw}" stroke="#2a2725" stroke-width="1.6" opacity=".55"/>`).join('');
+ const gx=W/2,gpx=len*.35,mk=(x)=>`<line x1="${x}" x2="${x}" y1="${y-10}" y2="${y}" stroke="#f2f2f2" stroke-width="2"/><line x1="${x}" x2="${x}" y1="${y-10}" y2="${y}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 2"/>`;
+ if(!broke)o+=seg(x0,x0+len);else{const g2=gpx*(1+sp.el)/2;o+=seg(x0-10,gx-3)+seg(gx+3,x0+len+10)}
+ if(T.step===0){o+=`<rect x="${x0+40}" y="${y-48}" width="70" height="10" fill="#aab1b8"/><rect x="${x0+40}" y="${y-48}" width="8" height="${48+rw+8}" fill="#8d959c"/><rect x="${x0+102}" y="${y-48}" width="8" height="${48+rw+8}" fill="#8d959c"/><rect x="${x0+52}" y="${y-74}" width="66" height="20" rx="3" fill="#0d1a14"/><text x="${x0+114}" y="${y-60}" text-anchor="end" style="fill:#7dffb2;stroke:none;font:600 12px monospace">${sp.dm.toFixed(2)} mm</text><text x="${W-x0}" y="${y-30}" text-anchor="end" style="font-weight:600">${sp.mpm.toFixed(3)} kg/m</text>`}
+ if(T.step>=1&&T.step<4){for(const x of [gx-gpx/2,gx+gpx/2])o+=mk(x);o+=`<line x1="${gx-gpx/2}" x2="${gx+gpx/2}" y1="${y-22}" y2="${y-22}" stroke="var(--ink)"/><text x="${gx}" y="${y-28}" text-anchor="middle" style="font-weight:600">L₀ = ${L0} mm</text>`}
+ if(broke){const a=gx-gpx*(1+sp.el)/2,b=gx+gpx*(1+sp.el)/2;for(const x of [a,b])o+=mk(x);o+=`<line x1="${a}" x2="${b}" y1="${y-22}" y2="${y-22}" stroke="var(--ink)"/><text x="${gx}" y="${y-28}" text-anchor="middle" style="font-weight:600">L<tspan baseline-shift="sub" font-size="10">f</tspan> = ${Lf.toFixed(1)} mm</text>`}
+ return o;
+}
+function tlog(){
+ $('tlog').tBodies[0].innerHTML=T.set.map((r,i)=>`<tr><td>${i+1}</td><td class="n">Φ${r.d}</td><td class="n">${Math.round(r.fy)} MPa</td><td class="n">${Math.round(r.fu)} MPa</td><td class="n">${(r.el*100).toFixed(1)}%</td></tr>`).join('');
+ const rep=$('trep');if(T.set.length<3){rep.hidden=true;return}
+ const av=k=>T.set.reduce((a,r)=>a+r[k],0)/3,fy=av('fy'),fu=av('fu'),el=av('el'),ratio=fu/fy,okY=Math.min(...T.set.map(r=>r.fy))>=T.g,okR=ratio>=1.25,okE=el>=.09;
+ rep.hidden=false;rep.innerHTML=`<h3>تقرير الاختبار</h3><p>حديد ${T.g}/${GR[T.g].fu} ، قطر ${DS[T.di]} مم ، 3 عينات</p><div class="kpis" style="border:0"><div class="kpi"><span>متوسط f<sub>y</sub></span><b>${Math.round(fy)}</b> <small>N/mm²</small></div><div class="kpi"><span>متوسط f<sub>u</sub></span><b>${Math.round(fu)}</b> <small>N/mm²</small></div><div class="kpi"><span>f<sub>u</sub>/f<sub>y</sub></span><b>${ratio.toFixed(2)}</b></div><div class="kpi"><span>الاستطالة</span><b>${(el*100).toFixed(1)}</b> <small>%</small></div></div><p>${okY?'✓':'✗'} مقاومة الخضوع ≥ ${T.g} N/mm² لكل العينات ، ${okR?'✓':'✗'} f<sub>u</sub>/f<sub>y</sub> ≥ 1.25 ، ${okE?'✓':'✗'} الاستطالة ≥ 9%</p><p class="note">حدود القبول هنا للتعليم (مثال).</p>`;
+}
+function tbtn(){const b=$('tgo');b.textContent=T.set.length>=3&&T.step===0?'مجموعة جديدة':(T.set.length?`العينة ${T.set.length+1}: `:'')+(T.step===0&&!T.set.length?'ابدأ التجربة: ':'التالي: ')+TBT[T.step];b.disabled=T.run;$('tproc').innerHTML=TST.map((t,i)=>`<li class="${i<T.step?'dn':i===T.step?'on':''}">${t}</li>`).join('')}
+function reset(){T.t=0;T.run=false;T.step=0;T.set=[];T.sp=newSp();$('tver').textContent='المجموعة 3 عينات من نفس اللفّة. ابدأ بقياس القطر الفعلي وكتلة المتر الطولي.';tlog();tbtn();upd()}
+$('tg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){T.g=+b.dataset.g;reset()}});
+$('td').addEventListener('input',e=>{T.di=+e.target.value;reset()});
+$('trs').addEventListener('click',reset);
+$('tgo').addEventListener('click',()=>{if(T.run)return;if(T.set.length>=3&&T.step===0)return reset();
+ const s=T.step,sp=T.sp,d=DS[T.di],A=Math.PI*d*d/4;
+ if(s===0){T.step=1;$('tver').textContent=`القطر المقاس ${sp.dm.toFixed(2)} مم، وكتلة المتر ${sp.mpm.toFixed(3)} kg/m (الاسمية ${(0.00617*d*d).toFixed(3)}). علّم الآن طول القياس على العينة.`}
+ else if(s===1){T.step=2;$('tver').textContent=`عُلّم طول القياس L₀ = ${5*d} مم. ثبّت العينة في الفكّين وتأكد أنها رأسية.`}
+ else if(s===2){T.step=3;$('tver').textContent='العينة مثبتة ومقياس الاستطالة مركّب. ابدأ التحميل.'}
+ else if(s===3){T.t=0;T.run=true;tbtn();$('tver').textContent='التحميل جارٍ بمعدل ثابت...';
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),dur=red?1:5000;
+  const step=now=>{T.t=Math.min(1,(now-t0)/dur);draw();if(T.t<1)return requestAnimationFrame(step);T.run=false;T.step=4;upd();tbtn();
+   $('tver').textContent=`حمل الخضوع ${Math.round(sp.fy*A/1000)} kN وأقصى حمل ${Math.round(sp.fu*A/1000)} kN. انكسرت العينة بعد اختناق واضح. اجمع القطعتين وقِس طول القياس.`};
+  requestAnimationFrame(step);return}
+ else if(s===4){T.step=5;$('tver').textContent=`الطول بعد الكسر ${(5*d*(1+sp.el)).toFixed(1)} مم، الاستطالة ${(sp.el*100).toFixed(1)}%.`}
+ else if(s===5){T.set.push({...sp,d});tlog();T.step=0;T.t=0;T.sp=newSp();$('tver').textContent=T.set.length<3?`سُجّلت العينة ${T.set.length}. خذ العينة التالية.`:'اكتملت المجموعة. شاهد التقرير بالأسفل.'}
+ tbtn();upd();
+});
+const ro3=new ResizeObserver(draw);ro3.observe(tm);ro3.observe(tc);
+reset();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),f1=n=>n.toFixed(1),f2=n=>n.toFixed(2),f3=n=>n.toFixed(3),R=Math.round;
+const kOf=C1=>{const v=1/(0.357*C1*C1);return (1-Math.sqrt(Math.max(0,1-1.6*v)))/0.8};
+const Jof=C1=>Math.min(0.826,(1-0.4*kOf(C1))/1.15);
+const DS=[12,16,18,20,22,25,28,32],A=d=>Math.PI*d*d/4;
+const bars=(As,b)=>{for(const d of DS){const n=Math.max(2,Math.ceil(As/A(d)));if(n<=Math.floor((b-50)/(d+25))+1)return {n,d}}return {n:Math.ceil(As/A(32)),d:32}};
+const M={type:'c',Mu:700,Nu:600,b:350,fcu:25,fy:360};
+function solve(){
+ const {Mu,b,fcu,fy}=M,Nu=M.type==='m'?0:M.Nu,st=[],C1a=3.5;
+ const d0=C1a*Math.sqrt(Mu*1e6/(fcu*b));
+ let d=M.type==='t'?Math.max(300,Math.floor(d0/50)*50):Math.ceil(1.15*d0/100)*100;
+ const c=d<1000?50:100,t=d+c;
+ st.push(['d<sub>o</sub>','d<sub>o</sub> = C<sub>1</sub>√(M/f<sub>cu</sub>b)، C<sub>1</sub> = 3.5',`${R(d0)} mm`]);
+ st.push(['d و t',M.type==='t'?'d = (0.9→1.0)d<sub>o</sub>':'d = (1.1→1.2)d<sub>o</sub>',`d = ${d}، t = ${t} mm (cover ${c})`]);
+ const r=Nu*1e3/(fcu*b*t);let cls,As=0,As2=0,e=Nu?Mu/Nu:Infinity,et=e*1000/t;
+ const asmin=x=>{const a=1.1/fy*b*d,m1=Math.min(a,1.3*x),m2=(fy>=360?0.15:0.25)/100*b*d;return Math.max(m1,m2)};
+ if(M.type!=='m')st.push(['نسبة N',`N/(f<sub>cu</sub> b t)`,`${f3(r)} ${r<=0.04?'≤ 0.04 ⟵ تُهمل N':'> 0.04 ⟵ تصميم M و N'}`]);
+ if(M.type==='m'||(M.type==='c'&&r<=0.04)){
+  cls='m';const C1=d/Math.sqrt(Mu*1e6/(fcu*b)),J=Jof(C1);As=Mu*1e6/(fy*J*d);
+  st.push(['C<sub>1</sub>, J','C<sub>1</sub> = d/√(M/f<sub>cu</sub>b)',`C<sub>1</sub> = ${f2(C1)}، J = ${f3(J)}`]);
+  st.push(['A<sub>s</sub>','A<sub>s</sub> = M/(f<sub>y</sub> J d)',`${R(As)} mm²`]);
+ }else{
+  st.push(['اللامركزية','e = M/N ، e/t',`e = ${f2(e)} m ، e/t = ${f2(et)}`]);
+  if(et>=0.5){
+   cls='big';const es=M.type==='c'?e+t/2000-c/1000:e-t/2000+c/1000,Mus=Nu*es,C1=d/Math.sqrt(Mus*1e6/(fcu*b)),J=Jof(C1);
+   As=Mus*1e6/(fy*J*d)+(M.type==='c'?-1:1)*Nu*1e3/(fy/1.15);
+   st.push(['e<sub>s</sub>',M.type==='c'?'e<sub>s</sub> = e + t/2 − cover':'e<sub>s</sub> = e − t/2 + cover',`${f2(es)} m`]);
+   st.push(['M<sub>us</sub>','M<sub>us</sub> = N·e<sub>s</sub>',`${R(Mus)} kN·m`]);
+   st.push(['C<sub>1</sub>, J','d = C<sub>1</sub>√(M<sub>us</sub>/f<sub>cu</sub>b)',`C<sub>1</sub> = ${f2(C1)}، J = ${f3(J)}`]);
+   st.push(['A<sub>s</sub>',`A<sub>s</sub> = M<sub>us</sub>/(f<sub>y</sub>Jd) ${M.type==='c'?'−':'+'} N/(f<sub>y</sub>/γ<sub>s</sub>)`,`${R(As)} mm²`]);
+  }else if(M.type==='t'){
+   cls='smallT';const T=Nu*(t/2000+e-c/1000)/(t/1000-2*c/1000),T2=Nu-T;As=T*1e3/(fy/1.15);As2=T2*1e3/(fy/1.15);
+   st.push(['T','T = N(t/2 + e − c)/(t − 2c)',`${R(T)} kN`]);st.push(['A<sub>s</sub>, A<sub>s</sub>\'','A<sub>s</sub> = T/(f<sub>y</sub>/γ<sub>s</sub>)، T\' = N − T',`A<sub>s</sub> = ${R(As)}، A<sub>s</sub>' = ${R(As2)} mm²`]);
+  }else{
+   cls='smallC';const xi=(t-2*c)/t;
+   st.push(['منحنى التفاعل',`N/(f<sub>cu</sub>bt) ، M/(f<sub>cu</sub>bt²) ، ξ = (t−2c)/t`,`${f3(r)} ، ${f3(Mu*1e6/(fcu*b*t*t))} ، ξ = ${f2(xi)}`]);
+   st.push(['A<sub>s</sub>','اقرأ ρ من منحنى التفاعل (α = 1.0) ثم A<sub>s</sub> = ρ f<sub>cu</sub> 10⁻⁴ b t','من المنحنى']);
+  }
+ }
+ let mn=0;if(cls!=='smallC'){mn=asmin(As);st.push(['A<sub>s min</sub>','max[ min(1.1bd/f<sub>y</sub> , 1.3A<sub>s</sub>) , 0.15% bd ]',`${R(mn)} mm² ${As<mn?'⟵ استخدم A<sub>s min</sub>':'⟵ A<sub>s</sub> مقبول'}`]);As=Math.max(As,mn)}
+ return {d,t,c,r,e,et,cls,As,As2,st,Nu};
+}
+const mnS=$('mnS'),mnE=$('mnE');
+function draw(){
+ const X=solve();
+ $('mMv').textContent=M.Mu+' kN·m';$('mNv').textContent=(M.type==='m'?0:M.Nu)+' kN';$('mbv').textContent=M.b+' mm';$('mfv').textContent=M.fcu+' N/mm²';
+ for(const b of $('mnT').children)b.setAttribute('aria-pressed',b.dataset.n===M.type);
+ $('mN').disabled=M.type==='m';
+ $('mt').textContent=X.t;$('mr').textContent=M.type==='m'?'—':f3(X.r);$('me').textContent=isFinite(X.et)&&M.type!=='m'?f2(X.et):'—';$('mAs').textContent=X.cls==='smallC'?'منحنى':R(X.As);
+ const V={m:'القطاع يُصمم كقطاع معرض لعزم فقط، مثل الكمرة.',big:'لامركزية كبيرة (e/t ≥ 0.5): القطاع يتصرف كقطاع كمرة، ونصممه على عزم مكافئ Mus والحديد في ناحية الشد فقط.',smallT:'لامركزية صغيرة مع شد: القطاع كله مشدود، والحديد يتوزع على الجهتين.',smallC:'لامركزية صغيرة مع ضغط (e/t < 0.5): القطاع معظمه مضغوط، ويُصمم باستخدام منحنيات التفاعل (Interaction diagram).'}[X.cls];
+ $('mnV').textContent=V+(X.cls!=='smallC'&&M.type==='c'?' لاحظ: كلما زادت قوة الضغط قلّ الحديد.':'');
+ $('mnC').innerHTML='<thead><tr><th>#</th><th>الخطوة</th><th>المعادلة</th><th>النتيجة</th></tr></thead><tbody>'+X.st.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${r[0]}</td><td dir="ltr" style="text-align:left">${r[1]}</td><td dir="ltr" style="text-align:left;font-weight:600">${r[2]}</td></tr>`).join('')+'</tbody>';
+ // section drawing
+ const W=mnS.clientWidth,H=mnS.clientHeight;if(!W)return;
+ const k=Math.min((W-130)/M.b,(H-70)/X.t),bw=M.b*k,th=X.t*k,x0=(W-bw)/2-20,y0=(H-th)/2,cx=x0+bw/2;
+ let o=`<defs><pattern id="mAg" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#c3beb4"/><circle cx="4" cy="5" r="1.8" fill="#a29c90"/><circle cx="14" cy="9" r="1.2" fill="#8f897e"/><circle cx="8" cy="15" r="2.2" fill="#ada79b"/></pattern><marker id="mah" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 5 10 10 0z" fill="var(--hot)"/></marker></defs>`;
+ o+=`<rect x="${x0}" y="${y0}" width="${bw}" height="${th}" fill="url(#mAg)" stroke="#6f6a61" stroke-width="1.5"/>`;
+ const cv=Math.max(6,X.c*k*.6);o+=`<rect x="${x0+cv}" y="${y0+cv}" width="${bw-2*cv}" height="${th-2*cv}" fill="none" stroke="var(--rb)" stroke-width="2" rx="4"/>`;
+ const lay=(As,y,lab)=>{if(As<=0)return '';const B=bars(As,M.b),r=Math.max(3,B.d*k/2),n=B.n,sp=(bw-2*cv-2*r-4)/Math.max(1,n-1);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${x0+cv+r+2+i*sp}" cy="${y}" r="${r}" fill="var(--rb)"/>`;return s+`<text x="${x0+bw+10}" y="${y+4}" text-anchor="start" style="font-weight:600">${n}Φ${B.d}${lab}</text>`};
+ if(X.cls!=='smallC'){o+=lay(X.As,y0+th-cv-6,'');o+=lay(X.cls==='smallT'?X.As2:Math.max(2*A(12),0),y0+cv+6,X.cls==='smallT'?'':' (علاقات)')}
+ else{o+=`<text x="${cx}" y="${y0+th*.25}" text-anchor="middle">الحديد من منحنى التفاعل</text>`}
+ // N arrow at eccentric point
+ if(M.type!=='m'&&X.Nu>0){const ex=Math.min(th/2+40,X.e*1000*k),ny=y0+th/2+ (M.type==='c'?1:1)*Math.min(ex,H-y0-th/2-8);
+  o+=`<line x1="${cx}" x2="${cx}" y1="${y0+th/2}" y2="${y0+th/2}" /><circle cx="${cx}" cy="${y0+th/2}" r="3" fill="var(--ink)"/>`;
+  const py=Math.min(y0+th/2+X.e*1000*k,y0+th+30);
+  o+=`<circle cx="${cx}" cy="${py}" r="9" fill="var(--hot)"/><path d="M${cx-5} ${py-5}l10 10M${cx+5} ${py-5}l-10 10" stroke="#fff" stroke-width="2"/><text x="${cx-14}" y="${py+4}" text-anchor="end" style="font-weight:700">N</text>`;
+  o+=`<line x1="${x0-14}" x2="${x0-14}" y1="${y0+th/2}" y2="${py}" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="${x0-18}" y="${(y0+th/2+py)/2+4}" text-anchor="end">e</text>`}
+ o+=`<text x="${cx}" y="${y0+th+20}" text-anchor="middle">b = ${M.b}</text><text x="${x0-30}" y="${y0+12}" text-anchor="end">t = ${X.t}</text>`;
+ mnS.innerHTML=o;
+ // classification strip
+ const W2=mnE.clientWidth,H2=mnE.clientHeight,ml=20,mr=20,mx=2,Y=H2/2,Xs=v=>{const u=W2-ml-mr,q=Math.min(v,mx);return ml+u*(q<=.05?q/.05*.14:q<=.5?.14+(q-.05)/.45*.36:.5+(q-.5)/1.5*.5)};
+ let g=`<rect x="${Xs(0)}" y="${Y-22}" width="${Xs(0.05)-Xs(0)}" height="44" fill="#6c8b7d"/><rect x="${Xs(0.05)}" y="${Y-22}" width="${Xs(0.5)-Xs(0.05)}" height="44" fill="var(--gold)"/><rect x="${Xs(0.5)}" y="${Y-22}" width="${Xs(mx)-Xs(0.5)}" height="44" fill="var(--org)"/>`;
+ g+=`<text x="${(Xs(0)+Xs(.05))/2}" y="${Y-30}" text-anchor="middle" style="font-size:12px">عمود</text><text x="${(Xs(.05)+Xs(.5))/2}" y="${Y-30}" text-anchor="middle" style="font-size:12px">لامركزية صغيرة</text><text x="${(Xs(.5)+Xs(mx))/2}" y="${Y-30}" text-anchor="middle" style="font-size:12px">لامركزية كبيرة</text>`;
+ for(const v of [0,0.05,0.5,1,1.5,2])g+=`<text x="${Xs(v)}" y="${Y+40}" text-anchor="middle" style="font-size:12px">${v}</text>`;
+ g+=`<text x="${W2/2}" y="${Y+62}" text-anchor="middle">e / t</text>`;
+ if(M.type!=='m'&&isFinite(X.et)){const px=Xs(X.et);g+=`<polygon points="${px},${Y+22} ${px-8},${Y+34} ${px+8},${Y+34}" fill="var(--ink)"/><line x1="${px}" x2="${px}" y1="${Y-22}" y2="${Y+22}" stroke="var(--ink)" stroke-width="3"/><text x="${px}" y="${Y-50}" text-anchor="middle" style="font-weight:700">${f2(X.et)}${X.et>mx?' →':''}</text>`}
+ mnE.innerHTML=g;
+}
+$('mnT').addEventListener('click',e=>{const b=e.target.closest('button');if(b){M.type=b.dataset.n;draw()}});
+$('mnPre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [m,n,t]=b.dataset.p.split(',');M.Mu=+m;M.Nu=+n;M.type=t;M.b=350;M.fcu=25;$('mM').value=m;$('mN').value=n;$('mb').value=350;$('mf').value=25;draw()});
+for(const [id,k] of [['mM','Mu'],['mN','Nu'],['mb','b'],['mf','fcu']])$(id).addEventListener('input',e=>{M[k]=+e.target.value;draw()});
+const ro=new ResizeObserver(draw);ro.observe(mnS);ro.observe(mnE);draw();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),R=Math.round,ssc=$('ssc'),scl=$('scl');
+const gs=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
+const SL={wc:.5,ad:0,step:0,run:false,layer:0,rods:0,lift:0,rodY:0,set:[],sp:null};
+const CLS=[['S1',10,40],['S2',50,90],['S3',100,150],['S4',160,210],['S5',220,300]];
+const cls=s=>{for(const c of CLS)if(s<=c[2]+4)return c[0];return 'S5'};
+const newSp=()=>{const b=Math.max(5,Math.min(240,25+(SL.wc-.4)*480+(SL.ad?70:0))),s=Math.max(0,b*(1+.07*gs())+gs()*4);return {s,shape:s>205?'انهيار (collapse)':Math.random()<.12?'قص (shear)':'حقيقي (true)'}};
+const STP=['ترطيب القمع واللوح ووضع القمع على سطح مستوٍ','ملء الطبقة الأولى (ثلث الحجم) ودكها 25 مرة','ملء الطبقة الثانية ودكها 25 مرة','ملء الطبقة الثالثة ودكها 25 مرة ثم تسوية السطح','رفع القمع رأسيًا خلال 5 ± 2 ثانية','قياس الهبوط بالمسطرة من أعلى القمع المقلوب','تسجيل النتيجة'];
+const BTN=['جهّز القمع','الطبقة الأولى','الطبقة الثانية','الطبقة الثالثة','ارفع القمع','قِس الهبوط','سجّل النتيجة'];
+function draw(){
+ const W=ssc.clientWidth,H=ssc.clientHeight;if(!W)return;
+ const k=Math.min((H-110)/330,(W-30)/560),by=H-46,cx=W*.38,sp=SL.sp,p=SL.lift,s=sp?sp.s:0;
+ let o=`<defs><linearGradient id="slSt" x1="0" x2="1"><stop offset="0" stop-color="#6b737a"/><stop offset=".45" stop-color="#e6eaed"/><stop offset="1" stop-color="#7d858c"/></linearGradient><pattern id="slC" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#8f8a80"/><circle cx="4" cy="4" r="2" fill="#a7a195"/><circle cx="12" cy="9" r="1.6" fill="#77726a"/><circle cx="7" cy="14" r="2.3" fill="#9c968a"/></pattern></defs>`;
+ o+=`<rect x="8" y="${by}" width="${W-16}" height="12" rx="2" fill="#9aa1a7"/><rect x="8" y="${by}" width="${W-16}" height="3" fill="#c9ced2"/>`;
+ const X=v=>cx+v*k,Y=v=>by-v*k;
+ // concrete
+ if(SL.layer>0||SL.step>=4){
+  if(SL.step<4&&p===0){const hh=SL.layer*100,rt=100-hh/300*50;o+=`<path d="M${X(-100)} ${Y(0)} L${X(-rt)} ${Y(hh)} L${X(rt)} ${Y(hh)} L${X(100)} ${Y(0)}Z" fill="url(#slC)"/>`}
+  else{const collapse=sp.shape.startsWith('انهيار'),shear=sp.shape.startsWith('قص');const top=300-s*p,rb=100+(collapse?s*.9:s*.28)*p,rt=50+(collapse?s*.5:s*.22)*p;
+   if(shear&&p>0){o+=`<path d="M${X(-rb)} ${Y(0)} Q${X(-rb*.95)} ${Y(top*.5)} ${X(-rt)} ${Y(top+s*.35*p)} L${X(rt*.6)} ${Y(top-s*.3*p)} Q${X(rb*.98)} ${Y(top*.3)} ${X(rb)} ${Y(0)}Z" fill="url(#slC)"/>`}
+   else o+=`<path d="M${X(-rb)} ${Y(0)} Q${X(-rb*(1-.08*p))} ${Y(top*.55)} ${X(-rt)} ${Y(top)} Q${X(0)} ${Y(top+6*p)} ${X(rt)} ${Y(top)} Q${X(rb*(1-.08*p))} ${Y(top*.55)} ${X(rb)} ${Y(0)}Z" fill="url(#slC)"/>`}
+ }
+ // cone in place (or lifting)
+ if(SL.step<5){const up=p*360;o+=`<g transform="translate(0,${-up*k})" opacity="${SL.layer>0&&p===0?.55:1}"><path d="M${X(-100)} ${Y(0)} L${X(-50)} ${Y(300)} L${X(50)} ${Y(300)} L${X(100)} ${Y(0)}Z" fill="url(#slSt)" stroke="#4e555b"/><rect x="${X(-128)}" y="${Y(4)}" width="${28*k}" height="${5*k}" fill="#4e555b"/><rect x="${X(100)}" y="${Y(4)}" width="${28*k}" height="${5*k}" fill="#4e555b"/><path d="M${X(-78)} ${Y(190)} h${-24*k} v${-30*k} h${18*k}" fill="none" stroke="#4e555b" stroke-width="3"/><path d="M${X(78)} ${Y(190)} h${24*k} v${-30*k} h${-18*k}" fill="none" stroke="#4e555b" stroke-width="3"/></g>`}
+ else{const ix=cx+ (230)*k;o+=`<path d="M${ix-50*k} ${Y(0)} L${ix-100*k} ${Y(300)} L${ix+100*k} ${Y(300)} L${ix+50*k} ${Y(0)}Z" fill="url(#slSt)" stroke="#4e555b"/>`;
+  if(SL.step>=5){const ty=Y(300),cy=Y(300-s);o+=`<rect x="${X(-60)}" y="${ty-6}" width="${(230+100+20)*k+60*k}" height="6" fill="#b8975a"/><line x1="${X(0)}" x2="${X(0)}" y1="${ty}" y2="${cy}" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#slA)"/><text x="${X(0)-8}" y="${(ty+cy)/2+4}" text-anchor="end" style="font-weight:700">${R(s)} mm</text>`;o=o.replace('</defs>','<marker id="slA" viewBox="0 0 10 10" refX="5" refY="9" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 5 10 10 0z" fill="var(--ink)"/></marker></defs>')}}
+ // rod
+ if(SL.run&&SL.step>=1&&SL.step<=3){const ry=Y(300+60)+SL.rodY*k;o+=`<rect x="${X(-6)}" y="${ry}" width="${10*k}" height="${330*k}" fill="url(#slSt)" stroke="#4e555b"/>`}
+ ssc.innerHTML=o;
+ // class chart
+ const W2=scl.clientWidth,H2=scl.clientHeight,ml=24,mr=24,Yb=H2/2,Xs=v=>ml+v/260*(W2-ml-mr);
+ const cols=['#cfe3d9','#9cc7b2','#5fa384','#2f7d5c','#0b5a40'];
+ let g='';CLS.forEach((c,i)=>{g+=`<rect x="${Xs(c[1])}" y="${Yb-24}" width="${Xs(Math.min(c[2],260))-Xs(c[1])}" height="48" fill="${cols[i]}"/><text x="${(Xs(c[1])+Xs(Math.min(c[2],260)))/2}" y="${Yb+5}" text-anchor="middle" style="font-weight:700;fill:${i>2?'#fff':'#10261c'};stroke:none">${c[0]}</text>`});
+ for(const v of [0,50,100,150,200,250])g+=`<text x="${Xs(v)}" y="${Yb+44}" text-anchor="middle" style="font-size:12px">${v}</text>`;
+ g+=`<text x="${W2/2}" y="${Yb+66}" text-anchor="middle">Slump (mm)</text><text x="${Xs(25)}" y="${Yb-34}" text-anchor="middle" style="font-size:12px">جافة</text><text x="${Xs(235)}" y="${Yb-34}" text-anchor="middle" style="font-size:12px">سائلة</text>`;
+ if(SL.step>=5&&sp){const px=Xs(Math.min(255,sp.s));g+=`<line x1="${px}" x2="${px}" y1="${Yb-30}" y2="${Yb+30}" stroke="var(--hot)" stroke-width="4"/><text x="${px}" y="${Yb-52}" text-anchor="middle" style="font-weight:700">${R(sp.s)} mm</text>`}
+ scl.innerHTML=g;
+ $('sL').textContent=SL.layer;$('sR').textContent=SL.rods;$('sS').textContent=SL.step>=5?R(s):'—';$('sK').textContent=SL.step>=5?cls(s):'—';
+}
+function proc(){$('sproc').innerHTML=STP.map((t,i)=>`<li class="${i<SL.step?'dn':i===SL.step?'on':''}">${t}</li>`).join('');const b=$('sgo');b.disabled=SL.run;b.textContent=SL.set.length>=2&&SL.step===0?'خلطة جديدة':(SL.set.length?`المحاولة ${SL.set.length+1}: `:'')+(SL.step===0&&!SL.set.length?'ابدأ التجربة: ':'التالي: ')+BTN[SL.step];
+ $('swv').textContent=SL.wc.toFixed(2);for(const x of $('sad').children)x.setAttribute('aria-pressed',+x.dataset.a===SL.ad)}
+function log(){$('slog').tBodies[0].innerHTML=SL.set.map((r,i)=>`<tr><td>${i+1}</td><td class="n">${R(r.s)} mm</td><td>${r.shape}</td><td>${cls(r.s)}</td></tr>`).join('');const rep=$('srep');if(SL.set.length<2){rep.hidden=true;return}
+ const a=SL.set[0].s,b=SL.set[1].s,av=(a+b)/2,valid=SL.set.every(r=>r.shape.startsWith('حقيقي'));rep.hidden=false;
+ rep.innerHTML=`<h3>تقرير الاختبار</h3><p>w/c = ${SL.wc.toFixed(2)} ، ${SL.ad?'مع ملدّن':'بدون إضافات'}</p><div class="kpis" style="border:0"><div class="kpi"><span>متوسط الهبوط</span><b>${R(av)}</b> <small>mm</small></div><div class="kpi"><span>الفرق بين المحاولتين</span><b>${R(Math.abs(a-b))}</b> <small>mm</small></div><div class="kpi"><span>فئة القوام</span><b>${cls(av)}</b></div><div class="kpi"><span>صلاحية الاختبار</span><b style="color:${valid?'#2f9e44':'#d6336c'}">${valid?'صالح':'يُعاد'}</b></div></div><p class="note">${valid?'الهبوط حقيقي في المحاولتين.':'ظهر هبوط بالقص أو انهيار في إحدى المحاولتين، والمواصفات تطلب إعادة الاختبار بعينة جديدة.'} الفئات حسب EN 206 (S1 إلى S5).</p>`}
+function reset(){Object.assign(SL,{step:0,run:false,layer:0,rods:0,lift:0,set:[],sp:newSp()});$('sver').textContent='محاولتان من نفس الخلطة. ابدأ بترطيب القمع واللوح.';log();proc();draw()}
+function newTrial(){Object.assign(SL,{step:0,layer:0,rods:0,lift:0,sp:newSp()})}
+const red=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rod(done){SL.run=true;SL.rods=0;proc();const t0=performance.now(),dur=red()?1:2200;const f=now=>{const q=Math.min(1,(now-t0)/dur);SL.rods=Math.min(25,Math.floor(q*25)+ (q>=1?0:0));SL.rodY=Math.abs(Math.sin(q*25*Math.PI))*80;draw();if(q<1)return requestAnimationFrame(f);SL.rods=25;SL.run=false;done();proc();draw()};requestAnimationFrame(f)}
+$('sgo').addEventListener('click',()=>{if(SL.run)return;if(SL.set.length>=2&&SL.step===0)return reset();const s=SL.step;
+ if(s===0){SL.step=1;$('sver').textContent='القمع مثبت بالقدمين على اللوح المبلل. املأ الطبقة الأولى.'}
+ else if(s>=1&&s<=3){SL.layer=s;rod(()=>{SL.step=s+1;$('sver').textContent=s<3?`دُكّت الطبقة ${s} بـ 25 دكة موزعة على كامل المقطع.`:'اكتمل الملء وسُوّي السطح بقضيب الدك. ارفع القمع الآن.'});return}
+ else if(s===4){SL.run=true;proc();const t0=performance.now(),dur=red()?1:1600;const f=now=>{SL.lift=Math.min(1,(now-t0)/dur);draw();if(SL.lift<1)return requestAnimationFrame(f);SL.run=false;SL.step=5;$('sver').textContent=`رُفع القمع. شكل الهبوط: ${SL.sp.shape}. ضع القمع مقلوبًا بجانب الخرسانة وقِس الهبوط.`;proc();draw()};requestAnimationFrame(f);return}
+ else if(s===5){SL.step=6;$('sver').textContent=`الهبوط المقاس ${R(SL.sp.s)} mm، الفئة ${cls(SL.sp.s)}.`}
+ else if(s===6){SL.set.push(SL.sp);log();newTrial();$('sver').textContent=SL.set.length<2?'سُجّلت المحاولة الأولى. نظّف القمع وكرر بعينة ثانية.':'اكتملت المحاولتان. شاهد التقرير بالأسفل.'}
+ proc();draw()});
+$('srs').addEventListener('click',reset);
+$('sw').addEventListener('input',e=>{SL.wc=+e.target.value;reset()});
+$('sad').addEventListener('click',e=>{const b=e.target.closest('button');if(b){SL.ad=+b.dataset.a;reset()}});
+const ro=new ResizeObserver(draw);ro.observe(ssc);ro.observe(scl);reset();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),f1=n=>n.toFixed(1),acup=$('acup'),afl=$('aflow');
+const gs=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
+const SOILS=[{LL:58,PL:24,If:14},{LL:36,PL:19,If:10},{LL:33,PL:26,If:8}];
+const A={s:0,w:40,step:0,run:false,n:0,N:0,trials:[],soil:null,pl:null,wm:0};window.__AT=A;
+const STP=['نخل التربة على منخل رقم 40 وخلطها بالماء جيدًا','وضع العجينة في الكأس وتسويتها بعمق 10 مم','شق الأخدود في المنتصف بأداة التشقيق','تدوير المقبض بمعدل دقتين في الثانية حتى يلتئم الأخدود 13 مم','أخذ عينة من منطقة الالتئام لتجفيفها في الفرن وقياس w'];
+const BTN=['اخلط التربة بالماء','ضع العجينة في الكأس','اشقّ الأخدود','ابدأ الدق','قِس المحتوى المائي'];
+const newSoil=()=>{const b=SOILS[A.s];return {LL:b.LL+gs()*1.2,PL:b.PL+gs()*.8,If:b.If}};
+const Nof=w=>Math.round(25*10**((A.soil.LL-w)/A.soil.If)+gs()*.8);
+function fit(){const t=A.trials;if(t.length<2)return null;const xs=t.map(r=>Math.log10(r.N)),ys=t.map(r=>r.w),n=t.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2}const m=sxx?sxy/sxx:0,c=my-m*mx;return {m,c,LL:c+m*Math.log10(25)}}
+function draw(){
+ const W=acup.clientWidth,H=acup.clientHeight;if(!W)return;
+ const cx=W/2,by=H*.78,cw=Math.min(W*.7,240),lift=A.run?Math.abs(Math.sin(A.n*Math.PI/1))*0:0;
+ const bounce=A.run?((performance.now()/250)%1<.5?-8:0):0;
+ let o=`<defs><linearGradient id="aBr" x1="0" x2="1"><stop offset="0" stop-color="#9c7a2e"/><stop offset=".45" stop-color="#f0d68a"/><stop offset="1" stop-color="#a8842f"/></linearGradient><linearGradient id="aSo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6b43"/><stop offset="1" stop-color="#6e4a2c"/></linearGradient></defs>`;
+ o+=`<rect x="${cx-cw*.6}" y="${by}" width="${cw*1.2}" height="${H-by-14}" rx="6" fill="#2b2f33"/><rect x="${cx-cw*.6}" y="${by}" width="${cw*1.2}" height="6" rx="3" fill="#4a5056"/>`;
+ o+=`<rect x="${cx+cw*.42}" y="${by-60}" width="16" height="60" fill="#7d858c"/><circle cx="${cx+cw*.42+8}" cy="${by-64}" r="14" fill="#5d646b"/><line x1="${cx+cw*.42+8}" y1="${by-64}" x2="${cx+cw*.42+8+18*Math.cos(A.n)}" y2="${by-64+18*Math.sin(A.n)}" stroke="#c9ced3" stroke-width="5" stroke-linecap="round"/>`;
+ const cy=by-14+bounce,ch=cw*.36;
+ o+=`<path d="M${cx-cw/2} ${cy-ch} Q${cx-cw/2} ${cy} ${cx} ${cy} Q${cx+cw/2} ${cy} ${cx+cw/2} ${cy-ch}Z" fill="url(#aBr)" stroke="#7a5e1f"/>`;
+ if(A.step>=2||(A.step===1&&false)||A.step>=2){}
+ if(A.step>=2){const gap=A.step>=3?Math.max(0,1-(A.N?A.n/A.N:0)):1,gw=14*gap,sx=cx-cw*.4,ex=cx+cw*.4,sy=cy-ch*.85;
+  o+=`<path d="M${sx} ${sy} Q${cx-cw*.38} ${cy-ch*.25} ${cx-gw/2-4} ${cy-ch*.18} L${cx-gw/2} ${sy}Z" fill="url(#aSo)"/><path d="M${ex} ${sy} Q${cx+cw*.38} ${cy-ch*.25} ${cx+gw/2+4} ${cy-ch*.18} L${cx+gw/2} ${sy}Z" fill="url(#aSo)"/>`;
+  if(gw>0.5)o+=`<rect x="${cx-gw/2}" y="${sy}" width="${gw}" height="${ch*.62}" fill="#f0d68a" opacity=".6"/>`;
+  if(A.step>=3&&A.n>=A.N&&A.N)o+=`<text x="${cx}" y="${sy-10}" text-anchor="middle" style="font-weight:700">التأم الأخدود 13 مم</text>`}
+ else if(A.step===1){o+=`<path d="M${cx-cw*.4} ${cy-ch*.85} Q${cx} ${cy-ch*1.05} ${cx+cw*.4} ${cy-ch*.85} Q${cx+cw*.38} ${cy-ch*.25} ${cx} ${cy-ch*.18} Q${cx-cw*.38} ${cy-ch*.25} ${cx-cw*.4} ${cy-ch*.85}Z" fill="url(#aSo)"/>`}
+ if(A.step===2){o+=`<path d="M${cx-4} ${cy-ch*1.6} l-10 -50 h28 l-10 50z" fill="#c9ced3" stroke="#5d646b"/>`}
+ o+=`<rect x="${cx-cw*.6+12}" y="${by+14}" width="70" height="20" rx="3" fill="#0d1a14"/><text x="${cx-cw*.6+76}" y="${by+29}" text-anchor="end" style="fill:#7dffb2;stroke:none;font:600 13px monospace">N = ${A.n}</text>`;
+ if(A.pl){o+=`<text x="${cx}" y="${28}" text-anchor="middle" style="font-weight:600">خيوط حد اللدونة: تشققت عند قطر 3 مم</text>`;for(let i=0;i<4;i++){const y=48+i*14;o+=`<path d="M${cx-90} ${y} h${50+i*8} m6 0 h${40-i*4} m5 0 h30" stroke="#8a5d38" stroke-width="5" stroke-linecap="round"/>`}}
+ acup.innerHTML=o;
+ // flow curve
+ const W2=afl.clientWidth,H2=afl.clientHeight,ml=44,mr=14,mt=26,mb=40,L=A.soil.LL,lo=Math.floor((L-14)/5)*5,hi=lo+30;
+ const X=N=>ml+(Math.log10(N)-1)/1*(W2-ml-mr),Y=w=>H2-mb-(w-lo)/(hi-lo)*(H2-mt-mb);
+ let g='';for(let w=lo;w<=hi;w+=5)g+=`<line x1="${X(10)}" x2="${X(100)}" y1="${Y(w)}" y2="${Y(w)}" stroke="var(--line)"/><text x="${X(10)-6}" y="${Y(w)+4}" text-anchor="end" style="font-size:12px">${w}</text>`;
+ for(const N of [10,15,20,25,30,40,50,70,100])g+=`<line x1="${X(N)}" x2="${X(N)}" y1="${Y(lo)}" y2="${Y(hi)}" stroke="var(--line)" ${N===25?'stroke-dasharray="4 3" style="stroke:var(--mut)"':''}/><text x="${X(N)}" y="${H2-mb+16}" text-anchor="middle" style="font-size:12px">${N}</text>`;
+ g+=`<text x="${(X(10)+X(100))/2}" y="${H2-6}" text-anchor="middle">Number of blows N (log)</text><text x="${ml-6}" y="15" text-anchor="start">w (%)</text>`;
+ const F=fit();if(F){g+=`<line x1="${X(10)}" y1="${Y(F.c+F.m)}" x2="${X(100)}" y2="${Y(F.c+2*F.m)}" stroke="var(--org)" stroke-width="2.5"/>`;if(A.trials.length>=3)g+=`<line x1="${X(10)}" x2="${X(25)}" y1="${Y(F.LL)}" y2="${Y(F.LL)}" stroke="var(--hot)" stroke-dasharray="5 4" stroke-width="2"/><text x="${X(25)+6}" y="${Y(F.LL)-6}" text-anchor="start" style="font-weight:700">LL = ${f1(F.LL)}%</text>`}
+ A.trials.forEach(r=>{if(r.N>=10&&r.N<=100)g+=`<circle cx="${X(r.N)}" cy="${Y(r.w)}" r="6" fill="var(--hot)" stroke="#fff" stroke-width="2"/>`});
+ afl.innerHTML=g;
+ $('aN').textContent=A.n;$('aW').textContent=A.step>=4||A.wm?f1(A.wm):'—';$('aLL').textContent=F&&A.trials.length>=3?f1(F.LL):'—';$('aPL').textContent=A.pl?f1(A.pl):'—';
+}
+function proc(){$('aproc').innerHTML=STP.map((t,i)=>`<li class="${i<A.step?'dn':i===A.step?'on':''}">${t}</li>`).join('');const b=$('ago');b.disabled=A.run;b.textContent=(A.trials.length?`المحاولة ${A.trials.length+1}: `:'')+(A.step===0&&!A.trials.length?'ابدأ التجربة: ':'التالي: ')+BTN[A.step];$('apl').hidden=!(A.trials.length>=3&&!A.pl&&A.step===0);$('awv').textContent='≈ '+A.w+'%';for(const x of $('aso').children)x.setAttribute('aria-pressed',+x.dataset.s===A.s)}
+function log(){$('alog').tBodies[0].innerHTML=A.trials.map((r,i)=>`<tr><td>${i+1}</td><td class="n">${r.N}</td><td class="n">${f1(r.w)}%</td></tr>`).join('')}
+function report(){const F=fit(),LL=F.LL,PL=A.pl,PI=LL-PL,aL=.73*(LL-20),c=(PI>aL?'C':'M')+(LL>=50?'H':'L'),name={CH:'طين عالي اللدونة',CL:'طين منخفض اللدونة',MH:'طمي عالي اللدونة',ML:'طمي منخفض اللدونة'}[c];
+ const rep=$('arep');rep.hidden=false;rep.innerHTML=`<h3>تقرير الاختبار</h3><div class="two" style="margin-top:6px"><div><div class="kpis" style="border:0;grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kpi"><span>LL</span><b>${f1(LL)}</b> <small>%</small></div><div class="kpi"><span>PL</span><b>${f1(PL)}</b> <small>%</small></div><div class="kpi"><span>PI = LL − PL</span><b>${f1(PI)}</b> <small>%</small></div><div class="kpi"><span>التصنيف (USCS)</span><b>${c}</b></div></div><p>${name}. ${PI>17?'لدونة عالية: انتبه للانتفاخ والانكماش.':PI>7?'لدونة متوسطة.':'لدونة منخفضة.'}</p><p class="note">حُسب LL من خط أفضل مطابقة لـ ${A.trials.length} محاولات.</p></div><div class="fig" style="min-height:260px"><svg id="apc" role="img" aria-label="مخطط اللدونة"></svg></div></div>`;
+ const s=$('apc'),W=s.clientWidth||320,H=s.clientHeight||260,ml=36,mr=10,mt=14,mb=34,X=v=>ml+v/100*(W-ml-mr),Y=v=>H-mb-v/60*(H-mt-mb);
+ let g='';for(let v=0;v<=60;v+=10)g+=`<line x1="${X(0)}" x2="${X(100)}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${X(0)-5}" y="${Y(v)+4}" text-anchor="end" style="font-size:11px">${v}</text>`;
+ for(let v=0;v<=100;v+=20)g+=`<text x="${X(v)}" y="${H-mb+15}" text-anchor="middle" style="font-size:11px">${v}</text>`;
+ g+=`<line x1="${X(20)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(.73*80)}" stroke="var(--ink)" stroke-width="2"/><text x="${X(88)}" y="${Y(.73*68)+16}" text-anchor="middle" style="font-size:12px">A-line</text><line x1="${X(50)}" x2="${X(50)}" y1="${Y(0)}" y2="${Y(60)}" stroke="var(--mut)" stroke-dasharray="4 3"/><text x="${X(30)}" y="${Y(40)}" text-anchor="middle">CL</text><text x="${X(70)}" y="${Y(48)}" text-anchor="middle">CH</text><text x="${X(38)}" y="${Y(4)}" text-anchor="middle">ML</text><text x="${X(78)}" y="${Y(16)}" text-anchor="middle">MH</text><text x="${(X(0)+X(100))/2}" y="${H-4}" text-anchor="middle" style="font-size:12px">LL (%)</text><text x="${ml}" y="10" text-anchor="start" style="font-size:12px">PI (%)</text><circle cx="${X(LL)}" cy="${Y(PI)}" r="7" fill="var(--hot)" stroke="#fff" stroke-width="2"/>`;
+ s.innerHTML=g}
+function reset(){Object.assign(A,{step:0,run:false,n:0,N:0,trials:[],soil:newSoil(),pl:null,wm:0});$('arep').hidden=true;$('aver').textContent='اختر كمية الماء ثم ابدأ. تحتاج 3 محاولات على الأقل، بعضها أقل من 25 دقة وبعضها أكثر.';log();proc();draw()}
+const red=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('ago').addEventListener('click',()=>{if(A.run)return;const s=A.step;
+ if(s===0){A.step=1;A.n=0;A.N=0;A.wm=0;A.cur=A.w+gs()*.4;$('aver').textContent=`خُلطت التربة بالماء حتى صارت عجينة متجانسة (w ≈ ${A.w}%).`}
+ else if(s===1){A.step=2;$('aver').textContent='العجينة في الكأس بسطح مستوٍ. اشقّ الأخدود بأداة التشقيق.'}
+ else if(s===2){A.step=3;A.N=Nof(A.cur);$('aver').textContent='الأخدود جاهز. أدر المقبض بمعدل دقتين في الثانية.'}
+ else if(s===3){A.run=true;proc();const N=Math.max(1,Math.min(80,A.N)),t0=performance.now(),dur=red()?1:Math.min(5000,N*110);
+  const f=now=>{const q=Math.min(1,(now-t0)/dur);A.n=Math.floor(q*N);draw();if(q<1)return requestAnimationFrame(f);A.n=N;A.run=false;A.step=4;
+   $('aver').textContent=A.N>50?`احتاج ${A.N} دقة: التربة جافة جدًا. سجّلها، وفي المحاولة القادمة زِد الماء.`:A.N<10?`التأم بعد ${A.N} دقات فقط: التربة رطبة جدًا. سجّلها وقلّل الماء.`:`التأم الأخدود بعد ${A.N} دقة. خذ عينة للفرن.`;proc();draw()};requestAnimationFrame(f);return}
+ else if(s===4){A.wm=A.cur+gs()*.3;A.trials.push({N:A.N,w:A.wm});log();A.step=0;A.n=0;const t=A.trials.length,lo=A.trials.some(r=>r.N<25),hi=A.trials.some(r=>r.N>25);
+  $('aver').textContent=`بعد التجفيف 24 ساعة في الفرن عند 105°C: w = ${f1(A.wm)}%. `+(t<3?`تحتاج ${3-t} محاولة أخرى على الأقل.`:!(lo&&hi)?'تحتاج محاولة على الجهة الأخرى من 25 دقة.':'اكتمل حد السيولة. انتقل إلى حد اللدونة.')}
+ proc();draw()});
+$('apl').addEventListener('click',()=>{A.pl=A.soil.PL+gs()*.4;$('aver').textContent=`لُفّت خيوط التربة على لوح زجاجي حتى تشققت عند قطر 3 مم. المحتوى المائي = ${f1(A.pl)}%، وهو حد اللدونة PL.`;proc();draw();report()});
+$('ars').addEventListener('click',reset);
+$('aw').addEventListener('input',e=>{A.w=+e.target.value;proc()});
+$('aso').addEventListener('click',e=>{const b=e.target.closest('button');if(b){A.s=+b.dataset.s;reset()}});
+const ro=new ResizeObserver(draw);ro.observe(acup);ro.observe(afl);reset();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),W=ms=>new Promise(r=>setTimeout(r,ms));
+const vis=el=>el&&!el.hidden&&el.offsetParent!==null;
+const setR=(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+const steps={go:'go',rs:'rs'};
+const CFG={
+ cube:{go:'cgo',rs:'crs',rep:'crep'},tension:{go:'tgo',rs:'trs',rep:'trep'},slump:{go:'sgo',rs:'srs',rep:'srep'},
+ atterberg:{go:'ago',rs:'ars',rep:'arep',pl:'apl'},
+ slabs:{run:async ok=>{for(let i=0;i<5&&ok();i++){$('st'+i)?.click();await W(1800)}}},
+ beams:{run:async ok=>{const w=+$('bw').value||40,P=+$('bP').value||120;for(let i=0;i<=20&&ok();i++){setR('bw',Math.round(w*i/20/5)*5);setR('bP',Math.round(P*i/20/10)*10);await W(300)}}},
+ mn:{run:async ok=>{for(const b of document.querySelectorAll('#mnPre button')){if(!ok())break;b.click();await W(2600)}}}
+};
+async function stepRun(c,ok){
+ $(c.rs).click();await W(300);
+ for(let k=0;k<400&&ok();k++){
+  if(vis($(c.rep)))return;
+  const g=$(c.go);
+  if(c.pl&&vis($(c.pl))){$(c.pl).click();await W(600);continue}
+  if(!g.disabled){
+   if(c.pl&&window.__AT.step===0){const A=window.__AT,t=A.trials.length,f=[-.3,.05,.32][t%3];setR('aw',Math.max(15,Math.min(80,Math.round(A.soil.LL+A.soil.If*f))))}
+   g.click();await W(900)
+  }else await W(250)
+ }
+}
+for(const [id,c] of Object.entries(CFG)){
+ const sec=$(id),mod=sec&&sec.querySelector('.mod');if(!mod)continue;
+ const bar=document.createElement('div');bar.className='autobar';
+ bar.innerHTML='<button class="btn go auto" type="button">▶ شغّل التجربة كاملة</button><span>ضغطة واحدة وتُنفَّذ كل الخطوات أمامك</span>';
+ mod.before(bar);const b=bar.querySelector('button');let tok=0;
+ b.addEventListener('click',async()=>{
+  if(b.dataset.on){tok++;delete b.dataset.on;b.textContent='▶ شغّل التجربة كاملة';return}
+  const my=++tok,ok=()=>tok===my&&location.hash.slice(1)===id||(tok===my&&!location.hash&&sec.offsetParent);
+  b.dataset.on=1;b.textContent='■ إيقاف';
+  bar.scrollIntoView({behavior:'smooth',block:'start'});await W(400);
+  try{c.run?await c.run(ok):await stepRun(c,ok)}finally{if(tok===my){delete b.dataset.on;b.textContent='↻ أعد التجربة كاملة';const r=c.rep&&$(c.rep);if(vis(r))setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'nearest'}),300)}}
+ });
+}
+}
+</script>
+<button id="aiBtn" class="aiBtn" hidden aria-expanded="false" aria-controls="aiBox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>اسأل م.عبدالعزيز</button>
+<div id="aiBox" class="aiBox" hidden role="dialog" aria-label="م.عبدالعزيز">
+ <div class="aiHd"><div class="aiAv">ع</div><div><b>م.عبدالعزيز</b><small>المساعد الذكي للمعمل</small></div><button id="aiX" class="aiX" aria-label="إغلاق">×</button></div>
+ <div id="aiCtx" class="aiCtx"></div>
+ <div id="aiLog" class="aiLog" aria-live="polite"></div>
+ <div class="aiSug" id="aiSug"></div>
+ <form id="aiF" class="aiF"><textarea id="aiQ" rows="2" placeholder="اكتب سؤالك عن التجربة..." aria-label="سؤالك"></textarea><button class="btn" id="aiSend">إرسال</button></form>
+ <p class="aiNote">مساعد ذكي يعمل بـ Claude، قد يخطئ. راجع المذكرة ودكتور المقرر.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id),btn=$('aiBtn'),box=$('aiBox'),log=$('aiLog');
+let sample=null,hist=[],busy=false,ctl=null;
+const SUG={home:['وش الفرق بين المعمل الافتراضي والحقيقي؟','أي تجربة أبدأ فيها؟'],slabs:['ليش الهوردي أخف من المصمتة؟','كيف أحسب حمل العصب؟','متى أستخدم الوفل سلاب؟'],beams:['ليش الشروخ المائلة تطلع قرب الركائز؟','وش وظيفة الكانات؟'],cube:['ليش ينكسر المكعب على شكل ساعة رملية؟','وش تأثير نسبة الماء للأسمنت؟'],tension:['وش معنى الاختناق؟','ليش نشترط fu/fy ≥ 1.25؟'],mn:['متى تكون اللامركزية كبيرة؟','ليش نهمل N إذا النسبة أقل من 0.04؟']};
+const view=()=>{const v=[...document.querySelectorAll('#subjects,main>section')].find(s=>!s.hidden);return v||document.body};
+function context(){
+ const v=view(),id=v.id,h=v.querySelector('h1,h2'),cr=v.querySelector('.crumb');
+ const parts=[];if(cr)parts.push('المسار: '+cr.textContent.replace(/\s+/g,' ').trim());if(h)parts.push('الصفحة: '+h.textContent.trim());
+ for(const sel of ['.lab','.kpi','.verdict','.proc li.on','table'])v.querySelectorAll(sel).forEach(e=>{if(e.closest('[hidden]'))return;const t=e.textContent.replace(/\s+/g,' ').trim();if(t)parts.push(t)});
+ return {id,title:h?h.textContent.trim():'المنصة',text:parts.join('\n').slice(0,3500)};
+}
+const SYS=c=>`أنت "م.عبدالعزيز"، مساعد ذكي (لست إنسانًا) داخل منصة "المعامل الافتراضية للهندسة المدنية". تساعد طلاب الهندسة المدنية في الجانب العملي للمقررات.
+- أجب بالعربية الواضحة وباختصار (عادة 3 إلى 8 أسطر)، بلهجة مهذبة تناسب مهندسًا يشرح لطلابه.
+- اربط إجابتك بالتجربة التي يشاهدها الطالب الآن وبالقيم الظاهرة له.
+- في مقررات الخرسانة استخدم طريقة المذكرة: f_cu و f_y بالـ N/mm²، وطريقة C1–J، والكود المصري حيث يلزم.
+- اكتب المعادلات نصًا بسيطًا (مثل M = w L²/8). لا تستخدم Markdown ولا جداول.
+- إذا خرج السؤال عن الهندسة المدنية فاعتذر بلطف ووجّه الطالب لسؤال عن التجربة.
+- لا تخترع أرقامًا لمواصفات أو أكواد إذا لم تكن متأكدًا، وانصح بالرجوع لدكتور المقرر.
+
+التجربة الحالية والقيم الظاهرة للطالب:
+${c.text}`;
+function bubble(role,text){const d=document.createElement('div');d.className='aiM '+role;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function sug(){const c=context(),list=SUG[c.id]||SUG.home;$('aiCtx').textContent='التجربة: '+c.title;$('aiSug').innerHTML='';list.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);$('aiSug').appendChild(b)})}
+async function ask(q){
+ q=(q||'').trim();if(!q||busy||!sample)return;busy=true;$('aiSend').disabled=true;$('aiQ').value='';bubble('u',q);
+ const c=context(),msgs=[...hist,{role:'user',content:(hist.length?'':SYS(c)+'\n\nسؤال الطالب: ')+q+(hist.length?`\n\n(القيم الحالية: ${c.text.slice(0,1200)})`:'')}];
+ const out=bubble('a','...');ctl=new AbortController();
+ try{const r=await sample(msgs,{cache:false,signal:ctl.signal,modelTier:'default',onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight}});out.textContent=r.text;hist=[...msgs,{role:'assistant',content:r.text}].slice(-12);if(hist[0].role!=='user')hist=hist.slice(1)}
+ catch(e){out.textContent=e&&e.code==='rate_limited'?'كثرت الأسئلة، انتظر قليلًا ثم أعد المحاولة.':e&&e.code==='not_granted'?'المساعد غير متاح في هذا العرض.':'تعذّر الرد الآن، حاول مرة ثانية.';if(e&&e.text)out.textContent=e.text}
+ busy=false;$('aiSend').disabled=false;
+}
+const open=o=>{box.hidden=!o;btn.setAttribute('aria-expanded',o);if(o){sug();if(!log.children.length)bubble('a','أهلًا، أنا م.عبدالعزيز، مساعدك الذكي في المعمل. اسألني عن التجربة اللي قدامك: الخطوات، النتائج، أو ليش صار كذا.');$('aiQ').focus()}};
+btn.onclick=()=>open(box.hidden);$('aiX').onclick=()=>open(false);
+$('aiF').addEventListener('submit',e=>{e.preventDefault();ask($('aiQ').value)});
+$('aiQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask($('aiQ').value)}});
+addEventListener('hashchange',()=>{hist=[];if(!box.hidden)sug()});
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}if(sample)btn.hidden=false})();
+}
+</script>
+<style>
+.aiBtn{position:fixed;bottom:18px;inset-inline-end:18px;z-index:50;display:flex;gap:8px;align-items:center;background:var(--org);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:10px 18px;min-height:48px;font-weight:700;box-shadow:0 6px 18px rgb(0 0 0/.18)}
+.aiBtn svg{width:20px;height:20px}
+.aiBox{position:fixed;bottom:76px;inset-inline-end:18px;z-index:51;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));background:var(--bg);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgb(0 0 0/.2);overflow:hidden}
+.aiBox[hidden]{display:none}
+.aiHd{display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--org);color:#fff;border-bottom:3px solid var(--gold)}
+.aiHd small{display:block;font-size:13px;opacity:.85}
+.aiAv{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#10261c;display:grid;place-items:center;font:800 18px Cairo,sans-serif}
+.aiX{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:26px;width:40px;height:40px}
+.aiCtx{font-size:13px;color:var(--mut);padding:8px 14px;border-bottom:1px solid var(--line)}
+.aiLog{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.aiM{max-width:88%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;font-size:15px;line-height:1.6}
+.aiM.u{align-self:flex-start;background:var(--org);color:#fff}
+.aiM.a{align-self:flex-end;background:var(--panel)}
+.aiSug{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.aiSug button{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:5px 10px;font-size:13px}
+.aiF{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.aiF textarea{flex:1;font:16px "IBM Plex Sans Arabic",sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;background:var(--bg);color:var(--ink)}
+.aiNote{font-size:12px;color:var(--mut);margin:0;padding:0 12px 8px}
+</style>
+</body>
+</html>
