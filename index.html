@@ -90,7 +90,7 @@ svg text{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;fill:var(-
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--mut);font-size:14px}
-td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr;text-align:end}
 tr.cur td{background:color-mix(in srgb,var(--org) 9%,transparent)}
 .dark{background:#083d2c radial-gradient(circle at 85% 0,#0f5a41,transparent 60%);color:#f1efe8}
 .dark .hd p{color:#c9dcd2}
@@ -183,6 +183,12 @@ h1{color:light-dark(#0a5a41,#e8e4d8)}
 .card[id$=rep]{border:2px solid var(--gold);box-shadow:0 10px 28px rgb(184 151 90/.18)}
 .card[id$=rep] h3{color:var(--org);font-size:22px}
 .crumb a{color:var(--org)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.numw{display:inline-flex;align-items:center;gap:4px;direction:ltr}
+.numin{width:84px;height:34px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px;font:600 15px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);text-align:center;font-variant-numeric:tabular-nums}
+.numin:hover{border-color:var(--gold)}.numin:focus{border-color:var(--org);outline:none;box-shadow:0 0 0 3px rgb(11 110 79/.18)}
+.numw .un{font-size:13px;color:var(--mut);direction:rtl;unicode-bidi:isolate;min-width:0}
+.lab{align-items:center}
 </style>
 </head>
 <body>
@@ -232,11 +238,11 @@ h1{color:light-dark(#0a5a41,#e8e4d8)}
 
     <div>
      <div class="lab"><label for="lx">البحر في اتجاه X</label><b id="lxv"></b></div>
-     <input type="range" id="lx" min="3" max="14" step="0.5" value="8">
+     <input type="range" id="lx" min="3" max="16" step="0.1" value="8">
      <div class="lab"><label for="ly">البحر في اتجاه Y</label><b id="lyv"></b></div>
-     <input type="range" id="ly" min="3" max="14" step="0.5" value="8">
+     <input type="range" id="ly" min="3" max="16" step="0.1" value="8">
      <div class="lab"><label for="ll">الحمل الحي</label><b id="llv"></b></div>
-     <input type="range" id="ll" min="1.5" max="10" step="0.5" value="2">
+     <input type="range" id="ll" min="1" max="12" step="0.1" value="2">
      <div class="pre" id="pre"></div>
     </div>
     <div class="verdict" id="verdict"></div>
@@ -290,17 +296,17 @@ h1{color:light-dark(#0a5a41,#e8e4d8)}
    <div class="ctl">
     <div>
      <div class="lab"><label for="bL">البحر</label><b id="bLv"></b></div>
-     <input type="range" id="bL" min="3" max="10" step="0.5" value="6">
+     <input type="range" id="bL" min="3" max="12" step="0.1" value="6">
      <div class="lab"><label for="bw">حمل موزع</label><b id="bwv"></b></div>
-     <input type="range" id="bw" min="0" max="80" step="5" value="25">
+     <input type="range" id="bw" min="0" max="120" step="1" value="25">
      <div class="lab"><label for="bP">حمل مركز</label><b id="bPv"></b></div>
-     <input type="range" id="bP" min="0" max="200" step="10" value="60">
+     <input type="range" id="bP" min="0" max="300" step="1" value="60">
      <div class="lab"><label for="ba">موضع الحمل المركز من الركيزة اليمنى</label><b id="bav"></b></div>
      <input type="range" id="ba" min="0.1" max="0.9" step="0.05" value="0.5">
      <div class="lab"><label for="bh">عمق الكمرة</label><b id="bhv"></b></div>
-     <input type="range" id="bh" min="0.4" max="0.9" step="0.05" value="0.6">
+     <input type="range" id="bh" min="0.3" max="1.2" step="0.01" value="0.6">
      <div class="lab"><label for="bn">عدد أسياخ الحديد السفلي</label><b id="bnv"></b></div>
-     <input type="range" id="bn" min="2" max="8" step="1" value="6">
+     <input type="range" id="bn" min="2" max="10" step="1" value="6">
     </div>
     <label class="chk"><input type="checkbox" id="bst" checked> إظهار الكانات</label>
     <div class="verdict" id="bver"></div>
@@ -330,7 +336,7 @@ h1{color:light-dark(#0a5a41,#e8e4d8)}
    <div class="ctl">
     <div>
      <div class="lab"><label for="cw">نسبة الماء / الأسمنت</label><b id="cwv"></b></div>
-     <input type="range" id="cw" min="0.35" max="0.7" step="0.05" value="0.5">
+     <input type="range" id="cw" min="0.3" max="0.8" step="0.01" value="0.5">
     </div>
     <div>
      <div class="lab"><span>عمر المكعب</span></div>
@@ -338,7 +344,7 @@ h1{color:light-dark(#0a5a41,#e8e4d8)}
       <button data-a="7">7 أيام</button><button data-a="14">14 يومًا</button><button data-a="28">28 يومًا</button>
      </div>
     </div>
-    <div><div class="lab"><label for="ctg">المقاومة المطلوبة</label><b id="ctgv">25 N/mm²</b></div><input type="range" id="ctg" min="15" max="40" step="5" value="25"></div>
+    <div><div class="lab"><label for="ctg">المقاومة المطلوبة</label><b id="ctgv">25 N/mm²</b></div><input type="range" id="ctg" min="15" max="50" step="1" value="25"></div>
     <div class="stage"><div class="lab"><span>خطوات الاختبار</span></div><ol class="proc" id="cproc"></ol>
     <p class="nx">للتنفيذ اليدوي: كل ضغطة تنفّذ الخطوة المظللة.</p><div class="row"><button class="btn go" id="cgo">ابدأ</button><button class="btn ghost" id="crs">إعادة المجموعة</button></div></div>
     <div class="verdict" id="cver"></div>
@@ -413,13 +419,13 @@ h1{color:light-dark(#0a5a41,#e8e4d8)}
     <div class="seg" role="group" aria-label="نوع القوة" id="mnT"><button data-n="c">N ضغط</button><button data-n="t">N شد</button><button data-n="m">M فقط</button></div>
     <div>
      <div class="lab"><label for="mM">العزم المصعّد M<sub>u.l</sub></label><b id="mMv"></b></div>
-     <input type="range" id="mM" min="50" max="1200" step="10" value="700">
+     <input type="range" id="mM" min="50" max="1500" step="5" value="700">
      <div class="lab"><label for="mN">القوة المحورية N<sub>u.l</sub></label><b id="mNv"></b></div>
-     <input type="range" id="mN" min="0" max="3000" step="50" value="600">
+     <input type="range" id="mN" min="0" max="4000" step="10" value="600">
      <div class="lab"><label for="mb">عرض القطاع b</label><b id="mbv"></b></div>
-     <input type="range" id="mb" min="250" max="600" step="50" value="350">
+     <input type="range" id="mb" min="200" max="800" step="10" value="350">
      <div class="lab"><label for="mf">f<sub>cu</sub></label><b id="mfv"></b></div>
-     <input type="range" id="mf" min="20" max="40" step="5" value="25">
+     <input type="range" id="mf" min="20" max="45" step="1" value="25">
     </div>
     <div class="pre" id="mnPre"><button data-p="700,100,c">مثال 1: N صغيرة</button><button data-p="700,600,c">مثال 2: لامركزية كبيرة</button><button data-p="700,300,t">مثال 3: شد</button><button data-p="400,2300,c">لامركزية صغيرة</button></div>
     <div class="verdict" id="mnV"></div>
@@ -450,7 +456,7 @@ h1{color:light-dark(#0a5a41,#e8e4d8)}
   <div class="brief"><div><b>الهدف</b><p>قياس قابلية تشغيل الخرسانة الطازجة (القوام).</p></div><div><b>الأدوات والمعطيات</b><p>قمع أبرامز 300 مم، قضيب دمك 16 مم، لوح قاعدة، مسطرة.</p></div><div><b>كيف تبدأ</b><ol><li>اختر نسبة الماء/الأسمنت والإضافات.</li><li>اضغط «شغّل التجربة كاملة» وتابعها، أو نفّذها يدويًا خطوة بخطوة.</li><li>نفّذ محاولتين ثم اقرأ التقرير.</li></ol></div></div>
   <div class="mod">
    <div class="ctl">
-    <div><div class="lab"><label for="sw">نسبة الماء / الأسمنت</label><b id="swv"></b></div><input type="range" id="sw" min="0.35" max="0.7" step="0.05" value="0.5"></div>
+    <div><div class="lab"><label for="sw">نسبة الماء / الأسمنت</label><b id="swv"></b></div><input type="range" id="sw" min="0.3" max="0.8" step="0.01" value="0.5"></div>
     <div><div class="lab"><span>الإضافات</span></div><div class="seg" role="group" aria-label="الإضافات" id="sad" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-a="0">بدون</button><button data-a="1">ملدّن (Superplasticizer)</button></div></div>
     <div class="stage"><div class="lab"><span>خطوات الاختبار</span></div><ol class="proc" id="sproc"></ol>
     <p class="nx">للتنفيذ اليدوي: كل ضغطة تنفّذ الخطوة المظللة.</p><div class="row"><button class="btn go" id="sgo">ابدأ</button><button class="btn ghost" id="srs">إعادة</button></div></div>
@@ -876,7 +882,7 @@ function drawC(){
  g+=`<text x="${XX(1.75)}" y="${H2-6}" text-anchor="middle">Strain ‰</text><text x="${ml-6}" y="16" text-anchor="start">Stress (MPa)</text>`;
  let p=[];for(let i=0;i<=60;i++){const ee=e*i/60;p.push(`${XX(ee*1000).toFixed(1)},${YY(sig(ee,f)).toFixed(1)}`)}
  if(C.t>0)g+=`<polyline points="${p.join(' ')}" style="fill:none;stroke:var(--hot);stroke-width:3"/><circle cx="${XX(e*1000)}" cy="${YY(s)}" r="5" style="fill:var(--hot)"/>`;
- if(C.t>=e0/eu)g+=`<line x1="${XX(2)}" x2="${XX(2)}" y1="${YY(f)}" y2="${YY(0)}" style="stroke:var(--mut);stroke-dasharray:4 3"/><text x="${XX(2)+6}" y="${YY(f)-8}" text-anchor="start" style="font-weight:600">fcu = ${f1(f)} MPa</text>`;
+ if(C.t>=e0/eu)g+=`<line x1="${XX(2)}" x2="${XX(2)}" y1="${YY(f)}" y2="${YY(0)}" style="stroke:var(--mut);stroke-dasharray:4 3"/><text x="${XX(2)+6}" y="${YY(f)-8}" text-anchor="start" style="font-weight:600">fcu = ${f1(f)} N/mm²</text>`;
  cc.innerHTML=g;
  $('cL').textContent=f0(s*(C.sp?C.sp.a*C.sp.b/1000:22.5));$('cS').textContent=f1(s);$('cE').textContent=(e*1000).toFixed(2);$('cF').textContent=f1(f);
 }
@@ -902,10 +908,10 @@ function bench(W,H){
  return o;
 }
 function renderLog(){
- const tb=$('clog').tBodies[0];tb.innerHTML=C.set.map((r,i)=>`<tr><td>${i+1}</td><td class="n">${r.a.toFixed(1)}×${r.b.toFixed(1)}</td><td class="n">${r.rho.toFixed(0)}</td><td class="n">${f0(r.P)} kN</td><td class="n">${f1(r.f)} MPa</td></tr>`).join('');
+ const tb=$('clog').tBodies[0];tb.innerHTML=C.set.map((r,i)=>`<tr><td>${i+1}</td><td class="n">${r.a.toFixed(1)}×${r.b.toFixed(1)}</td><td class="n">${r.rho.toFixed(0)}</td><td class="n">${f0(r.P)} kN</td><td class="n">${f1(r.f)} N/mm²</td></tr>`).join('');
  const rep=$('crep');if(C.set.length<3){rep.hidden=true;return}
  const fs=C.set.map(r=>r.f),mean=fs.reduce((a,b)=>a+b)/3,sd=Math.sqrt(fs.reduce((a,b)=>a+(b-mean)**2,0)/2),tg=+$('ctg').value,ok=mean>=tg&&Math.min(...fs)>=.85*tg;
- rep.hidden=false;rep.innerHTML=`<h3>تقرير الاختبار</h3><p>w/c = ${C.wc.toFixed(2)} ، العمر ${C.age} يوم ، 3 مكعبات 150 مم</p><div class="kpis" style="border:0"><div class="kpi"><span>المتوسط</span><b>${f1(mean)}</b> <small>N/mm²</small></div><div class="kpi"><span>الانحراف المعياري</span><b>${f1(sd)}</b> <small>N/mm²</small></div><div class="kpi"><span>معامل الاختلاف</span><b>${f1(sd/mean*100)}</b> <small>%</small></div><div class="kpi"><span>النتيجة</span><b style="color:${ok?'#2f9e44':'#d6336c'}">${ok?'مقبولة':'غير مقبولة'}</b></div></div><p class="note">معيار القبول المستخدم هنا (مثال): المتوسط ≥ ${tg} MPa ولا تقل أي عينة عن 85% منه.</p>`;
+ rep.hidden=false;rep.innerHTML=`<h3>تقرير الاختبار</h3><p>w/c = ${C.wc.toFixed(2)} ، العمر ${C.age} يوم ، 3 مكعبات 150 مم</p><div class="kpis" style="border:0"><div class="kpi"><span>المتوسط</span><b>${f1(mean)}</b> <small>N/mm²</small></div><div class="kpi"><span>الانحراف المعياري</span><b>${f1(sd)}</b> <small>N/mm²</small></div><div class="kpi"><span>معامل الاختلاف</span><b>${f1(sd/mean*100)}</b> <small>%</small></div><div class="kpi"><span>النتيجة</span><b style="color:${ok?'#2f9e44':'#d6336c'}">${ok?'مقبولة':'غير مقبولة'}</b></div></div><p class="note">معيار القبول المستخدم هنا (مثال): المتوسط ⁦≥ ${tg} N/mm²⁩ ولا تقل أي عينة عن 85% منه.</p>`;
 }
 function setBtn(){const b=$('cgo');b.textContent=C.set.length>=3&&C.step===0?'مجموعة جديدة':(C.set.length?`العينة ${C.set.length+1}: `:'')+(C.step===0&&!C.set.length?'ابدأ التجربة: ':'التالي: ')+CBT[C.step];b.disabled=C.run;
  $('cproc').innerHTML=CST.map((t,i)=>`<li class="${i<C.step?'dn':i===C.step?'on':''}">${t}</li>`).join('')}
@@ -946,7 +952,7 @@ updB();reset();
 <script>
 {
 const $=id=>document.getElementById(id),tm=$('tm'),tc=$('tc'),DS=[10,12,16,20,25,32];
-const GR={240:{fu:350,el:.20},360:{fu:520,el:.14},420:{fu:620,el:.12}};
+const GR={240:{fu:350,el:.25,em:.20},360:{fu:520,el:.16,em:.12},420:{fu:620,el:.13,em:.10}};
 const T={g:360,di:2,t:0,run:false,n:0,step:0,set:[],sp:null};
 const prm=()=>{const g=GR[T.g],sp=T.sp,fy=sp?sp.fy:T.g,fu=sp?sp.fu:g.fu,ef=sp?sp.el:g.el,ey=fy/200000,esh=ey+.012,eu=ef*.75;return {fy,fu,ey,esh,eu,ef}};
 const sig=(e,p)=>e<=p.ey?200000*e:e<=p.esh?p.fy:e<=p.eu?p.fy+(p.fu-p.fy)*(1-((p.eu-e)/(p.eu-p.esh))**2):p.fu-(p.fu*.18)*((e-p.esh)>0?((e-p.eu)/(p.ef-p.eu))**2:0);
@@ -998,10 +1004,10 @@ function tbench(W,H){
  return o;
 }
 function tlog(){
- $('tlog').tBodies[0].innerHTML=T.set.map((r,i)=>`<tr><td>${i+1}</td><td class="n">Φ${r.d}</td><td class="n">${Math.round(r.fy)} MPa</td><td class="n">${Math.round(r.fu)} MPa</td><td class="n">${(r.el*100).toFixed(1)}%</td></tr>`).join('');
+ $('tlog').tBodies[0].innerHTML=T.set.map((r,i)=>`<tr><td>${i+1}</td><td class="n">Φ${r.d}</td><td class="n">${Math.round(r.fy)} N/mm²</td><td class="n">${Math.round(r.fu)} N/mm²</td><td class="n">${(r.el*100).toFixed(1)}%</td></tr>`).join('');
  const rep=$('trep');if(T.set.length<3){rep.hidden=true;return}
- const av=k=>T.set.reduce((a,r)=>a+r[k],0)/3,fy=av('fy'),fu=av('fu'),el=av('el'),ratio=fu/fy,okY=Math.min(...T.set.map(r=>r.fy))>=T.g,okR=ratio>=1.25,okE=el>=.09;
- rep.hidden=false;rep.innerHTML=`<h3>تقرير الاختبار</h3><p>حديد ${T.g}/${GR[T.g].fu} ، قطر ${DS[T.di]} مم ، 3 عينات</p><div class="kpis" style="border:0"><div class="kpi"><span>متوسط f<sub>y</sub></span><b>${Math.round(fy)}</b> <small>N/mm²</small></div><div class="kpi"><span>متوسط f<sub>u</sub></span><b>${Math.round(fu)}</b> <small>N/mm²</small></div><div class="kpi"><span>f<sub>u</sub>/f<sub>y</sub></span><b>${ratio.toFixed(2)}</b></div><div class="kpi"><span>الاستطالة</span><b>${(el*100).toFixed(1)}</b> <small>%</small></div></div><p>${okY?'✓':'✗'} مقاومة الخضوع ≥ ${T.g} N/mm² لكل العينات ، ${okR?'✓':'✗'} f<sub>u</sub>/f<sub>y</sub> ≥ 1.25 ، ${okE?'✓':'✗'} الاستطالة ≥ 9%</p><p class="note">حدود القبول هنا للتعليم (مثال).</p>`;
+ const av=k=>T.set.reduce((a,r)=>a+r[k],0)/3,fy=av('fy'),fu=av('fu'),el=av('el'),ratio=fu/fy,okY=Math.min(...T.set.map(r=>r.fy))>=T.g,okR=Math.min(...T.set.map(r=>r.fu))>=GR[T.g].fu,okE=Math.min(...T.set.map(r=>r.el))>=GR[T.g].em;
+ rep.hidden=false;rep.innerHTML=`<h3>تقرير الاختبار</h3><p>حديد ${T.g}/${GR[T.g].fu} ، قطر ${DS[T.di]} مم ، 3 عينات</p><div class="kpis" style="border:0"><div class="kpi"><span>متوسط f<sub>y</sub></span><b>${Math.round(fy)}</b> <small>N/mm²</small></div><div class="kpi"><span>متوسط f<sub>u</sub></span><b>${Math.round(fu)}</b> <small>N/mm²</small></div><div class="kpi"><span>f<sub>u</sub>/f<sub>y</sub></span><b>${ratio.toFixed(2)}</b></div><div class="kpi"><span>الاستطالة</span><b>${(el*100).toFixed(1)}</b> <small>%</small></div></div><p>${okY?'✓':'✗'} مقاومة الخضوع ⁦≥ ${T.g} N/mm²⁩ لكل العينات ، ${okR?'✓':'✗'} ⁦f<sub>u</sub> ≥ ${GR[T.g].fu} N/mm²⁩ ، ${okE?'✓':'✗'} الاستطالة ⁦≥ ${GR[T.g].em*100}%⁩</p><p class="note">حدود القبول: f<sub>y</sub> و f<sub>u</sub> لا تقل عن القيم الاسمية للرتبة، والاستطالة لا تقل عن الحد الأدنى للرتبة.</p>`;
 }
 function tbtn(){const b=$('tgo');b.textContent=T.set.length>=3&&T.step===0?'مجموعة جديدة':(T.set.length?`العينة ${T.set.length+1}: `:'')+(T.step===0&&!T.set.length?'ابدأ التجربة: ':'التالي: ')+TBT[T.step];b.disabled=T.run;$('tproc').innerHTML=TST.map((t,i)=>`<li class="${i<T.step?'dn':i===T.step?'on':''}">${t}</li>`).join('')}
 function reset(){T.t=0;T.run=false;T.step=0;T.set=[];T.sp=newSp();$('tver').textContent='المجموعة 3 عينات من نفس اللفّة. ابدأ بقياس القطر الفعلي وكتلة المتر الطولي.';tlog();tbtn();upd()}
@@ -1043,7 +1049,7 @@ function solve(){
  st.push(['d و t',M.type==='t'?'d = (0.9→1.0)d<sub>o</sub>':'d = (1.1→1.2)d<sub>o</sub>',`d = ${d}، t = ${t} mm (cover ${c})`]);
  const r=Nu*1e3/(fcu*b*t);let cls,As=0,As2=0,e=Nu?Mu/Nu:Infinity,et=e*1000/t;
  const asmin=x=>{const a=1.1/fy*b*d,m1=Math.min(a,1.3*x),m2=(fy>=360?0.15:0.25)/100*b*d;return Math.max(m1,m2)};
- if(M.type!=='m')st.push(['نسبة N',`N/(f<sub>cu</sub> b t)`,`${f3(r)} ${r<=0.04?'≤ 0.04 ⟵ تُهمل N':'> 0.04 ⟵ تصميم M و N'}`]);
+ if(M.type!=='m')st.push(['نسبة N',`N/(f<sub>cu</sub> b t)`,`${f3(r)} ${r<=0.04?'⁦≤ 0.04⁩ ⟵ تُهمل N':'⁦> 0.04⁩ ⟵ تصميم M و N'}`]);
  if(M.type==='m'||(M.type==='c'&&r<=0.04)){
   cls='m';const C1=d/Math.sqrt(Mu*1e6/(fcu*b)),J=Jof(C1);As=Mu*1e6/(fy*J*d);
   st.push(['C<sub>1</sub>, J','C<sub>1</sub> = d/√(M/f<sub>cu</sub>b)',`C<sub>1</sub> = ${f2(C1)}، J = ${f3(J)}`]);
@@ -1076,7 +1082,7 @@ function draw(){
  for(const b of $('mnT').children)b.setAttribute('aria-pressed',b.dataset.n===M.type);
  $('mN').disabled=M.type==='m';
  $('mt').textContent=X.t;$('mr').textContent=M.type==='m'?'—':f3(X.r);$('me').textContent=isFinite(X.et)&&M.type!=='m'?f2(X.et):'—';$('mAs').textContent=X.cls==='smallC'?'منحنى':R(X.As);
- const V={m:'القطاع يُصمم كقطاع معرض لعزم فقط، مثل الكمرة.',big:'لامركزية كبيرة (e/t ≥ 0.5): القطاع يتصرف كقطاع كمرة، ونصممه على عزم مكافئ Mus والحديد في ناحية الشد فقط.',smallT:'لامركزية صغيرة مع شد: القطاع كله مشدود، والحديد يتوزع على الجهتين.',smallC:'لامركزية صغيرة مع ضغط (e/t < 0.5): القطاع معظمه مضغوط، ويُصمم باستخدام منحنيات التفاعل (Interaction diagram).'}[X.cls];
+ const V={m:'القطاع يُصمم كقطاع معرض لعزم فقط، مثل الكمرة.',big:'لامركزية كبيرة (⁦e/t ≥ 0.5⁩): القطاع يتصرف كقطاع كمرة، ونصممه على عزم مكافئ Mus والحديد في ناحية الشد فقط.',smallT:'لامركزية صغيرة مع شد: القطاع كله مشدود، والحديد يتوزع على الجهتين.',smallC:'لامركزية صغيرة مع ضغط (⁦e/t < 0.5⁩): القطاع معظمه مضغوط، ويُصمم باستخدام منحنيات التفاعل (Interaction diagram).'}[X.cls];
  $('mnV').textContent=V+(X.cls!=='smallC'&&M.type==='c'?' لاحظ: كلما زادت قوة الضغط قلّ الحديد.':'');
  $('mnC').innerHTML='<thead><tr><th>#</th><th>الخطوة</th><th>المعادلة</th><th>النتيجة</th></tr></thead><tbody>'+X.st.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${r[0]}</td><td dir="ltr" style="text-align:left">${r[1]}</td><td dir="ltr" style="text-align:left;font-weight:600">${r[2]}</td></tr>`).join('')+'</tbody>';
  // section drawing
@@ -1117,8 +1123,8 @@ const $=id=>document.getElementById(id),R=Math.round,ssc=$('ssc'),scl=$('scl');
 const gs=()=>{let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random())};
 const SL={wc:.5,ad:0,step:0,run:false,layer:0,rods:0,lift:0,rodY:0,set:[],sp:null};
 const CLS=[['S1',10,40],['S2',50,90],['S3',100,150],['S4',160,210],['S5',220,300]];
-const cls=s=>{for(const c of CLS)if(s<=c[2]+4)return c[0];return 'S5'};
-const newSp=()=>{const b=Math.max(5,Math.min(240,25+(SL.wc-.4)*480+(SL.ad?70:0))),s=Math.max(0,b*(1+.07*gs())+gs()*4);return {s,shape:s>205?'انهيار (collapse)':Math.random()<.12?'قص (shear)':'حقيقي (true)'}};
+const cls=s=>{for(const c of CLS)if(s<=c[2]+5)return c[0];return 'S5'};
+const newSp=()=>{const b=Math.max(5,Math.min(240,25+(SL.wc-.4)*480+(SL.ad?70:0))),s=Math.max(0,Math.round((b*(1+.07*gs())+gs()*4)/10)*10);return {s,shape:s>=230?'انهيار (collapse)':Math.random()<.06?'قص (shear)':'حقيقي (true)'}};
 const STP=['ترطيب القمع واللوح ووضع القمع على سطح مستوٍ','ملء الطبقة الأولى (ثلث الحجم) ودكها 25 مرة','ملء الطبقة الثانية ودكها 25 مرة','ملء الطبقة الثالثة ودكها 25 مرة ثم تسوية السطح','رفع القمع رأسيًا خلال 5 ± 2 ثانية','قياس الهبوط بالمسطرة من أعلى القمع المقلوب','تسجيل النتيجة'];
 const BTN=['جهّز القمع','الطبقة الأولى','الطبقة الثانية','الطبقة الثالثة','ارفع القمع','قِس الهبوط','سجّل النتيجة'];
 function draw(){
@@ -1283,6 +1289,25 @@ for(const [id,c] of Object.entries(CFG)){
 }
 }
 </script>
+<script>
+{
+const K={bh:100};
+document.querySelectorAll('input[type=range]').forEach(r=>{
+ if(r.id==='td'||r.id==='ba')return;
+ const lab=r.previousElementSibling&&r.previousElementSibling.classList.contains('lab')?r.previousElementSibling:r.parentElement.querySelector('.lab');
+ const b=lab&&lab.querySelector('b');if(!b)return;
+ const k=K[r.id]||1,dec=(String(+r.step*k).split('.')[1]||'').length;
+ const w=document.createElement('span');w.className='numw';
+ const n=document.createElement('input');n.type='number';n.className='numin';n.min=+r.min*k;n.max=+r.max*k;n.step=+r.step*k;n.setAttribute('aria-label',(lab.textContent||'').trim()+' (اكتب القيمة)');
+ const u=document.createElement('span');u.className='un';
+ w.append(n,u);b.after(w);b.classList.add('vh');
+ const sync=()=>{if(document.activeElement!==n)n.value=(+r.value*k).toFixed(dec);u.textContent=b.textContent.replace(/[≈\-\d.,\s]+/,'').replace(/^[\s:]+/,'').trim()};
+ sync();new MutationObserver(sync).observe(b,{childList:true,characterData:true,subtree:true});r.addEventListener('input',sync);
+ const put=()=>{let v=+n.value;if(!isFinite(v)||n.value==='')return sync();v=Math.min(+r.max,Math.max(+r.min,v/k));r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}));n.value=(+r.value*k).toFixed(dec)};
+ n.addEventListener('change',put);n.addEventListener('keydown',e=>{if(e.key==='Enter'){put();n.blur()}});
+});
+}
+</script>
 <button id="aiBtn" class="aiBtn" hidden aria-expanded="false" aria-controls="aiBox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>اسأل م.عبدالعزيز</button>
 <div id="aiBox" class="aiBox" hidden role="dialog" aria-label="م.عبدالعزيز">
  <div class="aiHd"><div class="aiAv">ع</div><div><b>م.عبدالعزيز</b><small>المساعد الذكي للمعمل</small></div><button id="aiX" class="aiX" aria-label="إغلاق">×</button></div>
@@ -1296,7 +1321,7 @@ for(const [id,c] of Object.entries(CFG)){
 {
 const $=id=>document.getElementById(id),btn=$('aiBtn'),box=$('aiBox'),log=$('aiLog');
 let sample=null,hist=[],busy=false,ctl=null;
-const SUG={home:['وش الفرق بين المعمل الافتراضي والحقيقي؟','أي تجربة أبدأ فيها؟'],slabs:['ليش الهوردي أخف من المصمتة؟','كيف أحسب حمل العصب؟','متى أستخدم الوفل سلاب؟'],beams:['ليش الشروخ المائلة تطلع قرب الركائز؟','وش وظيفة الكانات؟'],cube:['ليش ينكسر المكعب على شكل ساعة رملية؟','وش تأثير نسبة الماء للأسمنت؟'],tension:['وش معنى الاختناق؟','ليش نشترط fu/fy ≥ 1.25؟'],mn:['متى تكون اللامركزية كبيرة؟','ليش نهمل N إذا النسبة أقل من 0.04؟']};
+const SUG={home:['وش الفرق بين المعمل الافتراضي والحقيقي؟','أي تجربة أبدأ فيها؟'],slabs:['ليش الهوردي أخف من المصمتة؟','كيف أحسب حمل العصب؟','متى أستخدم الوفل سلاب؟'],beams:['ليش الشروخ المائلة تطلع قرب الركائز؟','وش وظيفة الكانات؟'],cube:['ليش ينكسر المكعب على شكل ساعة رملية؟','وش تأثير نسبة الماء للأسمنت؟'],tension:['وش معنى الاختناق؟','وش حدود قبول حديد 360/520؟'],mn:['متى تكون اللامركزية كبيرة؟','ليش نهمل N إذا النسبة أقل من 0.04؟']};
 const view=()=>{const v=[...document.querySelectorAll('#subjects,main>section')].find(s=>!s.hidden);return v||document.body};
 function context(){
  const v=view(),id=v.id,h=v.querySelector('h1,h2'),cr=v.querySelector('.crumb');
